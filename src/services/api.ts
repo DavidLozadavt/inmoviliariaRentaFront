@@ -154,6 +154,36 @@ api.interceptors.response.use(
       }
     }
 
+    // ── Mensaje legible si el back no manda uno (o manda el genérico de Laravel) ──
+    const status = error.response?.status;
+    const data = error.response?.data as { message?: string } | undefined;
+    if (!data?.message || data.message === "Server Error") {
+      const mensajes: Record<number, string> = {
+        400: "La solicitud no es válida.",
+        401: "Tu sesión expiró o no has iniciado sesión.",
+        403: "No tienes permiso para hacer esta acción.",
+        404: "No encontramos lo que buscas.",
+        405: "Método no permitido para esta ruta.",
+        409: "La acción choca con el estado actual de los datos.",
+        413: "El archivo o la información enviada es demasiado grande.",
+        422: "Revisa los datos enviados.",
+        429: "Demasiadas solicitudes. Espera un momento e intenta de nuevo.",
+        500: "Ocurrió un error interno en el servidor.",
+        502: "El servidor no respondió correctamente.",
+        503: "El servicio no está disponible en este momento.",
+        504: "El servidor tardó demasiado en responder.",
+      };
+      const message = !error.response
+        ? error.code === "ECONNABORTED"
+          ? "La solicitud tardó demasiado. Intenta de nuevo."
+          : "No hay conexión con el servidor."
+        : mensajes[status!] ?? `Error inesperado (${status}).`;
+      if (error.response) {
+        error.response.data = { ...(typeof data === "object" ? data : {}), message };
+      }
+      error.message = message;
+    }
+
     // ── Other HTTP Errors (log in DEV only, no sensitive data) ────────────
     if (error.response?.status === 403) {
       logger.warn("403 Forbidden");
