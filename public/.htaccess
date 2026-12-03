@@ -1,27 +1,36 @@
-# NexiLiving front (build de Vite) en Apache / cPanel
-# - Rutas del SPA (incluido /visor/<token> del visor 3D público) → index.html
-# - /assets lleva hash en el nombre: caché de un año (Cloudflare y navegador)
-# - index.html nunca se cachea, para que un despliegue nuevo se vea al instante
-
+# NexiLiving: front (Vue) y API (Laravel) en el mismo dominio.
+# Supone la raiz del dominio con el contenido de dist/ y el backend en ./backend
+# (backend/public/index.php). Si el backend esta en otra carpeta, cambiar "backend".
 <IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteBase /
-    RewriteRule ^index\.html$ - [L]
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule . /index.html [L]
+  RewriteEngine On
+  RewriteBase /
+
+  # API y archivos subidos -> Laravel
+  RewriteRule ^api(/.*)?$ backend/public/index.php [L,QSA]
+  RewriteRule ^storage/(.*)$ backend/public/storage/$1 [L]
+
+  # El codigo del backend no se sirve directo
+  RewriteRule ^backend/(?!public/) - [F,L]
+
+  # Laravel necesita la cabecera Authorization (JWT)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Archivos y carpetas reales del front se sirven tal cual
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Rutas del front (/edificios, /propiedades...) -> index.html
+  RewriteRule ^ index.html [L]
 </IfModule>
 
+# index.html sin cache: cada build nuevo se ve al instante; assets con hash si cachean
 <IfModule mod_headers.c>
-    <If "%{REQUEST_URI} =~ m#^/assets/#">
-        Header set Cache-Control "public, max-age=31536000, immutable"
-    </If>
-    <FilesMatch "^index\.html$">
-        Header set Cache-Control "no-cache, no-store, must-revalidate"
-    </FilesMatch>
-</IfModule>
-
-<IfModule mod_mime.c>
-    AddType image/webp .webp
-    AddType application/wasm .wasm
+  <FilesMatch "index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|woff2?|svg|png|jpe?g|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
