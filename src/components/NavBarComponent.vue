@@ -20,7 +20,7 @@
           <span class="nav-text">{{ $t('navbar.links.properties') }}</span>
         </router-link>
 
-        <router-link v-if="canUseVisor3d" to="/edificios" class="nav-link" :class="{ active: route.path.startsWith('/edificios') }"
+        <router-link to="/edificios" class="nav-link" :class="{ active: route.path.startsWith('/edificios') }"
           @click="closeMobileMenu">
           <font-awesome-icon icon="cube" class="nav-icon" />
           <span class="nav-text">Inmobiliarias</span>
@@ -190,7 +190,7 @@
           <router-link to="/propiedades" class="m-link" @click="closeMobileMenu">
             <font-awesome-icon icon="building" /> {{ $t('navbar.links.properties') }}
           </router-link>
-          <router-link v-if="canUseVisor3d" to="/edificios" class="m-link" @click="closeMobileMenu">
+          <router-link to="/edificios" class="m-link" @click="closeMobileMenu">
             <font-awesome-icon icon="cube" /> Inmobiliarias
           </router-link>
           <router-link to="/sobre-nosotros" class="m-link" @click="closeMobileMenu">
