@@ -115,7 +115,7 @@
 
             <div class="pd-price-banner">
               <div class="pd-price-main">
-                <span class="pd-price-label">{{ t(property.tower === 'L' && property.building_id ? 'property.salePrice' : 'property.monthlyPrice') }}</span>
+                <span class="pd-price-label">{{ t(property.building?.erp_ref ? 'property.salePrice' : 'property.monthlyPrice') }}</span>
                 <span class="pd-price-amount">{{ formatPrice(property.monthly_price) }}</span>
               </div>
               <div v-if="property.deposit_amount" class="pd-price-deposit">

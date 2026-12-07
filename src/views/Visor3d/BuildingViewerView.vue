@@ -47,15 +47,18 @@ async function saveUnit(unitId: number, data: { commercial_status: CommercialSta
 
 onMounted(load)
 
-// Refresco "en vivo": cada 30 s mientras la pestaña está visible (la respuesta viene de caché en el backend)
-const LIVE_MS = 30000
+// Refresco "en vivo": cada 10 s con la pestaña visible y al volver a ella (la respuesta viene de caché en el backend)
+const LIVE_MS = 10000
 let timer: ReturnType<typeof setInterval> | undefined
+const alVolver = () => { if (document.visibilityState === 'visible' && payload.value) refresh() }
 onMounted(() => {
-  timer = setInterval(() => {
-    if (document.visibilityState === 'visible' && payload.value) refresh()
-  }, LIVE_MS)
+  timer = setInterval(alVolver, LIVE_MS)
+  document.addEventListener('visibilitychange', alVolver)
 })
-onBeforeUnmount(() => clearInterval(timer))
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  document.removeEventListener('visibilitychange', alVolver)
+})
 
 </script>
 
