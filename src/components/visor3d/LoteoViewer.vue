@@ -9,11 +9,12 @@ import type { BuildingPayload, Unit } from '@/types/visor3d'
 import { LEGENDS, STATUS_LABELS, formatCOP, unitColor } from '@/utils/visor3d/colors'
 import { mediaUrl } from '@/utils/visor3d/device'
 
-const props = defineProps<{ payload: BuildingPayload; isPublic?: boolean }>()
+// initialUnitId: lote marcado al abrir (detalle de la propiedad); su ficha no repite el enlace a sí misma.
+const props = defineProps<{ payload: BuildingPayload; isPublic?: boolean; initialUnitId?: number }>()
 
 const box = ref<HTMLDivElement>()
 const state = ref<'loading' | 'ok' | 'error'>('loading')
-const selectedCode = ref<string | null>(null)
+const selectedCode = ref<string | null>(props.payload.units.find((u) => u.id === props.initialUnitId)?.unit_code ?? null)
 
 const unitsByCode = computed(() => new Map(props.payload.units.map((u) => [u.unit_code, u])))
 const selected = computed<Unit | undefined>(() => (selectedCode.value ? unitsByCode.value.get(selectedCode.value) : undefined))
@@ -81,7 +82,8 @@ onMounted(() => {
       const found = new Map<string, THREE.Mesh[]>()
       gltf.scene.traverse((o) => {
         const mesh = o as THREE.Mesh
-        if (mesh.isMesh && o.name && unitsByCode.value.has(o.name)) found.set(o.name, [...(found.get(o.name) ?? []), mesh])
+        // Todos los lotes del modelo; uno sin unidad (no publicado) queda gris.
+        if (mesh.isMesh && o.name && o.name !== 'plano') found.set(o.name, [...(found.get(o.name) ?? []), mesh])
       })
       lots = found
       paint()
@@ -109,7 +111,7 @@ onMounted(() => {
     const r = renderer!.domElement.getBoundingClientRect()
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera)
     const hit = ray.intersectObjects([...lots.values()].flat(), false)[0]
-    selectedCode.value = hit ? hit.object.name : null
+    selectedCode.value = hit && unitsByCode.value.has(hit.object.name) ? hit.object.name : null
   })
 
   observer = new ResizeObserver(() => {
@@ -163,7 +165,7 @@ onBeforeUnmount(() => {
         <dt>Área</dt><dd>{{ selected.area_m2 ? `${selected.area_m2} m²` : '—' }}</dd>
         <dt>Precio</dt><dd>{{ formatCOP(selected.price) }}</dd>
       </dl>
-      <a class="go" :href="`/properties/${selected.id}`" :target="isPublic ? '_blank' : undefined" rel="noopener">Ver ficha del lote</a>
+      <a v-if="selected.id !== initialUnitId" class="go" :href="`/properties/${selected.id}`" :target="isPublic ? '_blank' : undefined" rel="noopener">Ver ficha del lote</a>
     </aside>
   </div>
 </template>

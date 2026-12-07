@@ -10,6 +10,7 @@ import { mediaUrl } from '@/utils/visor3d/device'
 import { groupBySpace, kindIcon } from '@/utils/visor3d/spaces'
 
 const BuildingViewer = defineAsyncComponent(() => import('./BuildingViewer.vue'))
+const LoteoViewer = defineAsyncComponent(() => import('./LoteoViewer.vue'))
 const PanoramaTour = defineAsyncComponent(() => import('./PanoramaTour.vue'))
 
 const props = defineProps<{ propertyId: number }>()
@@ -24,6 +25,7 @@ function openTour(id: number | null = null) {
 }
 
 const spaceGroups = computed(() => groupBySpace(data.value?.tour.nodes ?? []))
+const esLoteo = computed(() => data.value?.building.config.kind === 'lotes')
 const unit = computed(() => data.value?.building.units.find((u) => u.id === data.value?.unit_id) ?? null)
 
 // Recorrido de cualquier unidad del edificio (las publicadas tienen su propio endpoint público)
@@ -47,14 +49,15 @@ onMounted(async () => {
   <section v-if="data && unit" class="v3d-section">
     <header class="v3d-head">
       <div>
-        <span class="eyebrow"><i />Edificio en 3D · en vivo</span>
+        <span class="eyebrow"><i />{{ esLoteo ? 'Proyecto de lotes en 3D' : 'Edificio en 3D' }} · en vivo</span>
         <h2>{{ data.building.building.name }}</h2>
         <p>
-          Esta unidad: Torre {{ unit.tower }} · Piso {{ unit.floor }} · {{ unit.unit_code }}
+          <template v-if="esLoteo">Este lote: {{ unit.unit_code }}<template v-if="unit.area_m2"> · {{ unit.area_m2 }} m²</template> · marcado en naranja en el plano</template>
+          <template v-else>Esta unidad: Torre {{ unit.tower }} · Piso {{ unit.floor }} · {{ unit.unit_code }}</template>
           <b :class="unit.commercial_status">{{ STATUS_LABELS[unit.commercial_status] }}</b>
         </p>
       </div>
-      <div class="steps" aria-hidden="true">
+      <div v-if="!esLoteo" class="steps" aria-hidden="true">
         <span>1 Gira el edificio</span><span>2 Elige un piso</span><span>3 Entra a la planta</span><span>4 Recorrido 360°</span>
       </div>
       <button v-if="data.tour.nodes.length" type="button" class="primary" @click="openTour()">
@@ -73,7 +76,9 @@ onMounted(async () => {
       </div>
     </div>
 
+    <LoteoViewer v-if="esLoteo" :payload="data.building" is-public :initial-unit-id="data.unit_id" />
     <BuildingViewer
+      v-else
       :payload="data.building"
       is-public
       live
