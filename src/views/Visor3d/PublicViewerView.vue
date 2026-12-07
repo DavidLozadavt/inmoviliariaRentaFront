@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from 'axios'
 import BuildingViewer from '@/components/visor3d/BuildingViewer.vue'
+import LoteoViewer from '@/components/visor3d/LoteoViewer.vue'
 import { visor3dService } from '@/services/visor3dService'
 import type { BuildingPayload } from '@/types/visor3d'
 
@@ -72,6 +73,7 @@ onMounted(async () => {
     </header>
     <div v-if="loading" class="state">Cargando visor…</div>
     <div v-else-if="error" class="state err">{{ error }}</div>
+    <LoteoViewer v-else-if="payload?.config.kind === 'lotes'" :payload="payload" is-public />
     <BuildingViewer v-else-if="payload" :payload="payload" is-public :load-tour="loadTour" live />
   </div>
 </template>
@@ -80,7 +82,7 @@ onMounted(async () => {
 .public { min-height: 100vh; background: radial-gradient(circle at 20% 0%, #4a2c1e, #1c120e 60%); padding: 16px; color: var(--v3d-text); }
 .public.embed { padding: 8px; background: #1c120e; min-height: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; max-width: 1400px; margin: 0 auto 12px; }
-h1 { font-size: 22px; }
+h1 { font-size: 22px; color: #f5efe6; }
 .head p { color: var(--v3d-muted); font-size: 14px; }
 .brand { color: var(--v3d-accent); font-weight: 700; text-decoration: none; font-size: 14px; }
 .state { padding: 80px 16px; text-align: center; color: var(--v3d-muted); }

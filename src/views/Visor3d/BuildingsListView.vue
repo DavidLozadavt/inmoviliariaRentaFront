@@ -144,14 +144,20 @@ onMounted(load)
           <h3>{{ b.name }}</h3>
           <p class="muted">📍 {{ [b.address, b.city].filter(Boolean).join(', ') || 'Sin dirección' }}</p>
           <dl class="stats">
-            <div><dt>Torres</dt><dd>{{ b.towers }}</dd></div>
-            <div><dt>Pisos</dt><dd>{{ b.max_floors }}</dd></div>
-            <div><dt>Unidades</dt><dd>{{ b.units_count }}</dd></div>
+            <template v-if="b.kind === 'lotes'">
+              <div><dt>Tipo</dt><dd>Lotes</dd></div>
+              <div><dt>Lotes</dt><dd>{{ b.units_count }}</dd></div>
+            </template>
+            <template v-else>
+              <div><dt>Torres</dt><dd>{{ b.towers }}</dd></div>
+              <div><dt>Pisos</dt><dd>{{ b.max_floors }}</dd></div>
+              <div><dt>Unidades</dt><dd>{{ b.units_count }}</dd></div>
+            </template>
           </dl>
           <div class="bar" :title="`${pct(b)} % disponible`"><span :style="{ width: pct(b) + '%' }" /></div>
           <div class="actions" @click.stop>
             <button type="button" class="primary" @click="router.push({ name: 'Visor3dView', params: { id: b.id } })">Ver en 3D</button>
-            <button type="button" class="secondary" @click="router.push({ name: 'Visor3dEdit', params: { id: b.id } })">Editar</button>
+            <button v-if="b.kind !== 'lotes'" type="button" class="secondary" @click="router.push({ name: 'Visor3dEdit', params: { id: b.id } })">Editar</button>
           </div>
         </div>
       </li>

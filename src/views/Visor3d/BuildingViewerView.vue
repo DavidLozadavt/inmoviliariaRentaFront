@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BuildingViewer from '@/components/visor3d/BuildingViewer.vue'
+import LoteoViewer from '@/components/visor3d/LoteoViewer.vue'
 import { errorMessage, visor3dService } from '@/services/visor3dService'
 import { useAlerts } from '@/composables/useAlerts'
 import type { BuildingPayload, CommercialStatus } from '@/types/visor3d'
@@ -62,10 +63,11 @@ onBeforeUnmount(() => clearInterval(timer))
   <div class="page">
     <header class="head">
       <button type="button" class="link" @click="router.push({ name: 'Visor3dList' })">← Edificios</button>
-      <button v-if="payload" type="button" class="secondary" @click="router.push({ name: 'Visor3dEdit', params: { id } })">Editar edificio</button>
+      <button v-if="payload && payload.config.kind !== 'lotes'" type="button" class="secondary" @click="router.push({ name: 'Visor3dEdit', params: { id } })">Editar edificio</button>
     </header>
     <div v-if="loading" class="state">Cargando edificio…</div>
     <div v-else-if="error" class="state err">{{ error }}</div>
+    <LoteoViewer v-else-if="payload?.config.kind === 'lotes'" :payload="payload" />
     <BuildingViewer v-else-if="payload" :payload="payload" :load-tour="loadTour" :save-unit="saveUnit" live />
   </div>
 </template>

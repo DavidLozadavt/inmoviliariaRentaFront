@@ -33,6 +33,8 @@ export interface SpecialFloor {
 }
 
 export interface BuildingConfig {
+  kind?: 'lotes' | null            // proyecto de lotes del ERP: sin torres, se ve con su modelo 3D
+  model_url?: string | null        // GLB del loteo (plano + un objeto por lote)
   floor_height: number
   colors?: Record<string, string> | null
   towers: TowerConfig[]
@@ -90,6 +92,7 @@ export interface BuildingSummary {
   address?: string | null
   city?: string | null
   units_count: number
+  kind?: 'lotes' | null
   available_count: number
   towers: number
   max_floors: number
