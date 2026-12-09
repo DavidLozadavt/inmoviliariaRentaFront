@@ -627,14 +627,6 @@ function stopSpeaking() {
 // ─────────────────────────────────────────────
 // COMPUTED
 // ─────────────────────────────────────────────
-const statusText = computed(() => {
-  if (isMaintenance.value) return '🛠️ En mantenimiento';
-  if (isListening.value) return '🎙️ Escuchando...';
-  if (isProcessing.value) return '🔍 Procesando...';
-  if (isSpeaking.value) return '🔊 Hablando...';
-  return '💬 Listo para ayudarte';
-});
-
 const fabAriaLabel = computed(() => {
   if (isListening.value) return 'Asistente escuchando';
   if (isProcessing.value) return 'Asistente procesando';
@@ -648,10 +640,6 @@ const isOnMapView = computed(() => {
 
 const shouldSuggestMap = computed(() => {
   return propertiesCount.value > 0 && !isOnMapView.value;
-});
-
-const lastAssistantMessage = computed(() => {
-  return [...conversationHistory.value].reverse().find(m => m.role === 'assistant');
 });
 
 // ─────────────────────────────────────────────
