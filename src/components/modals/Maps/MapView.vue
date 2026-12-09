@@ -965,15 +965,15 @@ onUnmounted(() => {
 .map-search-bar {
   position: relative;
   padding: 10px 12px 0;
-  background: #fff;
+  background: var(--dk-surface, #fff);
   z-index: 1000;
 }
 
 .search-input-wrapper {
   display: flex;
   align-items: center;
-  background: #f1f5f9;
-  border: 1.5px solid #e2e8f0;
+  background: var(--dk-surface-2, #f1f5f9);
+  border: 1.5px solid var(--dk-line, #e2e8f0);
   border-radius: 10px;
   padding: 0 10px;
   gap: 8px;
@@ -982,13 +982,13 @@ onUnmounted(() => {
 
 .search-input-wrapper:focus-within {
   border-color: #2563eb;
-  background: #fff;
+  background: var(--dk-surface, #fff);
   box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
 }
 
 .search-prefix-icon {
   font-size: 15px;
-  color: #94a3b8;
+  color: var(--dk-muted, #94a3b8);
   flex-shrink: 0;
 }
 
@@ -998,18 +998,18 @@ onUnmounted(() => {
   background: transparent;
   padding: 9px 0;
   font-size: 0.875rem;
-  color: #1e293b;
+  color: var(--dk-text, #1e293b);
   outline: none;
 }
 
 .search-neighborhood-input::placeholder {
-  color: #94a3b8;
+  color: var(--dk-muted, #94a3b8);
 }
 
 .search-clear-btn {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--dk-muted, #94a3b8);
   font-size: 13px;
   cursor: pointer;
   padding: 4px;
@@ -1018,8 +1018,8 @@ onUnmounted(() => {
   transition: color 0.15s, background 0.15s;
 }
 .search-clear-btn:hover {
-  color: #475569;
-  background: #e2e8f0;
+  color: var(--dk-text-2, #475569);
+  background: var(--dk-surface-2, #e2e8f0);
 }
 
 /* Sugerencias */
@@ -1028,8 +1028,8 @@ onUnmounted(() => {
   top: calc(100% - 2px);
   left: 12px;
   right: 12px;
-  background: #fff;
-  border: 1.5px solid #e2e8f0;
+  background: var(--dk-surface, #fff);
+  border: 1.5px solid var(--dk-line, #e2e8f0);
   border-top: none;
   border-radius: 0 0 10px 10px;
   list-style: none;
@@ -1050,7 +1050,7 @@ onUnmounted(() => {
   transition: background 0.15s;
 }
 .suggestion-item:hover {
-  background: #f8fafc;
+  background: var(--dk-surface-2, #f8fafc);
 }
 
 .suggestion-type-icon {
@@ -1066,11 +1066,11 @@ onUnmounted(() => {
 .suggestion-name {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--dk-text, #1e293b);
 }
 
 .suggestion-city {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--dk-text-2, #64748b);
 }
 </style>

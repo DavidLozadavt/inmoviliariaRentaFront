@@ -369,8 +369,8 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
 .search-input-wrapper.full-width input {
   width: 100%;
   border-radius: 16px;
-  background: #f8f9fa;
-  border: 2px solid #eee;
+  background: var(--dk-surface-2, #f8f9fa);
+  border: 2px solid var(--dk-line, #eee);
   padding-left: 50px;
   font-size: 1.05rem;
   transition: all 0.3s ease;
@@ -378,7 +378,7 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
 
 .search-input-wrapper.full-width input:focus {
   border-color: var(--gold);
-  background: white;
+  background: var(--dk-surface, white);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
 }
 
@@ -411,8 +411,8 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
 }
 
 .advanced-btn {
-  background: white;
-  color: #161444;
+  background: var(--dk-surface, white);
+  color: var(--dk-text, #161444);
   border: 2px solid #edeff2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
@@ -438,7 +438,7 @@ onUnmounted(() => window.removeEventListener("scroll", onScroll));
 
 .advanced-btn:hover {
   border-color: #682cbc;
-  background: #fbf8ff;
+  background: var(--dk-tint, #fbf8ff);
   color: #682cbc;
   box-shadow: 0 8px 20px rgba(104, 44, 188, 0.1);
 }

@@ -351,7 +351,7 @@
     z-index: 1;
     border-top: 1px solid rgba(228, 221, 241, .05);
     border-bottom: 1px solid rgba(228, 221, 241, .05);
-    background: rgba(255, 255, 255, .02);
+    background: var(--dk-glass, rgba(255, 255, 255, .02));
     backdrop-filter: blur(20px);
 }
 
@@ -496,7 +496,7 @@
 
 .mvv-card {
     padding: 2.25rem 2rem;
-    background: rgba(255, 255, 255, .022);
+    background: var(--dk-glass, rgba(255, 255, 255, .022));
     border: 1px solid rgba(228, 221, 241, .07);
     border-radius: 16px;
     position: relative;
@@ -519,7 +519,7 @@
 
 .mvv-card:hover {
     border-color: rgba(137, 87, 206, .28);
-    background: rgba(255, 255, 255, .04);
+    background: var(--dk-glass, rgba(255, 255, 255, .04));
     transform: translateY(-5px);
 }
 
@@ -593,7 +593,7 @@
 
 .diff-item {
     padding: 2rem;
-    background: rgba(255, 255, 255, .022);
+    background: var(--dk-glass, rgba(255, 255, 255, .022));
     border: 1px solid rgba(228, 221, 241, .07);
     border-radius: 14px;
     position: relative;
@@ -620,7 +620,7 @@
 .diff-item:hover {
     border-color: rgba(137, 87, 206, .2);
     transform: translateY(-3px);
-    background: rgba(255, 255, 255, .035);
+    background: var(--dk-glass, rgba(255, 255, 255, .035));
 }
 
 .diff-item:hover::after {
@@ -680,7 +680,7 @@
 
 .process-step {
     padding: 2.2rem 1.75rem 2rem;
-    background: rgba(255, 255, 255, .022);
+    background: var(--dk-glass, rgba(255, 255, 255, .022));
     border: 1px solid rgba(228, 221, 241, .07);
     position: relative;
     transition: background 0.3s ease;
@@ -699,7 +699,7 @@
 }
 
 .process-step:hover {
-    background: rgba(255, 255, 255, .038);
+    background: var(--dk-glass, rgba(255, 255, 255, .038));
 }
 
 .process-step__bubble {
@@ -794,7 +794,7 @@
     align-items: center;
     gap: 0.9rem;
     padding: 2rem 1.5rem;
-    background: rgba(255, 255, 255, .022);
+    background: var(--dk-glass, rgba(255, 255, 255, .022));
     border: 1px solid rgba(228, 221, 241, .07);
     border-radius: 14px;
     text-align: center;
@@ -808,7 +808,7 @@
 .team-card:hover {
     border-color: rgba(137, 87, 206, .26);
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, .038);
+    background: var(--dk-glass, rgba(255, 255, 255, .038));
 }
 
 .team-card__avatar {
@@ -867,7 +867,7 @@
 
 .testi-card {
     padding: 2rem;
-    background: rgba(255, 255, 255, .022);
+    background: var(--dk-glass, rgba(255, 255, 255, .022));
     border: 1px solid rgba(228, 221, 241, .07);
     border-radius: 14px;
     display: flex;
@@ -966,7 +966,7 @@
 
 .cta__inner {
     padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 6vw, 5rem);
-    background: rgba(255, 255, 255, .022);
+    background: var(--dk-glass, rgba(255, 255, 255, .022));
     border: 1px solid rgba(228, 221, 241, .07);
     border-radius: 24px;
     text-align: center;

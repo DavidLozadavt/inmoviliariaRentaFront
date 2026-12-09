@@ -70,8 +70,8 @@ const legalSections = computed(() => [
 .legal-container {
   position: relative;
   min-height: 100vh;
-  background-color: #ffffff;
-  color: #16123b;
+  background-color: var(--dk-surface, #ffffff);
+  color: var(--dk-text, #16123b);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -96,9 +96,9 @@ const legalSections = computed(() => [
 }
 
 .blob-1 { width: 500px; height: 500px; background: #925fda; top: -100px; right: -100px; }
-.blob-2 { width: 400px; height: 400px; background: #ffffff; bottom: -50px; left: -50px; animation-delay: -5s; }
+.blob-2 { width: 400px; height: 400px; background: var(--dk-surface, #ffffff); bottom: -50px; left: -50px; animation-delay: -5s; }
 .blob-3 { width: 300px; height: 300px; background: #925fda; top: 40%; left: 10%; opacity: 0.1; animation-delay: -10s; }
-.blob-4 { width: 600px; height: 600px; background: #ffffff; top: 20%; right: 20%; opacity: 0.1; }
+.blob-4 { width: 600px; height: 600px; background: var(--dk-surface, #ffffff); top: 20%; right: 20%; opacity: 0.1; }
 
 @keyframes float {
   0% { transform: translate(0, 0) scale(1); }
@@ -121,7 +121,7 @@ const legalSections = computed(() => [
 
 .legal-eyebrow {
   display: inline-block;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 4px;
@@ -157,7 +157,7 @@ const legalSections = computed(() => [
 
 .legal-section {
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(146, 95, 218, 0.1);
+  border-bottom: 1px solid var(--dk-line, rgba(146, 95, 218, 0.1));
 }
 
 .legal-section:last-child {
@@ -167,12 +167,12 @@ const legalSections = computed(() => [
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   margin-bottom: 1.25rem;
 }
 
 .section-body {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   line-height: 1.8;
   font-size: 1.1rem;
 }
@@ -193,7 +193,7 @@ const legalSections = computed(() => [
 .legal-footer {
   margin-top: 5rem;
   padding-top: 3rem;
-  border-top: 1px solid rgba(146, 95, 218, 0.2);
+  border-top: 1px solid var(--dk-line, rgba(146, 95, 218, 0.2));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -202,7 +202,7 @@ const legalSections = computed(() => [
 }
 
 .legal-footer p {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 0.9rem;
 }
 
@@ -210,12 +210,12 @@ const legalSections = computed(() => [
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   text-decoration: none;
   font-weight: 600;
   transition: all 0.3s ease;
   padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(146, 95, 218, 0.3);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.3));
   border-radius: 50px;
 }
 

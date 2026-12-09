@@ -116,6 +116,7 @@
 
 
 <script setup>
+import { PLACEHOLDER_IMAGE } from '@/utils/placeholderImage'
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -131,7 +132,7 @@ const props = defineProps({
   }
 })
 
-const DEFAULT_IMAGE = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZjhmOWZhIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM2Yzc1N2QiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbWFnZW4gbm8gZGlzcG9uaWJsZTwvdGV4dD48L3N2Zz4="
+const DEFAULT_IMAGE = PLACEHOLDER_IMAGE
 
 // Refs
 const currentIndex = ref(0)
@@ -368,7 +369,7 @@ onUnmounted(() => {
 /* ==================== ESTRUCTURA PRINCIPAL ==================== */
 .modern-carousel {
   width: 100%;
-  background: #fbf8ff;
+  background: var(--dk-tint, #fbf8ff);
   position: relative;
   overflow: hidden;
 }
@@ -516,11 +517,11 @@ onUnmounted(() => {
   /* Reducido de 12px 24px */
   border-radius: 40px;
   /* Reducido de 50px */
-  border: 1px solid rgba(146, 95, 218, 0.5);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.5));
   font-size: 13px;
   /* Reducido de 14px */
   font-weight: 700;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   text-transform: uppercase;
   letter-spacing: 0.8px;
   /* Reducido de 1px */
@@ -557,7 +558,7 @@ onUnmounted(() => {
   font-size: clamp(28px, 5vw, 48px);
   /* Reducido de clamp(32px, 5vw, 56px) */
   font-weight: 800;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   margin-bottom: 25px;
   /* Reducido de 30px */
   line-height: 1.2;
@@ -583,14 +584,14 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   /* Reducido de 10px */
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--dk-glass, rgba(255, 255, 255, 0.08));
   backdrop-filter: blur(10px);
   padding: 12px 20px;
   /* Reducido de 14px 22px */
   border-radius: 14px;
   /* Reducido de 16px */
-  border: 1px solid #ebe3f8;
-  color: #16123b;
+  border: 1px solid var(--dk-line, #ebe3f8);
+  color: var(--dk-text, #16123b);
   font-size: 14px;
   /* Reducido de 16px */
   font-weight: 600;
@@ -601,7 +602,7 @@ onUnmounted(() => {
 }
 
 .feature-chip:hover {
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   transform: translateY(-2px);
   /* Reducido de -3px */
   box-shadow: 0 5px 18px rgba(70, 30, 150, 0.12);
@@ -610,8 +611,8 @@ onUnmounted(() => {
 
 .price-chip {
   background: linear-gradient(135deg, rgba(146, 95, 218, 0.3), rgba(155, 112, 214, 0.3));
-  border-color: rgba(146, 95, 218, 0.5);
-  color: #925fda;
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.5));
+  color: var(--dk-ink, #925fda);
 }
 
 .property-details {
@@ -629,7 +630,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 6px;
   /* Reducido de 8px */
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 14px;
   /* Reducido de 15px */
   font-weight: 500;
@@ -641,7 +642,7 @@ onUnmounted(() => {
   gap: 10px;
   /* Reducido de 12px */
   background: linear-gradient(135deg, #925fda, #5f1fb8);
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   border: none;
   padding: 14px 28px;
   /* Reducido de 16px 32px */
@@ -701,11 +702,11 @@ onUnmounted(() => {
   /* Reducido de 16px 24px */
   border-radius: 40px;
   /* Reducido de 50px */
-  border: 1px solid rgba(146, 95, 218, 0.3);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.3));
   font-size: 16px;
   /* Reducido de 18px */
   font-weight: 700;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   box-shadow: 0 6px 20px rgba(70, 30, 150, 0.12);
   /* Reducida sombra */
 }
@@ -713,15 +714,15 @@ onUnmounted(() => {
 .counter-current {
   font-size: 24px;
   /* Reducido de 28px */
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .counter-separator {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 .counter-total {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 /* ==================== BARRA DE PROGRESO ==================== */
@@ -755,9 +756,9 @@ onUnmounted(() => {
   /* Reducido de 60px */
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(146, 95, 218, 0.3);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.3));
   border-radius: 50%;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-size: 18px;
   /* Reducido de 20px */
   cursor: pointer;
@@ -840,14 +841,14 @@ onUnmounted(() => {
   padding: 45px 7%;
   /* Reducido de 60px 8% */
   background: linear-gradient(180deg, rgba(9, 8, 28, 0.5), rgba(9, 8, 28, 0.8));
-  border-top: 1px solid rgba(146, 95, 218, 0.2);
+  border-top: 1px solid var(--dk-line, rgba(146, 95, 218, 0.2));
 }
 
 .thumbnails-title {
   font-size: 22px;
   /* Reducido de 24px */
   font-weight: 700;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   margin-bottom: 25px;
   /* Reducido de 30px */
   display: flex;
@@ -859,7 +860,7 @@ onUnmounted(() => {
 }
 
 .thumbnails-title svg {
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-size: 24px;
   /* Reducido de 28px */
 }
@@ -886,7 +887,7 @@ onUnmounted(() => {
 }
 
 .thumbnails-wrapper::-webkit-scrollbar-track {
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   border-radius: 3px;
   /* Reducido de 4px */
 }
@@ -900,14 +901,14 @@ onUnmounted(() => {
 .thumbnail-card {
   flex: 0 0 250px;
   /* Reducido de 280px */
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--dk-glass, rgba(255, 255, 255, 0.05));
   border-radius: 14px;
   /* Reducido de 16px */
   overflow: hidden;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   /* Reducido tiempo de 0.3s */
-  border: 2px solid rgba(146, 95, 218, 0.2);
+  border: 2px solid var(--dk-line, rgba(146, 95, 218, 0.2));
   position: relative;
 }
 
@@ -973,7 +974,7 @@ onUnmounted(() => {
   font-size: 14px;
   /* Reducido de 15px */
   font-weight: 600;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   margin-bottom: 6px;
   /* Reducido de 8px */
   line-height: 1.3;
@@ -983,7 +984,7 @@ onUnmounted(() => {
   font-size: 15px;
   /* Reducido de 16px */
   font-weight: 700;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .thumbnail-index {
@@ -1019,9 +1020,9 @@ onUnmounted(() => {
   /* Reducido de 48px */
   background: rgba(146, 95, 218, 0.3);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(146, 95, 218, 0.5);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.5));
   border-radius: 50%;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-size: 16px;
   /* Reducido de 18px */
   cursor: pointer;
@@ -1251,7 +1252,7 @@ onUnmounted(() => {
 .slide-overlay { background: linear-gradient(90deg, #fbf8ff 38%, rgba(251, 248, 255, 0.6) 55%, rgba(251, 248, 255, 0) 75%); }
 .particles { display: none; }
 .property-title { color: var(--nx-text); font-size: clamp(1.6rem, 3vw, 2.4rem); }
-.nav-btn, .properties-counter { background: #fff; border: 1px solid var(--nx-border); }
+.nav-btn, .properties-counter { background: var(--dk-surface, #fff); border: 1px solid var(--nx-border); }
 .nav-indicators { bottom: 75px; }
 .progress-container { bottom: auto; top: 0; background: rgba(124, 58, 237, 0.12); }
 @media (min-width: 769px) {

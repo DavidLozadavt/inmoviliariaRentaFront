@@ -522,7 +522,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   padding-top: 65px;
   position: relative;
   overflow-x: hidden;
-  background: #fbf8ff;
+  background: var(--dk-tint, #fbf8ff);
 }
 
 .cp-page::before {
@@ -590,7 +590,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   margin-bottom: 0.6rem;
 }
 
@@ -606,7 +606,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-title {
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 800;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   line-height: 1.15;
   margin: 0 0 0.4rem;
   letter-spacing: -0.02em;
@@ -615,13 +615,13 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 
 .cp-title em {
   font-style: italic;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-weight: 500;
 }
 
 .cp-subtitle {
   font-size: 0.95rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
@@ -662,8 +662,8 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 
 /* ── Sections ────────────────────────────────────────────────── */
 .cp-section {
-  background: #ffffff;
-  border: 1px solid rgba(146, 95, 218, 0.2);
+  background: var(--dk-surface, #ffffff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.2));
   border-radius: 18px;
   padding: 1.75rem;
   margin-bottom: 1.5rem;
@@ -677,7 +677,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   gap: 1rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(146, 95, 218, 0.15);
+  border-bottom: 1px solid var(--dk-line, rgba(146, 95, 218, 0.15));
 }
 
 .cp-section__icon {
@@ -685,11 +685,11 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   height: 40px;
   border-radius: 10px;
   background: rgba(146, 95, 218, 0.12);
-  border: 1px solid rgba(146, 95, 218, 0.25);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.25));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   flex-shrink: 0;
   font-size: 1rem;
 }
@@ -697,13 +697,13 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-section__title {
   font-size: 1rem;
   font-weight: 700;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   margin: 0 0 0.2rem;
 }
 
 .cp-section__desc {
   font-size: 0.82rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
@@ -727,7 +727,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-field label {
   font-size: 0.79rem;
   font-weight: 700;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
@@ -741,10 +741,10 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-field textarea,
 .cp-field select {
   padding: 0.75rem 1rem;
-  background: #f6f1ff;
-  border: 1px solid rgba(146, 95, 218, 0.22);
+  background: var(--dk-tint, #f6f1ff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.22));
   border-radius: 10px;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   font-family: inherit;
   font-size: 0.9rem;
   transition: all 0.2s;
@@ -753,15 +753,15 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 
 .cp-field input::placeholder,
 .cp-field textarea::placeholder {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 .cp-field input:focus,
 .cp-field textarea:focus,
 .cp-field select:focus {
   outline: none;
-  border-color: rgba(146, 95, 218, 0.6);
-  background: #f6f1ff;
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.6));
+  background: var(--dk-tint, #f6f1ff);
   box-shadow: 0 0 0 3px rgba(146, 95, 218, 0.1);
 }
 
@@ -770,8 +770,8 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 }
 
 .cp-field select option {
-  background: #ffffff;
-  color: #16123b;
+  background: var(--dk-surface, #ffffff);
+  color: var(--dk-text, #16123b);
 }
 
 .cp-field textarea {
@@ -790,15 +790,15 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-input-addon {
   display: flex;
   align-items: stretch;
-  border: 1px solid rgba(146, 95, 218, 0.22);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.22));
   border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
 }
 
 .cp-input-addon:focus-within {
-  border-color: rgba(146, 95, 218, 0.6);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.6));
   box-shadow: 0 0 0 3px rgba(146, 95, 218, 0.1);
 }
 
@@ -818,7 +818,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   align-items: center;
   padding: 0 0.85rem;
   background: rgba(146, 95, 218, 0.1);
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-size: 0.85rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -851,14 +851,14 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   margin-top: 1rem;
   padding: 0.8rem 1rem;
   background: rgba(146, 95, 218, 0.08);
-  border: 1px solid rgba(146, 95, 218, 0.2);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.2));
   border-radius: 10px;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 0.84rem;
 }
 
 .cp-info-banner svg {
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   flex-shrink: 0;
 }
 
@@ -875,22 +875,22 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   align-items: center;
   gap: 0.6rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(146, 95, 218, 0.18);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.18));
   border-radius: 10px;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   cursor: pointer;
   transition: all 0.2s;
   user-select: none;
 }
 
 .cp-service:hover {
-  border-color: rgba(146, 95, 218, 0.4);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.4));
   background: rgba(146, 95, 218, 0.06);
   transform: translateY(-1px);
 }
 
 .cp-service--on {
-  border-color: rgba(146, 95, 218, 0.55);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.55));
   background: rgba(146, 95, 218, 0.1);
   box-shadow: 0 0 0 2px rgba(146, 95, 218, 0.12);
 }
@@ -904,14 +904,14 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 }
 
 .cp-service__check {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 0.9rem;
   flex-shrink: 0;
   transition: color 0.2s;
 }
 
 .cp-service--on .cp-service__check {
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .cp-service__ico {
@@ -920,25 +920,25 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 0.85rem;
   flex-shrink: 0;
   transition: color 0.2s;
 }
 
 .cp-service--on .cp-service__ico {
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .cp-service__name {
   font-size: 0.82rem;
   font-weight: 500;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   transition: color 0.2s;
 }
 
 .cp-service--on .cp-service__name {
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   font-weight: 600;
 }
 
@@ -948,17 +948,17 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   justify-content: space-between;
   padding: 0.7rem 1rem;
   background: rgba(146, 95, 218, 0.08);
-  border: 1px solid rgba(146, 95, 218, 0.25);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.25));
   border-radius: 10px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   gap: 1rem;
 }
 
 .cp-btn-clear {
   background: none;
-  border: 1px solid rgba(146, 95, 218, 0.3);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.3));
   color: rgba(146, 95, 218, 0.7);
   font-family: inherit;
   font-size: 0.78rem;
@@ -969,8 +969,8 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 }
 
 .cp-btn-clear:hover {
-  color: #925fda;
-  border-color: rgba(146, 95, 218, 0.6);
+  color: var(--dk-ink, #925fda);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.6));
   background: rgba(146, 95, 218, 0.08);
 }
 
@@ -979,7 +979,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   align-items: center;
   gap: 0.5rem;
   font-size: 0.82rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 /* ── Imágenes ────────────────────────────────────────────────── */
@@ -988,19 +988,19 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 }
 
 .cp-dropzone {
-  border: 2px dashed rgba(146, 95, 218, 0.3);
+  border: 2px dashed var(--dk-line, rgba(146, 95, 218, 0.3));
   border-radius: 14px;
   padding: 3rem 2rem;
   text-align: center;
   cursor: pointer;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   transition: all 0.3s;
   margin-bottom: 1.5rem;
 }
 
 .cp-dropzone:hover,
 .cp-dropzone--dragging {
-  border-color: rgba(146, 95, 218, 0.65);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.65));
   background: rgba(146, 95, 218, 0.05);
   transform: translateY(-2px);
 }
@@ -1015,20 +1015,20 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-dropzone h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0 0 0.4rem;
 }
 
 .cp-dropzone p {
   font-size: 0.82rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
 .cp-progress {
   position: relative;
   height: 7px;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   border-radius: 100px;
   overflow: hidden;
   margin-bottom: 1.5rem;
@@ -1048,7 +1048,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   transform: translate(-50%, -50%);
   font-size: 0.7rem;
   font-weight: 700;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
 }
 
 .cp-images-grid {
@@ -1060,8 +1060,8 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-img-card {
   border-radius: 14px;
   overflow: hidden;
-  background: #f6f1ff;
-  border: 1px solid rgba(146, 95, 218, 0.15);
+  background: var(--dk-tint, #f6f1ff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.15));
   transition: all 0.3s;
 }
 
@@ -1092,7 +1092,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   top: 0.6rem;
   left: 0.6rem;
   background: linear-gradient(135deg, #925fda, #5f1fb8);
-  color: #09081c;
+  color: var(--dk-text, #09081c);
   padding: 0.3rem 0.65rem;
   border-radius: 7px;
   font-size: 0.7rem;
@@ -1122,9 +1122,9 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--dk-glass, rgba(255, 255, 255, 0.92));
   border: none;
-  color: #09081c;
+  color: var(--dk-text, #09081c);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1151,18 +1151,18 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   justify-content: space-between;
   align-items: center;
   padding: 0.6rem 0.85rem;
-  border-top: 1px solid rgba(146, 95, 218, 0.12);
+  border-top: 1px solid var(--dk-line, rgba(146, 95, 218, 0.12));
 }
 
 .cp-img-num {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .cp-img-size {
   font-size: 0.72rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 .cp-no-images {
@@ -1171,7 +1171,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   align-items: center;
   gap: 0.75rem;
   padding: 3rem 2rem;
-  border: 2px dashed rgba(146, 95, 218, 0.15);
+  border: 2px dashed var(--dk-line, rgba(146, 95, 218, 0.15));
   border-radius: 14px;
   text-align: center;
 }
@@ -1184,13 +1184,13 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 .cp-no-images h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
 .cp-no-images p {
   font-size: 0.85rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
@@ -1227,10 +1227,10 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   align-items: center;
   gap: 7px;
   padding: 0.8rem 1.5rem;
-  background: #f6f1ff;
-  border: 1px solid rgba(146, 95, 218, 0.25);
+  background: var(--dk-tint, #f6f1ff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.25));
   border-radius: 11px;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -1240,7 +1240,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
 
 .cp-btn-secondary:hover:not(:disabled) {
   background: rgba(146, 95, 218, 0.08);
-  color: #16123b;
+  color: var(--dk-text, #16123b);
 }
 
 .cp-btn-secondary:disabled {
@@ -1256,7 +1256,7 @@ const handleLocationCancel = () => { showLocationModal.value = false }
   background: linear-gradient(135deg, #925fda, #5f1fb8);
   border: none;
   border-radius: 11px;
-  color: #09081c;
+  color: var(--dk-text, #09081c);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;

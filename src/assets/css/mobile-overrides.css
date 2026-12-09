@@ -15,7 +15,7 @@
 
     body {
         padding-bottom: calc(75px + var(--safe-area-bottom)) !important;
-        background: #fafafa !important;
+        background: var(--dk-surface-2, #fafafa) !important;
     }
 
     .nav-item-mobile {
@@ -28,7 +28,7 @@
     }
 
     .nav-item-mobile.active {
-        color: #925fda !important;
+        color: var(--dk-ink, #925fda) !important;
     }
 
     /* --- Voice Assistant Fix --- */

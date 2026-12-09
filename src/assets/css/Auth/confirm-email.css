@@ -85,7 +85,7 @@
   display: block;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #4b5563;
+  color: var(--dk-text-2, #4b5563);
   margin-bottom: 1rem;
   text-align: center;
 }
@@ -103,17 +103,17 @@
   text-align: center;
   font-size: 1.5rem;
   font-weight: 700;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--dk-line, #e5e7eb);
   border-radius: 12px;
-  background: #f9fafb;
-  color: #1f2937;
+  background: var(--dk-surface-2, #f9fafb);
+  color: var(--dk-text, #1f2937);
   transition: all 0.3s ease;
   outline: none;
 }
 
 .otp-input:focus {
   border-color: #161444;
-  background: white;
+  background: var(--dk-surface, white);
   box-shadow: 0 0 0 4px rgba(22, 20, 68, 0.1);
   transform: scale(1.05);
 }
@@ -125,7 +125,7 @@
 
 .otp-input.input-error {
   border-color: #ef4444;
-  background: #fef2f2;
+  background: var(--dk-bad-bg, #fef2f2);
   animation: shake 0.5s ease;
 }
 
@@ -155,14 +155,14 @@
 
 .resend-text {
   font-size: 0.95rem;
-  color: #6b7280;
+  color: var(--dk-text-2, #6b7280);
   margin: 0;
 }
 
 .resend-btn {
   background: none;
   border: none;
-  color: #161444;
+  color: var(--dk-text, #161444);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
@@ -192,7 +192,7 @@
 .mini-spinner {
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(22, 20, 68, 0.3);
+  border: 2px solid var(--dk-line, rgba(22, 20, 68, 0.3));
   border-top: 2px solid #161444;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -206,7 +206,7 @@
 
 .alternative-text {
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--dk-text-2, #6b7280);
   margin: 0;
 }
 
@@ -216,7 +216,7 @@
   align-items: center;
   gap: 0.75rem;
   background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-  color: #065f46;
+  color: var(--dk-ok, #065f46);
   padding: 1rem 1.25rem;
   border-radius: 12px;
   margin-bottom: 1.5rem;

@@ -83,7 +83,7 @@ function getPropertyImage(p: MapProperty) {
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1.5px solid var(--border);
-    background: #fff;
+    background: var(--dk-surface, #fff);
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
@@ -104,7 +104,7 @@ function getPropertyImage(p: MapProperty) {
 }
 
 .property-card:hover {
-    background: #faf9f7;
+    background: var(--dk-tint, #faf9f7);
     transform: translateX(-4px);
     z-index: 2;
     box-shadow: -4px 0 15px rgba(20, 18, 63, 0.05);
