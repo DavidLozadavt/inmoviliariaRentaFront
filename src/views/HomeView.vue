@@ -1228,7 +1228,7 @@ onUnmounted(() => {
   cursor: pointer;
   border-radius: 20px;
   overflow: hidden;
-  border: 2px solid #ebe3f8;
+  border: 2px solid var(--dk-line, #ebe3f8);
   box-shadow: 0 24px 64px rgba(70, 30, 150, 0.12);
   min-height: 320px;
   transition: box-shadow 0.3s ease, transform 0.3s ease;
@@ -1254,7 +1254,7 @@ onUnmounted(() => {
   left: 14px;
   width: calc(100% - 28px);
   max-width: 280px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--dk-glass, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(12px);
   border-radius: 16px;
   padding: 10px;
@@ -1262,7 +1262,7 @@ onUnmounted(() => {
   gap: 12px;
   z-index: 20;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-  border: 1px solid #ebe3f8;
+  border: 1px solid var(--dk-line, #ebe3f8);
   transition: all 0.3s ease;
   animation: slide-in-top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1270,7 +1270,7 @@ onUnmounted(() => {
 .map-mini-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
 }
 
 .mini-card-img {
@@ -1298,14 +1298,14 @@ onUnmounted(() => {
 .mini-card-price {
   font-size: 15px;
   font-weight: 800;
-  color: #1e40af;
+  color: var(--dk-info, #1e40af);
   margin-bottom: 2px;
 }
 
 .mini-card-title {
   font-size: 12px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--dk-text, #1e293b);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1314,7 +1314,7 @@ onUnmounted(() => {
 
 .mini-card-city {
   font-size: 10px;
-  color: #64748b;
+  color: var(--dk-text-2, #64748b);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -1324,7 +1324,7 @@ onUnmounted(() => {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #f1f5f9;
+  background: var(--dk-surface-2, #f1f5f9);
   border: none;
   display: flex;
   align-items: center;
@@ -1376,11 +1376,11 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid #ebe3f8;
-  color: #16123b;
+  border: 1px solid var(--dk-line, #ebe3f8);
+  color: var(--dk-text, #16123b);
   font-size: 14px;
   font-weight: 600;
   padding: 10px 22px;
@@ -1391,7 +1391,7 @@ onUnmounted(() => {
 }
 
 .map-preview-wrapper:hover .map-overlay-content {
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   transform: scale(1.04);
   box-shadow: 0 6px 28px rgba(70, 30, 150, 0.12);
 }
@@ -1408,10 +1408,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid #ebe3f8;
+  border: 1px solid var(--dk-line, #ebe3f8);
   border-radius: 50px;
   padding: 5px 12px;
   z-index: 10;
@@ -1429,7 +1429,7 @@ onUnmounted(() => {
 .live-text {
   font-size: 11px;
   font-weight: 700;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1454,7 +1454,7 @@ onUnmounted(() => {
   bottom: 14px;
   left: 14px;
   right: 14px;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1.5px solid rgba(137, 83, 212, 0.4);
@@ -1478,20 +1478,20 @@ onUnmounted(() => {
 .hot-text {
   font-size: 13px;
   font-weight: 600;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   letter-spacing: 0.01em;
   line-height: 1.2;
 }
 
 .city-name-highlight {
-  color: #8953d4;
+  color: var(--dk-ink, #8953d4);
   font-weight: 850;
   font-size: 14px;
   text-transform: uppercase;
 }
 
 .city-stats-info {
-  color: #16123b;
+  color: var(--dk-text, #16123b);
 }
 
 .trend-label {
@@ -1551,7 +1551,7 @@ onUnmounted(() => {
   .hero-title {
     font-size: 2.2rem !important;
     line-height: 1.1 !important;
-    color: #16123b;
+    color: var(--dk-text, #16123b);
     margin-bottom: 18px !important;
     font-weight: 900 !important;
     letter-spacing: -0.5px !important;
@@ -1560,7 +1560,7 @@ onUnmounted(() => {
 
   .hero-description {
     font-size: 1.05rem !important;
-    color: #5b5680;
+    color: var(--dk-text-2, #5b5680);
     margin-bottom: 35px !important;
     line-height: 1.6 !important;
     max-width: 100% !important;
@@ -1576,10 +1576,10 @@ onUnmounted(() => {
   }
 
   .stat-inline-item {
-    background: #f6f1ff;
+    background: var(--dk-tint, #f6f1ff);
     padding: 12px 15px !important;
     border-radius: 16px !important;
-    border: 1px solid #ebe3f8 !important;
+    border: 1px solid var(--dk-line, #ebe3f8) !important;
     text-align: center !important;
     min-width: 90px !important;
   }
@@ -1590,14 +1590,14 @@ onUnmounted(() => {
 
   .stat-inline-number {
     font-size: 1.25rem !important;
-    color: #925fda !important; /* Color NexiLiving Gold */
+    color: var(--dk-ink, #925fda) !important; /* Color NexiLiving Gold */
     font-weight: 800 !important;
   }
 
   .stat-inline-label {
     font-size: 0.6rem !important;
     text-transform: uppercase !important;
-    color: #5b5680;
+    color: var(--dk-text-2, #5b5680);
     letter-spacing: 0.5px !important;
   }
 
@@ -1613,7 +1613,7 @@ onUnmounted(() => {
     border-radius: 24px !important;
     overflow: hidden !important;
     box-shadow: 0 20px 50px rgba(70, 30, 150, 0.12) !important;
-    background: #ffffff;
+    background: var(--dk-surface, #ffffff);
     z-index: 99 !important; /* Salir de cualquier capa inferior */
     border: 4px solid #925fda !important;
     position: relative !important;
@@ -1629,7 +1629,7 @@ onUnmounted(() => {
     visibility: visible !important;
     opacity: 1 !important;
     border: none !important;
-    background: #ffffff;
+    background: var(--dk-surface, #ffffff);
     z-index: 100 !important;
   }
 
@@ -1659,9 +1659,9 @@ onUnmounted(() => {
   :deep(.search-container) {
     border-radius: 20px !important;
     padding: 25px 20px !important;
-    background: #ffffff !important;
+    background: var(--dk-surface, #ffffff) !important;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
-    border: 1px solid rgba(146, 95, 218, 0.3) !important;
+    border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.3)) !important;
     width: 92% !important;
     margin: 0 auto !important;
   }
@@ -1683,7 +1683,7 @@ onUnmounted(() => {
     height: 56px !important;
     width: 100% !important;
     border-radius: 12px !important;
-    background: #ffffff;
+    background: var(--dk-surface, #ffffff);
     font-weight: 800 !important;
     font-size: 17px !important;
   }
@@ -1734,12 +1734,12 @@ onUnmounted(() => {
 .hotcity-badge {
   display: flex;
   align-items: center;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   backdrop-filter: blur(8px);
   padding: 6px 14px;
   border-radius: 40px;
   border: 1.5px solid var(--gold);
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   font-weight: 700;
   font-size: 13px;
   white-space: nowrap;
@@ -1796,7 +1796,7 @@ onUnmounted(() => {
   position: absolute;
   bottom: 20px;
   left: 20px;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   backdrop-filter: blur(10px);
   border: 1px solid var(--gold);
   border-radius: 12px;
@@ -1804,7 +1804,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 8px 25px rgba(70, 30, 150, 0.12);
@@ -1871,7 +1871,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   backdrop-filter: blur(30px) saturate(150%);
   z-index: -1;
 }
@@ -1888,7 +1888,7 @@ onUnmounted(() => {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1935,7 +1935,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   backdrop-filter: blur(35px) saturate(180%);
   z-index: -1;
 }
@@ -1966,14 +1966,14 @@ onUnmounted(() => {
 }
 
 .alert-title {
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   font-size: 18px;
   font-weight: 800;
   margin: 0 0 4px 0;
 }
 
 .alert-sub {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 14px;
   margin: 0;
   line-height: 1.5;
@@ -2046,8 +2046,8 @@ onUnmounted(() => {
 }
 
 .alert-btn-close {
-  background: #f6f1ff;
-  color: #16123b;
+  background: var(--dk-tint, #f6f1ff);
+  color: var(--dk-text, #16123b);
   border: none;
   width: 32px;
   height: 32px;
@@ -2060,7 +2060,7 @@ onUnmounted(() => {
 }
 
 .alert-btn-close:hover {
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   transform: rotate(90deg);
 }
 
@@ -2075,7 +2075,7 @@ onUnmounted(() => {
 
 .alert--none {
   border-left: 5px solid #f97316;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
 }
 
 .alert--none .alert-icon-box {

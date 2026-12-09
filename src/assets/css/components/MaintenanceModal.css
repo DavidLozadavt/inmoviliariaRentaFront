@@ -23,7 +23,7 @@
 }
 
 .modal-content {
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   padding: 2rem;
   border-radius: 1rem;
   width: 90%;
@@ -47,7 +47,7 @@
   right: 1rem;
   font-size: 1.8rem;
   cursor: pointer;
-  color: #666;
+  color: var(--dk-text-2, #666);
   transition: color 0.3s;
   background: none;
   border: none;
@@ -78,7 +78,7 @@
 .form-group label {
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #333;
+  color: var(--dk-text, #333);
   font-size: 0.95rem;
 }
 
@@ -91,7 +91,7 @@
   border: 2px dashed #d1d5db;
   border-radius: 8px;
   transition: all 0.3s ease;
-  background: #fafafa;
+  background: var(--dk-surface-2, #fafafa);
 }
 
 .file-label:hover {
@@ -111,10 +111,10 @@
 .form-group textarea {
   padding: 0.8rem;
   border-radius: 8px;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--dk-line, #e5e7eb);
   font-size: 1rem;
   transition: all 0.3s ease;
-  background: white;
+  background: var(--dk-surface, white);
 }
 
 .form-group select:focus,
@@ -127,21 +127,21 @@
 .char-counter {
   text-align: right;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--dk-text-2, #6b7280);
   margin-top: 0.25rem;
 }
 
 .upload-progress {
   margin-top: 1rem;
   padding: 1rem;
-  background: #f3f4f6;
+  background: var(--dk-surface-2, #f3f4f6);
   border-radius: 8px;
 }
 
 .progress-bar {
   width: 100%;
   height: 6px;
-  background: #e5e7eb;
+  background: var(--dk-surface-2, #e5e7eb);
   border-radius: 3px;
   overflow: hidden;
   margin-bottom: 0.5rem;
@@ -156,7 +156,7 @@
 
 .progress-text {
   font-size: 0.85rem;
-  color: #4b5563;
+  color: var(--dk-text-2, #4b5563);
   font-weight: 500;
 }
 
@@ -164,7 +164,7 @@
   position: relative;
   margin-top: 1rem;
   padding: 1rem;
-  background: #f8f9fa;
+  background: var(--dk-surface-2, #f8f9fa);
   border-radius: 8px;
   border: 1px solid #e9ecef;
   display: flex;
@@ -189,13 +189,13 @@
 
 .image-name {
   font-weight: 600;
-  color: #374151;
+  color: var(--dk-text, #374151);
   font-size: 0.9rem;
 }
 
 .image-size {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--dk-text-2, #6b7280);
 }
 
 .remove-image-btn {
@@ -222,12 +222,12 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  background: #d1fae5;
+  background: var(--dk-ok-bg, #d1fae5);
   border: 1px solid #a7f3d0;
   border-radius: 8px;
   margin-top: 1rem;
   font-size: 0.9rem;
-  color: #065f46;
+  color: var(--dk-ok, #065f46);
 }
 
 .success-icon {
@@ -299,7 +299,7 @@
   width: 16px;
   height: 16px;
   border: 2px solid transparent;
-  border-top: 2px solid white;
+  border-top: 2px solid var(--dk-line-w, white);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

@@ -510,7 +510,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   padding-top: 65px;
   position: relative;
   overflow-x: hidden;
-  background: #fbf8ff;
+  background: var(--dk-tint, #fbf8ff);
 }
 
 .ep-page::before {
@@ -574,7 +574,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 2px solid rgba(146, 95, 218, 0.2);
+  border: 2px solid var(--dk-line, rgba(146, 95, 218, 0.2));
   border-top-color: #925fda;
   animation: spin 0.9s linear infinite;
 }
@@ -587,13 +587,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-state p {
   font-size: 0.95rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 .ep-state h2 {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   margin: 0;
 }
 
@@ -618,7 +618,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   background: linear-gradient(135deg, #925fda, #5f1fb8);
   border: none;
   border-radius: 10px;
-  color: #09081c;
+  color: var(--dk-text, #09081c);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
@@ -650,23 +650,23 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-bc-item {
   font-size: 0.8rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .ep-bc-item:hover {
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .ep-bc-sep {
   font-size: 0.65rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 .ep-bc-current {
   font-size: 0.8rem;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-weight: 600;
 }
 
@@ -685,7 +685,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   margin-bottom: 0.6rem;
 }
 
@@ -701,7 +701,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-title {
   font-size: clamp(1.9rem, 4vw, 2.6rem);
   font-weight: 800;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   line-height: 1.15;
   margin: 0 0 0.4rem;
   letter-spacing: -0.02em;
@@ -710,7 +710,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-subtitle {
   font-size: 0.9rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
@@ -719,19 +719,19 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   height: 56px;
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(146, 95, 218, 0.2), rgba(95, 31, 184, 0.1));
-  border: 1px solid rgba(146, 95, 218, 0.35);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.35));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-size: 1.3rem;
   flex-shrink: 0;
 }
 
 /* Sections */
 .ep-section {
-  background: #ffffff;
-  border: 1px solid rgba(146, 95, 218, 0.2);
+  background: var(--dk-surface, #ffffff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.2));
   border-radius: 18px;
   padding: 1.75rem;
   margin-bottom: 1.5rem;
@@ -745,7 +745,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   gap: 1rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(146, 95, 218, 0.15);
+  border-bottom: 1px solid var(--dk-line, rgba(146, 95, 218, 0.15));
 }
 
 .ep-section__ico {
@@ -753,24 +753,24 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   height: 40px;
   border-radius: 10px;
   background: rgba(146, 95, 218, 0.12);
-  border: 1px solid rgba(146, 95, 218, 0.25);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.25));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   flex-shrink: 0;
 }
 
 .ep-section__title {
   font-size: 1rem;
   font-weight: 700;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   margin: 0 0 0.2rem;
 }
 
 .ep-section__desc {
   font-size: 0.82rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
@@ -797,7 +797,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   gap: 0.45rem;
   font-size: 0.79rem;
   font-weight: 700;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
@@ -810,10 +810,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-field textarea,
 .ep-field select {
   padding: 0.75rem 1rem;
-  background: #f6f1ff;
-  border: 1px solid rgba(146, 95, 218, 0.22);
+  background: var(--dk-tint, #f6f1ff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.22));
   border-radius: 10px;
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   font-family: inherit;
   font-size: 0.9rem;
   transition: all 0.2s;
@@ -822,15 +822,15 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-field input::placeholder,
 .ep-field textarea::placeholder {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 .ep-field input:focus,
 .ep-field textarea:focus,
 .ep-field select:focus {
   outline: none;
-  border-color: rgba(146, 95, 218, 0.6);
-  background: #f6f1ff;
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.6));
+  background: var(--dk-tint, #f6f1ff);
   box-shadow: 0 0 0 3px rgba(146, 95, 218, 0.1);
 }
 
@@ -839,8 +839,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 }
 
 .ep-field select option {
-  background: #ffffff;
-  color: #16123b;
+  background: var(--dk-surface, #ffffff);
+  color: var(--dk-text, #16123b);
 }
 
 .ep-field textarea {
@@ -852,15 +852,15 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-input-addon {
   display: flex;
   align-items: stretch;
-  border: 1px solid rgba(146, 95, 218, 0.22);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.22));
   border-radius: 10px;
   overflow: hidden;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .ep-input-addon:focus-within {
-  border-color: rgba(146, 95, 218, 0.6);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.6));
   box-shadow: 0 0 0 3px rgba(146, 95, 218, 0.1);
 }
 
@@ -881,14 +881,14 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   align-items: center;
   padding: 0 0.85rem;
   background: rgba(146, 95, 218, 0.1);
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-size: 0.85rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .ep-addon--right {
-  border-left: 1px solid rgba(146, 95, 218, 0.15);
+  border-left: 1px solid var(--dk-line, rgba(146, 95, 218, 0.15));
 }
 
 .ep-price-help {
@@ -918,10 +918,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   gap: 0.6rem;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0 0 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(146, 95, 218, 0.12);
+  border-bottom: 1px solid var(--dk-line, rgba(146, 95, 218, 0.12));
 }
 
 .ep-imgs-count {
@@ -932,10 +932,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   height: 22px;
   padding: 0 6px;
   background: rgba(146, 95, 218, 0.2);
-  border: 1px solid rgba(146, 95, 218, 0.35);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.35));
   border-radius: 6px;
   font-size: 0.72rem;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
   font-weight: 700;
 }
 
@@ -944,18 +944,18 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 }
 
 .ep-dropzone {
-  border: 2px dashed rgba(146, 95, 218, 0.28);
+  border: 2px dashed var(--dk-line, rgba(146, 95, 218, 0.28));
   border-radius: 12px;
   padding: 2.5rem 2rem;
   text-align: center;
   cursor: pointer;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   transition: all 0.3s;
 }
 
 .ep-dropzone:hover,
 .ep-dropzone--dragging {
-  border-color: rgba(146, 95, 218, 0.6);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.6));
   background: rgba(146, 95, 218, 0.04);
   transform: translateY(-2px);
 }
@@ -970,13 +970,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-dropzone h4 {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0 0 0.3rem;
 }
 
 .ep-dropzone p {
   font-size: 0.8rem;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   margin: 0;
 }
 
@@ -989,8 +989,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-img-card {
   border-radius: 12px;
   overflow: hidden;
-  background: #f6f1ff;
-  border: 1px solid rgba(146, 95, 218, 0.15);
+  background: var(--dk-tint, #f6f1ff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.15));
   transition: all 0.25s;
 }
 
@@ -1021,7 +1021,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   top: 0.5rem;
   left: 0.5rem;
   background: linear-gradient(135deg, #925fda, #5f1fb8);
-  color: #09081c;
+  color: var(--dk-text, #09081c);
   padding: 0.25rem 0.55rem;
   border-radius: 6px;
   font-size: 0.67rem;
@@ -1050,9 +1050,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--dk-glass, rgba(255, 255, 255, 0.9));
   border: none;
-  color: #09081c;
+  color: var(--dk-text, #09081c);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1076,19 +1076,19 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   justify-content: space-between;
   align-items: center;
   padding: 0.55rem 0.8rem;
-  border-top: 1px solid rgba(146, 95, 218, 0.1);
+  border-top: 1px solid var(--dk-line, rgba(146, 95, 218, 0.1));
 }
 
 .ep-img-num {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
 }
 
 .ep-img-main-tag {
   font-size: 0.67rem;
   font-weight: 700;
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 /* Services */
@@ -1103,22 +1103,22 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   align-items: center;
   gap: 0.6rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(146, 95, 218, 0.18);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.18));
   border-radius: 10px;
-  background: #f6f1ff;
+  background: var(--dk-tint, #f6f1ff);
   cursor: pointer;
   transition: all 0.2s;
   user-select: none;
 }
 
 .ep-service:hover {
-  border-color: rgba(146, 95, 218, 0.4);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.4));
   background: rgba(146, 95, 218, 0.06);
   transform: translateY(-1px);
 }
 
 .ep-service--on {
-  border-color: rgba(146, 95, 218, 0.55);
+  border-color: var(--dk-line, rgba(146, 95, 218, 0.55));
   background: rgba(146, 95, 218, 0.1);
   box-shadow: 0 0 0 2px rgba(146, 95, 218, 0.12);
 }
@@ -1132,14 +1132,14 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 }
 
 .ep-service__check {
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 0.9rem;
   flex-shrink: 0;
   transition: color 0.2s;
 }
 
 .ep-service--on .ep-service__check {
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .ep-service__ico {
@@ -1148,25 +1148,25 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-size: 0.82rem;
   flex-shrink: 0;
   transition: color 0.2s;
 }
 
 .ep-service--on .ep-service__ico {
-  color: #925fda;
+  color: var(--dk-ink, #925fda);
 }
 
 .ep-service__name {
   font-size: 0.82rem;
   font-weight: 500;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   transition: color 0.2s;
 }
 
 .ep-service--on .ep-service__name {
-  color: #16123b;
+  color: var(--dk-text, #16123b);
   font-weight: 600;
 }
 
@@ -1183,10 +1183,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   align-items: center;
   gap: 7px;
   padding: 0.8rem 1.5rem;
-  background: #f6f1ff;
-  border: 1px solid rgba(146, 95, 218, 0.25);
+  background: var(--dk-tint, #f6f1ff);
+  border: 1px solid var(--dk-line, rgba(146, 95, 218, 0.25));
   border-radius: 11px;
-  color: #5b5680;
+  color: var(--dk-text-2, #5b5680);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -1196,7 +1196,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-btn-cancel:hover {
   background: rgba(146, 95, 218, 0.08);
-  color: #16123b;
+  color: var(--dk-text, #16123b);
 }
 
 .ep-btn-submit {
@@ -1207,7 +1207,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   background: linear-gradient(135deg, #925fda, #5f1fb8);
   border: none;
   border-radius: 11px;
-  color: #09081c;
+  color: var(--dk-text, #09081c);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;

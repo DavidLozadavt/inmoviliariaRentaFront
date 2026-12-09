@@ -205,7 +205,7 @@ const close = () => {
 .modal {
   width: 500px;
   max-height: 90vh;
-  background: #ffffff;
+  background: var(--dk-surface, #ffffff);
   border-radius: 16px;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
   overflow: hidden;
@@ -216,7 +216,7 @@ const close = () => {
 .modal-header {
   padding: 20px 24px;
   background: #f9f9f9;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--dk-line, #eee);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -226,7 +226,7 @@ const close = () => {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--dk-text, #2c3e50);
 }
 
 .subtitle {
@@ -240,7 +240,7 @@ const close = () => {
   border: none;
   font-size: 24px;
   cursor: pointer;
-  color: #555;
+  color: var(--dk-text-2, #555);
   width: 32px;
   height: 32px;
   display: flex;
@@ -251,8 +251,8 @@ const close = () => {
 }
 
 .btn-close:hover {
-  background: #f0f0f0;
-  color: #111;
+  background: var(--dk-surface-2, #f0f0f0);
+  color: var(--dk-text, #111);
 }
 
 .modal-body {
@@ -264,7 +264,7 @@ const close = () => {
   margin-bottom: 24px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--dk-line, #e0e0e0);
 }
 
 .property-preview img {
@@ -280,7 +280,7 @@ const close = () => {
 
 .address {
   font-size: 14px;
-  color: #555;
+  color: var(--dk-text-2, #555);
   margin: 0 0 6px;
 }
 
@@ -306,12 +306,12 @@ const close = () => {
 .form-group label {
   font-size: 14px;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--dk-text, #2c3e50);
 }
 
 .input {
   padding: 12px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--dk-line, #e0e0e0);
   border-radius: 8px;
   font-size: 14px;
   transition: all 0.2s;
@@ -358,7 +358,7 @@ const close = () => {
 
 .btn.secondary {
   background: #e0e0e0;
-  color: #555;
+  color: var(--dk-text-2, #555);
 }
 
 .btn.secondary:hover {

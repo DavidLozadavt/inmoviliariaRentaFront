@@ -168,12 +168,12 @@ const goToPage = (page: number | string) => {
 
 .results-text {
   font-size: 0.9375rem;
-  color: #64748b;
+  color: var(--dk-text-2, #64748b);
   margin: 0;
 }
 
 .results-text strong {
-  color: #1e293b;
+  color: var(--dk-text, #1e293b);
   font-weight: 700;
 }
 
@@ -192,12 +192,12 @@ const goToPage = (page: number | string) => {
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  background: white;
-  border: 2px solid #e2e8f0;
+  background: var(--dk-surface, white);
+  border: 2px solid var(--dk-line, #e2e8f0);
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.9375rem;
-  color: #475569;
+  color: var(--dk-text-2, #475569);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -218,8 +218,8 @@ const goToPage = (page: number | string) => {
 .nav-button.disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: var(--dk-surface-2, #f8fafc);
+  border-color: var(--dk-line, #e2e8f0);
 }
 
 .nav-icon {
@@ -255,19 +255,19 @@ const goToPage = (page: number | string) => {
   min-width: 44px;
   height: 44px;
   padding: 0 0.75rem;
-  background: white;
-  border: 2px solid #e2e8f0;
+  background: var(--dk-surface, white);
+  border: 2px solid var(--dk-line, #e2e8f0);
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.9375rem;
-  color: #475569;
+  color: var(--dk-text-2, #475569);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   overflow: hidden;
 }
 
 .page-button:hover:not(.active):not(.dots) {
-  background: #f8fafc;
+  background: var(--dk-surface-2, #f8fafc);
   border-color: #cbd5e1;
   transform: translateY(-2px);
 }
@@ -288,7 +288,7 @@ const goToPage = (page: number | string) => {
   cursor: default;
   border-color: transparent;
   background: transparent;
-  color: #94a3b8;
+  color: var(--dk-muted, #94a3b8);
 }
 
 .page-number {

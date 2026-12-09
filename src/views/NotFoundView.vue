@@ -57,7 +57,7 @@ const goBack = () => router.go(-1);
   justify-content: center;
   min-height: 100vh;
   padding: 2rem;
-  background-color: #fafafa;
+  background-color: var(--dk-surface-2, #fafafa);
   overflow: hidden;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -169,7 +169,7 @@ const goBack = () => router.go(-1);
   display: inline-block;
   padding: 0.35rem 0.85rem;
   background: rgba(17, 24, 39, 0.05);
-  color: #374151;
+  color: var(--dk-text, #374151);
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 600;
@@ -182,13 +182,13 @@ const goBack = () => router.go(-1);
 .not-found__title {
   font-size: clamp(2rem, 5vw, 2.5rem);
   font-weight: 800;
-  color: #111827;
+  color: var(--dk-text, #111827);
   letter-spacing: -0.03em;
   margin-bottom: 1rem;
 }
 
 .not-found__description {
-  color: #6b7280;
+  color: var(--dk-text-2, #6b7280);
   font-size: 1.125rem;
   line-height: 1.6;
   margin-bottom: 2.5rem;
@@ -237,16 +237,16 @@ const goBack = () => router.go(-1);
 }
 
 .btn-ghost {
-  background: #ffffff;
-  color: #374151;
-  border-color: #e5e7eb;
+  background: var(--dk-surface, #ffffff);
+  color: var(--dk-text, #374151);
+  border-color: var(--dk-line, #e5e7eb);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .btn-ghost:hover {
-  background: #f9fafb;
+  background: var(--dk-surface-2, #f9fafb);
   border-color: #d1d5db;
-  color: #111827;
+  color: var(--dk-text, #111827);
 }
 
 @media (max-width: 640px) {

@@ -11,6 +11,6 @@ body {
     font-family: 'Inter Tight', sans-serif;
     background-color: #111035;
     /* ← Color café que funciona como transición */
-    color: #333;
+    color: var(--dk-text, #333);
     line-height: 1.6;
 }

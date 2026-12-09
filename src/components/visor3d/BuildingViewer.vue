@@ -450,7 +450,7 @@ async function onSave(data: { commercial_status: CommercialStatus; monthly_price
 .live-unit.reserved { border-left-color: #eab308; } .live-unit.reserved i { background: #eab308; }
 .live-unit.sold, .live-unit.rented { border-left-color: #ef4444; } .live-unit.sold i, .live-unit.rented i { background: #ef4444; }
 .tip3d { position: absolute; z-index: 6; transform: translate(14px, -50%); pointer-events: none; display: flex; flex-direction: column; gap: 2px;
-  background: rgba(9, 8, 28, .92); border: 1px solid rgba(139, 92, 246, .55); border-radius: 10px; padding: 8px 12px; color: #ece6f5;
+  background: rgba(9, 8, 28, .92); border: 1px solid var(--dk-line, rgba(139, 92, 246, .55)); border-radius: 10px; padding: 8px 12px; color: #ece6f5;
   box-shadow: 0 10px 28px rgba(0,0,0,.45); white-space: nowrap; backdrop-filter: blur(6px); }
 .tip3d strong { font-size: 13px; }
 .tip3d span { font-size: 12px; font-weight: 700; color: #4ade80; }

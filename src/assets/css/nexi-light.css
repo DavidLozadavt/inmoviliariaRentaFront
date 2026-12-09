@@ -415,3 +415,232 @@ html.dark body #app .footer :is(.footer-col li img, .social-icons img) { filter:
 html.dark body #app .footer .social-icons a { background: var(--nx-soft); }
 html.dark body #app .footer .social-icons a:hover { background: var(--nx-soft-3); }
 html.dark body #app .footer :is(.footer-col a, .footer-links :is(a, span)) { color: var(--nx-text-2); }
+
+/* ═══ Ciudad de fondo y profundidad (CityscapeCanvas.vue) ═══
+   Los estilos de cada vista usan var(--dk-*, <color claro>): en claro valen lo de siempre y aquí se definen para oscuro. */
+html.dark {
+  --dk-surface: #17153f; --dk-surface-2: #1e1b4d; --dk-tint: rgba(139, 92, 246, 0.12); --dk-glass: rgba(23, 20, 64, 0.86);
+  --dk-text: #f5f3ff; --dk-text-2: #d2cdee; --dk-muted: #aaa6cf; --dk-ink: #c4a3ff;
+  --dk-bad: #fca5a5; --dk-ok: #86efac; --dk-warn: #fcd34d; --dk-info: #93c5fd;
+  --dk-bad-bg: rgba(248, 113, 113, 0.16); --dk-ok-bg: rgba(74, 222, 128, 0.14); --dk-warn-bg: rgba(251, 191, 36, 0.14); --dk-info-bg: rgba(96, 165, 250, 0.16);
+  --nx-surface: var(--dk-surface); --nx-surface-2: var(--dk-surface-2);
+  --nx-hero-bg: radial-gradient(120% 100% at 0% 0%, rgba(74, 24, 170, 0.55) 0%, rgba(18, 13, 58, 0.2) 50%, rgba(12, 11, 41, 0) 100%);
+  --nx-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 40px -22px rgba(0, 0, 0, 0.85), 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --nx-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 28px 56px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(168, 128, 255, 0.35);
+  --nx-card-face: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 38%), var(--dk-surface);
+  color-scheme: dark;
+}
+:root {
+  --nx-card-shadow: 0 1px 2px rgba(70, 30, 150, 0.06), 0 14px 32px -18px rgba(70, 30, 150, 0.28);
+  --nx-card-shadow-hover: 0 2px 4px rgba(70, 30, 150, 0.08), 0 26px 48px -22px rgba(70, 30, 150, 0.38);
+  --nx-spot: rgba(122, 43, 249, 0.09);
+  color-scheme: light;
+}
+html.dark { --nx-spot: rgba(168, 128, 255, 0.16); }
+
+/* El fondo lo pinta html; las páginas son transparentes para que se vea la ciudad. */
+html { background: var(--nx-bg); }
+html body, html body #app { background: transparent; }
+html body #app :is(.container, .properties-view, .pd-page, .cp-page, .ep-page, .faq-container, .legal-container, .not-found, .profile-page, .page, .properties-modern-section, .page-background, .pv-page, .rv-page, .mx-page, .full-page-wrapper),
+html.dark body #app :is(.container, .properties-view, .pd-page, .cp-page, .ep-page, .faq-container, .legal-container, .not-found, .profile-page, .page, .properties-modern-section, .page-background, .pv-page, .rv-page, .mx-page, .full-page-wrapper) { background: transparent !important; }
+html body #app .pd-bg { display: none; }
+
+/* Tarjetas: una sola elevación (sombra con desplazamiento), cara con luz arriba en oscuro. */
+html body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery, .property-card, .faq-item) {
+  position: relative; isolation: isolate; box-shadow: var(--nx-card-shadow); backdrop-filter: none;
+  transition: transform 320ms cubic-bezier(.16, 1, .3, 1), box-shadow 320ms cubic-bezier(.16, 1, .3, 1);
+}
+html.dark body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery, .property-card, .faq-item) { background: var(--nx-card-face) !important; border-color: rgba(148, 116, 255, 0.18) !important; }
+html body #app :is(.pd-gallery__main) { box-shadow: var(--nx-card-shadow); }
+
+/* Foco de luz que sigue al puntero (useSpotlight en MainLayout); solo con ratón. */
+html body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery, .property-card, .faq-item)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), var(--nx-spot), transparent 60%);
+  opacity: 0; transition: opacity 260ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery, .property-card, .faq-item):hover { box-shadow: var(--nx-card-shadow-hover); }
+  html body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery, .property-card, .faq-item):hover::after { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    html body #app .property-card:hover { transform: translateY(-6px); }
+    html body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery):hover { transform: translateY(-2px); }
+  }
+}
+
+/* Galería sin foto: plano de la marca en vez del recuadro café. */
+html body #app :is(.pd-gallery__main, .pd-s-carousel) { background: radial-gradient(120% 120% at 20% 0%, #efe4ff 0%, #f7f2ff 55%, #fbf8ff 100%); }
+html.dark body #app :is(.pd-gallery__main, .pd-s-carousel) { background: radial-gradient(120% 120% at 20% 0%, #2a1666 0%, #17153f 55%, #110f33 100%); }
+
+/* Títulos de sección: la luz entra al llegar (scroll-driven, sin JS). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes nl-rise { from { opacity: 0.001; translate: 0 26px; filter: blur(6px); } }
+    html body #app :is(.section-title-modern, .pd-prop-header h1, .faq-container h1) {
+      animation: nl-rise auto cubic-bezier(.16, 1, .3, 1) backwards;
+      animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+/* Barra de progreso con la marca (antes usaba el degradado café de RentUs). */
+html body #app .nl-progress { background: var(--nx-grad); }
+
+/* Visor 3D en oscuro: sus propios tokens (visor3d.css define solo los claros). */
+html.dark {
+  --v3d-surface: var(--dk-surface); --v3d-surface-2: var(--dk-surface-2); --v3d-border: rgba(148, 116, 255, 0.22);
+  --v3d-text: var(--dk-text); --v3d-muted: var(--dk-muted); --v3d-accent: #a78bfa; --v3d-accent-strong: #c4a3ff; --v3d-on-accent: #160f3a;
+  --v3d-accent-soft: rgba(168, 128, 255, 0.16); --v3d-card: var(--nx-card-face);
+}
+
+/* ═══ Paleta neutra (2026-12-09): grises con apenas un matiz frío; el morado queda solo para
+   acciones, enlaces y acentos. Evita que todo sea "muy blanco o muy morado". ═══ */
+:root {
+  --nx-bg: #f6f6f9; --nx-border: #e4e4ec; --nx-text-2: #4c4c63; --nx-muted: #6a6a80;
+  --nx-soft: #efeff4; --nx-soft-2: #f3f3f7; --nx-soft-3: #e8e8ef;
+  --nx-hero-bg: radial-gradient(110% 80% at 0% 0%, #efe8fb 0%, #f6f6f9 50%, #f6f6f9 100%);
+  --nx-banner-bg: linear-gradient(100deg, #f0ebfa 0%, #f6f6f9 60%, #eef0f7 100%);
+  --nx-header-bg: rgba(255, 255, 255, 0.9);
+  --dk-tint: #f3f3f7; --dk-surface-2: #f4f4f8; --dk-text-2: #4c4c63; --dk-muted: #6a6a80;
+  --dk-line: #e4e4ec;
+  --nx-card-shadow: 0 1px 2px rgba(20, 20, 40, 0.05), 0 12px 28px -18px rgba(20, 20, 40, 0.22);
+  --nx-card-shadow-hover: 0 2px 4px rgba(20, 20, 40, 0.06), 0 24px 44px -22px rgba(20, 20, 40, 0.3);
+  --nx-spot: rgba(122, 43, 249, 0.06);
+}
+html.dark {
+  --nx-bg: #0c0c12; --nx-bg-2: #111119;
+  --dk-surface: #15151d; --dk-surface-2: #1c1c26; --dk-tint: rgba(255, 255, 255, 0.04); --dk-glass: rgba(21, 21, 29, 0.9);
+  --dk-text: #f2f2f6; --dk-text-2: #c3c3cf; --dk-muted: #8f8fa0; --dk-ink: #b59cff;
+  --nx-text: #f2f2f6; --nx-text-2: #c3c3cf; --nx-muted: #8f8fa0; --nx-ink: #b59cff;
+  --nx-surface: var(--dk-surface); --nx-surface-2: var(--dk-surface-2); --nx-surface-glass: rgba(21, 21, 29, 0.82);
+  --nx-border: rgba(255, 255, 255, 0.07); --nx-border-strong: rgba(255, 255, 255, 0.12);
+  --dk-line: rgba(255, 255, 255, 0.07); --dk-line-w: rgba(255, 255, 255, 0.07);
+  --nx-soft: rgba(255, 255, 255, 0.06); --nx-soft-2: rgba(255, 255, 255, 0.04); --nx-soft-3: rgba(255, 255, 255, 0.09);
+  --nx-header-bg: rgba(12, 12, 18, 0.82);
+  --nx-hero-bg: radial-gradient(100% 90% at 0% 0%, rgba(122, 43, 249, 0.16) 0%, rgba(12, 12, 18, 0) 55%);
+  --nx-banner-bg: linear-gradient(100deg, #15151d 0%, #1a1626 60%, #15151d 100%);
+  --nx-card-face: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 40%), var(--dk-surface);
+  --nx-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -22px rgba(0, 0, 0, 0.9), 0 2px 8px -2px rgba(0, 0, 0, 0.55);
+  --nx-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 28px 56px -24px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(168, 128, 255, 0.28);
+  --nx-spot: rgba(168, 128, 255, 0.1);
+  --v3d-border: rgba(255, 255, 255, 0.07); --v3d-accent-soft: rgba(255, 255, 255, 0.06);
+}
+html.dark body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery, .property-card, .faq-item) { border-color: rgba(255, 255, 255, 0.06) !important; }
+html.dark body #app header.property-header { background: var(--nx-header-bg); border-bottom-color: rgba(255, 255, 255, 0.06); }
+html.dark body #app .slide-overlay { background: linear-gradient(90deg, #0c0c12 38%, rgba(12, 12, 18, 0.6) 55%, rgba(12, 12, 18, 0) 75%); }
+@media (max-width: 768px) { html.dark body #app .slide-overlay { background: rgba(12, 12, 18, 0.86); } }
+html.dark body #app .footer { background: #0a0a0f !important; }
+html.dark body #app .modern-hero :is(.hero-badge, .stat-inline-item) { background: var(--nx-surface-2); }
+html.dark body #app .auth-container .floating-form-modal { box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9); }
+html.dark body #app .user-dropdown-menu .item-icon-wrapper { background: var(--nx-soft); }
+html.dark { --dk-ring-w: rgba(255, 255, 255, 0.05); }
+:root { --v3d-card: #ffffff; --v3d-surface-2: #f4f4f8; --v3d-border: #e4e4ec; --v3d-muted: #6a6a80; --v3d-accent-soft: #efeff4; }
+
+/* ═══ Movimiento con profundidad ═══ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Botones principales: un destello de luz los cruza al pasar el ratón. */
+  html body #app :is(.btn-view-details, .search-btn-primary, .view-all-btn-modern, .cta-btn.primary, .btn-primary, .login-btn) { position: relative; overflow: hidden; isolation: isolate; }
+  html body #app :is(.btn-view-details, .search-btn-primary, .view-all-btn-modern, .cta-btn.primary, .btn-primary, .login-btn)::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+    translate: -120% 0; transition: translate 700ms cubic-bezier(.16, 1, .3, 1);
+  }
+  html body #app :is(.btn-view-details, .search-btn-primary, .view-all-btn-modern, .cta-btn.primary, .btn-primary, .login-btn):hover::after { translate: 120% 0; }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* La foto de cada tarjeta se acerca al entrar en pantalla (efecto de lente). */
+    @keyframes nl-lens { from { scale: 1.14; filter: saturate(0.6) brightness(0.85); } }
+    html body #app .property-card .property-img, html body #app .pd-gallery__main img {
+      animation: nl-lens auto cubic-bezier(.16, 1, .3, 1) both;
+      animation-timeline: view(); animation-range: entry 0% cover 45%;
+    }
+    /* Tarjetas: suben y se enfocan desde un leve desenfoque, con su propio ritmo de scroll. */
+    @keyframes nl-depth { from { opacity: 0.001; translate: 0 40px; filter: blur(8px); } }
+    html body #app :is(.pd-card, .pd-contact-card, .pd-sidebar-gallery, .v3d-section, .faq-item) {
+      animation: nl-depth auto cubic-bezier(.16, 1, .3, 1) backwards;
+      animation-timeline: view(); animation-range: entry 0% entry 80%;
+    }
+    /* El mapa del inicio flota más despacio que el texto al bajar (parallax). */
+    @keyframes nl-float { to { translate: 0 -70px; } }
+    html body #app .modern-hero .hero-image-section { animation: nl-float linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  }
+}
+/* La tarjeta que ya tiene autoReveal (nl-reveal) no repite la entrada por scroll. */
+html body #app .nl-reveal:is(.pd-card, .v3d-section, .faq-item) { animation: none; }
+/* El banner final usaba un orbe dorado de RentUs: ahora los dos son de la marca. */
+html body #app .cta-orb-1 { background: linear-gradient(135deg, #7a2bf9 0%, #a12dfd 100%); }
+
+/* ═══ Inmersión (2026-12-09) ═══ */
+/* Hero del inicio: su fondo se disuelve hacia la página y deja aire antes del buscador. */
+/* El hero es una banda propia (como el carrusel de Propiedades): fondo opaco que tapa las partículas
+   y termina en un borde nítido; el buscador sigue montado sobre ese borde. */
+html body #app .modern-hero {
+  background: radial-gradient(90% 120% at 0% 0%, rgba(122, 43, 249, 0.10) 0%, transparent 55%), linear-gradient(180deg, #ffffff 0%, #fbfaff 100%) !important;
+  border-bottom: 1px solid var(--nx-border);
+}
+html.dark body #app .modern-hero {
+  background: radial-gradient(90% 120% at 0% 0%, rgba(122, 43, 249, 0.22) 0%, transparent 55%), radial-gradient(60% 90% at 100% 100%, rgba(161, 45, 253, 0.10) 0%, transparent 60%), linear-gradient(180deg, #15131f 0%, #110f19 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+html.dark body #app :is(.pl-hero, .loading-state) p { color: var(--nx-muted) !important; }
+html body #app .modern-hero .hero-scroll-indicator { display: none; }
+html body #app .modern-hero .hero-title { letter-spacing: -0.025em; line-height: 1.04; }
+
+/* Datos del hero: tarjeta neutra con el icono en una ficha de la marca. */
+html body #app .modern-hero .stat-inline-item { background: var(--nx-surface) !important; border: 1px solid var(--nx-border) !important; box-shadow: var(--nx-card-shadow); backdrop-filter: none; transition: transform 200ms cubic-bezier(.23, 1, .32, 1), box-shadow 200ms ease; }
+html body #app .modern-hero .stat-inline-icon {
+  width: 42px; height: 42px; flex: none; border-radius: 12px; font-size: 1.1rem;
+  background: linear-gradient(135deg, rgba(122, 43, 249, 0.14), rgba(161, 45, 253, 0.08)) !important;
+  color: #7a2bf9 !important; box-shadow: inset 0 0 0 1px rgba(122, 43, 249, 0.18);
+}
+html body #app .modern-hero .stat-inline-icon * { color: inherit !important; }
+html.dark body #app .modern-hero .stat-inline-icon { background: linear-gradient(135deg, rgba(155, 92, 255, 0.24), rgba(122, 43, 249, 0.1)) !important; color: #c4a3ff !important; box-shadow: inset 0 0 0 1px rgba(196, 163, 255, 0.16); }
+html body #app .modern-hero .stat-inline-number { color: var(--nx-text) !important; font-variant-numeric: tabular-nums; }
+html body #app .modern-hero .stat-inline-label { color: var(--nx-muted) !important; }
+
+/* Mapa del hero: el único elemento con brillo de la página, es la puerta de entrada. */
+html body #app .modern-hero .hero-image-placeholder { box-shadow: 0 40px 80px -40px rgba(60, 20, 140, 0.55), 0 0 0 1px var(--nx-border); }
+html.dark body #app .modern-hero .hero-image-placeholder { box-shadow: 0 40px 90px -30px rgba(122, 43, 249, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+
+/* Skeleton de carga en oscuro: superficies grafito y brillo tenue, no bloques lavanda. */
+html.dark body #app :is(.pl-input, .pl-card-img, .skeleton-img) { background: rgba(255, 255, 255, 0.05) !important; }
+html.dark body #app :is(.pl-btn, .pl-pill, .skeleton-line, .skeleton-chip) { background: rgba(255, 255, 255, 0.08) !important; }
+html.dark body #app :is(.pl-search-box, .pl-card, .skeleton-card) { background: var(--nx-surface) !important; border-color: var(--nx-border) !important; }
+html.dark body #app .shimmer::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06) 50%, transparent); }
+
+/* Textura de grano muy suave: quita el aspecto de pantalla plana sin añadir color. */
+html body::before {
+  content: ''; position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.dark body::before { opacity: 0.05; }
+
+/* Encabezado como material translúcido: el contenido pasa por debajo, sin línea dura. */
+html body #app header.property-header { backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Respuesta al presionar: los controles ceden un poco, como un botón físico. */
+  html body #app :is(button, .btn, a.btn-view-details, .category-chip, .nav-btn):not(:disabled):active { scale: 0.97; transition: scale 100ms ease-out; }
+
+  /* Entrada escalonada del hero al cargar. */
+  @keyframes nl-in { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+  html body #app .modern-hero .hero-text-section > * { animation: nl-in 700ms cubic-bezier(.23, 1, .32, 1) backwards; }
+  html body #app .modern-hero .hero-text-section > :nth-child(2) { animation-delay: 70ms; }
+  html body #app .modern-hero .hero-text-section > :nth-child(3) { animation-delay: 140ms; }
+  html body #app .modern-hero .hero-text-section > :nth-child(4) { animation-delay: 210ms; }
+  html body #app .modern-hero .stat-inline-item:nth-child(2) { animation: nl-in 700ms 280ms cubic-bezier(.23, 1, .32, 1) backwards; }
+  html body #app .modern-hero .stat-inline-item:nth-child(3) { animation: nl-in 700ms 350ms cubic-bezier(.23, 1, .32, 1) backwards; }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Tarjetas del listado: se inclinan hacia el puntero (perspectiva real) y se elevan. */
+    html body #app .property-card { transform-style: preserve-3d; }
+    html body #app .property-card:hover {
+      transform: perspective(1100px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 6deg)) translateY(-6px);
+      transition: transform 140ms ease-out, box-shadow 320ms cubic-bezier(.16, 1, .3, 1);
+    }
+    html body #app .modern-hero .stat-inline-item:hover { transform: translateY(-3px); box-shadow: var(--nx-card-shadow-hover); }
+  }
+}
+@media (max-width: 768px) {
+  html body #app .modern-hero .hero-image-section { animation: none; }
+}
