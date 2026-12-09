@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, computed, onMounted } from "vue";
+import { ref, watch, computed, onMounted, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { mapsService } from "../../services/mapsService";
 
@@ -202,10 +202,38 @@ watch(
     }
   }
 );
+
+/* Auto-ocultado al bajar, vuelve al subir (no estorba, sigue a mano) */
+const barEl = ref(null);
+const barHidden = ref(false);
+let lastY = 0;
+let ticking = false;
+let naturalTop = 0;
+
+function updateBar() {
+  ticking = false;
+  const y = window.scrollY;
+  const dy = y - lastY;
+  const el = barEl.value;
+  if (!el) { lastY = y; return; }
+  const busy = el.contains(document.activeElement) || showSuggestions.value || showAdvancedFilters.value;
+  // solo se oculta cuando ya está pegado arriba; si su lugar sigue a la vista no se toca (evita el hueco)
+  const top = el.getBoundingClientRect().top;
+  if (!barHidden.value && top > 80) naturalTop = top + y; // re-mide si cambió el alto del hero
+  const pastHero = naturalTop > 0 ? y + 76 > naturalTop + el.offsetHeight : false;
+  if (!pastHero || busy || dy < -4) barHidden.value = false;
+  else if (dy > 6) barHidden.value = true;
+  if (Math.abs(dy) > 4) lastY = y;
+}
+function onScroll() {
+  if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+}
+onMounted(() => { lastY = window.scrollY; const b = barEl.value; if (b) naturalTop = b.getBoundingClientRect().top + window.scrollY; window.addEventListener("scroll", onScroll, { passive: true }); });
+onUnmounted(() => window.removeEventListener("scroll", onScroll));
 </script>
 
 <template>
-  <section class="ultra-search-section sticky-search-bar" data-aos="fade-up">
+  <section ref="barEl" class="ultra-search-section sticky-search-bar" :class="{ 'is-hidden': barHidden }" data-aos="fade-up">
 
     <div class="search-main-container">
       <div class="search-top-row">
@@ -384,16 +412,16 @@ watch(
 
 .advanced-btn {
   background: white;
-  color: #3b251d;
+  color: #161444;
   border: 2px solid #edeff2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .search-btn-primary,
 .search-btn-explore-map {
-  background: linear-gradient(135deg, #3b251d 0%, #1a100d 100%);
+  background: linear-gradient(135deg, #161444 0%, #0a091e 100%);
   color: white;
-  box-shadow: 0 10px 20px rgba(59, 37, 29, 0.25);
+  box-shadow: 0 10px 20px rgba(22, 20, 68, 0.25);
 }
 
 .search-btn-primary:hover,
@@ -404,15 +432,15 @@ watch(
 
 .search-btn-primary:hover,
 .search-btn-explore-map:hover {
-  box-shadow: 0 15px 30px rgba(59, 37, 29, 0.4);
+  box-shadow: 0 15px 30px rgba(22, 20, 68, 0.4);
   filter: brightness(1.15);
 }
 
 .advanced-btn:hover {
-  border-color: #bc8f2c;
-  background: #fffcf8;
-  color: #bc8f2c;
-  box-shadow: 0 8px 20px rgba(188, 143, 44, 0.1);
+  border-color: #682cbc;
+  background: #fbf8ff;
+  color: #682cbc;
+  box-shadow: 0 8px 20px rgba(104, 44, 188, 0.1);
 }
 
 .search-btn-primary:active,

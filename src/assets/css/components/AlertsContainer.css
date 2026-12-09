@@ -104,7 +104,7 @@
 /* ==================== ESTRUCTURA DE ALERTA ==================== */
 .alert {
   position: relative;
-  background: linear-gradient(135deg, rgba(62, 36, 24, 0.98), rgba(46, 29, 23, 0.98));
+  background: linear-gradient(135deg, rgba(22, 19, 67, 0.98), rgba(17, 16, 53, 0.98));
   backdrop-filter: blur(20px);
   border-radius: 16px;
   overflow: hidden;
@@ -114,17 +114,17 @@
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.4),
     0 4px 16px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(218, 156, 95, 0.2);
-  border: 1px solid rgba(218, 156, 95, 0.2);
+    inset 0 1px 0 rgba(146, 95, 218, 0.2);
+  border: 1px solid rgba(146, 95, 218, 0.2);
 }
 
 .alert:hover {
   transform: translateY(-4px) scale(1.01);
   box-shadow:
     0 12px 40px rgba(0, 0, 0, 0.5),
-    0 6px 20px rgba(218, 156, 95, 0.2),
-    inset 0 1px 0 rgba(218, 156, 95, 0.3);
-  border-color: rgba(218, 156, 95, 0.4);
+    0 6px 20px rgba(146, 95, 218, 0.2),
+    inset 0 1px 0 rgba(146, 95, 218, 0.3);
+  border-color: rgba(146, 95, 218, 0.4);
 }
 
 /* ==================== EFECTO DE BRILLO ==================== */
@@ -136,7 +136,7 @@
   height: 100%;
   background: linear-gradient(90deg,
       transparent,
-      rgba(218, 156, 95, 0.3),
+      rgba(146, 95, 218, 0.3),
       transparent);
   animation: shine 3s ease-in-out infinite;
   z-index: 1;
@@ -165,27 +165,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(218, 156, 95, 0.15);
-  border: 2px solid rgba(218, 156, 95, 0.3);
+  background: rgba(146, 95, 218, 0.15);
+  border: 2px solid rgba(146, 95, 218, 0.3);
   animation: iconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   transition: all 0.3s ease;
 }
 
 .alert:hover .icon-container {
   transform: scale(1.05) rotate(-5deg);
-  border-color: rgba(218, 156, 95, 0.5);
+  border-color: rgba(146, 95, 218, 0.5);
 }
 
 .icon {
   width: 20px;
   height: 20px;
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .icon-glow {
   position: absolute;
   inset: -6px;
-  background: radial-gradient(circle, rgba(218, 156, 95, 0.4), transparent 70%);
+  background: radial-gradient(circle, rgba(146, 95, 218, 0.4), transparent 70%);
   border-radius: 50%;
   animation: glow 2s ease-in-out infinite;
   z-index: -1;
@@ -200,7 +200,7 @@
 .alert-title {
   font-size: 15px;
   font-weight: 700;
-  color: #f0e5db;
+  color: #e3dbf0;
   margin: 0 0 4px 0;
   line-height: 1.4;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -257,11 +257,11 @@
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #da9c5f, rgba(218, 156, 95, 0.5));
+  background: linear-gradient(90deg, #925fda, rgba(146, 95, 218, 0.5));
   transform-origin: left;
   animation: progressShrink linear forwards;
   z-index: 2;
-  box-shadow: 0 0 10px rgba(218, 156, 95, 0.5);
+  box-shadow: 0 0 10px rgba(146, 95, 218, 0.5);
 }
 
 /* ==================== BOTONES DE CONFIRMACIÓN ==================== */
@@ -299,14 +299,14 @@
 }
 
 .btn-confirm {
-  background: linear-gradient(135deg, #da9c5f, #b8791f);
+  background: linear-gradient(135deg, #925fda, #5f1fb8);
   color: white;
-  box-shadow: 0 4px 12px rgba(218, 156, 95, 0.3);
+  box-shadow: 0 4px 12px rgba(146, 95, 218, 0.3);
 }
 
 .btn-confirm:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(218, 156, 95, 0.4);
+  box-shadow: 0 6px 16px rgba(146, 95, 218, 0.4);
 }
 
 /* ==================== VARIANTES POR TIPO ==================== */

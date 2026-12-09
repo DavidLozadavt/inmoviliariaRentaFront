@@ -84,7 +84,7 @@ const formatTime = (time: string) => {
   justify-content: center;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 12px rgba(158, 99, 241, 0.3);
 }
 
 .msg-avatar-user {
@@ -116,13 +116,13 @@ const formatTime = (time: string) => {
 }
 
 :global(.dark-admin) .msg-assistant .msg-bubble {
-  background: #4f46e5;
+  background: #8846e5;
   color: #fff;
 }
 
 
 .msg-user .msg-bubble {
-  background: #4f46e5;
+  background: #8846e5;
   color: rgb(255, 255, 255);
   border-top-right-radius: 4px;
 }

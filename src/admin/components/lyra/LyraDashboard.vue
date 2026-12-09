@@ -55,11 +55,11 @@ const initTrendChart = () => {
         datasets: [{
           label: 'Conversaciones',
           data: stats.value.weeklyTrend.map(t => t.chats),
-          borderColor: '#6366f1',
-          backgroundColor: 'rgba(99, 102, 241, 0.1)',
+          borderColor: '#9e63f1',
+          backgroundColor: 'rgba(158, 99, 241, 0.1)',
           fill: true,
           tension: 0.4,
-          pointBackgroundColor: '#6366f1',
+          pointBackgroundColor: '#9e63f1',
           pointBorderColor: '#fff',
           pointHoverRadius: 6
         }]
@@ -71,8 +71,8 @@ const initTrendChart = () => {
           legend: { display: false },
           tooltip: {
             backgroundColor: '#111827',
-            titleFont: { family: 'DM Sans', size: 12 },
-            bodyFont: { family: 'DM Sans', size: 14 },
+            titleFont: { family: 'Inter', size: 12 },
+            bodyFont: { family: 'Inter', size: 14 },
             padding: 12,
             cornerRadius: 10,
             displayColors: false
@@ -106,7 +106,7 @@ onMounted(() => {
         label="Conversaciones Totales" 
         :value="stats?.totalChats || 0" 
         icon="comments" 
-        color="#6366f1"
+        color="#9e63f1"
         :sparklineData="[30, 45, 32, 50, 40, 60, 55]"
         :loading="loading"
       />
@@ -166,7 +166,7 @@ onMounted(() => {
             <div class="intent-progress-bg">
               <div 
                 class="intent-progress-fill" 
-                :style="{ width: `${intent.percentage}%`, background: '#6366f1' }"
+                :style="{ width: `${intent.percentage}%`, background: '#9e63f1' }"
               ></div>
             </div>
             <div class="intent-meta">
@@ -197,7 +197,7 @@ onMounted(() => {
               class="heat-cell"
               :style="{ 
                 opacity: count === 0 ? 0.05 : Math.min(0.2 + (count / 10), 1),
-                background: count > 5 ? 'var(--accent)' : 'rgba(99, 102, 241, 0.5)'
+                background: count > 5 ? 'var(--accent)' : 'rgba(158, 99, 241, 0.5)'
               }"
               :title="`Hora: ${idx % 24}:00 - Msgs: ${count}`"
             ></div>
@@ -354,7 +354,7 @@ onMounted(() => {
 .legend-gradient {
   width: 100px;
   height: 6px;
-  background: linear-gradient(to right, rgba(99, 102, 241, 0.1), rgba(99, 102, 241, 1));
+  background: linear-gradient(to right, rgba(158, 99, 241, 0.1), rgba(158, 99, 241, 1));
   border-radius: 10px;
 }
 

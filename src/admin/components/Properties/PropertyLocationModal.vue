@@ -33,7 +33,7 @@
         <input v-model="searchQuery" type="text" class="plm-search__input" placeholder="Buscar dirección específica..." @input="handleAddressSearch" style="width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--admin-border, #e2e8f0); border-radius: 10px; font-size: 0.85rem; font-weight: 500; background: var(--admin-surface, #fff); color: var(--admin-text-primary, #0f172a); box-sizing: border-box;" />
         <div v-if="searchResults.length > 0" class="plm-search__results" style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 0.35rem; background: var(--admin-surface, #fff); border: 1px solid var(--admin-border, #e2e8f0); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-height: 260px; overflow-y: auto; z-index: 10;">
           <div v-for="result in searchResults" :key="result.place_id" class="plm-search__item" @click="selectSearchResult(result)" style="padding: 0.7rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid var(--admin-border, #e2e8f0); font-size: 0.82rem; color: var(--admin-text-primary);">
-            <font-awesome-icon :icon="['fas', 'map-pin']" style="color: var(--accent, #6366f1); flex-shrink: 0;" /> {{ result.description }}
+            <font-awesome-icon :icon="['fas', 'map-pin']" style="color: var(--accent, #9e63f1); flex-shrink: 0;" /> {{ result.description }}
           </div>
         </div>
       </div>
@@ -48,7 +48,7 @@
 
     <template #footer>
       <button class="rx-btn rx-btn--ghost" @click="handleCancel" :disabled="saving" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: 1px solid var(--admin-border); background: var(--admin-surface); color: var(--admin-text-secondary); cursor: pointer;"><font-awesome-icon :icon="['fas', 'times']" /> Cancelar</button>
-      <button class="rx-btn rx-btn--accent" @click="handleConfirm" :disabled="saving" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; cursor: pointer; box-shadow: 0 2px 10px rgba(99,102,241,.25);"><font-awesome-icon :icon="['fas', saving ? 'spinner' : 'check']" :spin="saving" /> {{ saving ? 'Guardando...' : 'Confirmar Ubicación' }}</button>
+      <button class="rx-btn rx-btn--accent" @click="handleConfirm" :disabled="saving" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #9e63f1, #b381f8); color: #fff; cursor: pointer; box-shadow: 0 2px 10px rgba(158, 99, 241,.25);"><font-awesome-icon :icon="['fas', saving ? 'spinner' : 'check']" :spin="saving" /> {{ saving ? 'Guardando...' : 'Confirmar Ubicación' }}</button>
     </template>
   </AdminModal>
 </template>
@@ -205,12 +205,12 @@ onUnmounted(() => { destroyMap(); });
 
 .plm-search { position: relative; }
 .plm-search__input { width: 100%; padding: .7rem 1rem; border: 1px solid var(--admin-border, #e2e8f0); border-radius: 10px; font-size: .85rem; font-weight: 500; background: var(--admin-surface, #fff); color: var(--admin-text-primary, #0f172a); transition: all .2s; font-family: inherit; box-sizing: border-box; }
-.plm-search__input:focus { outline: none; border-color: var(--accent, #6366f1); box-shadow: 0 0 0 3px rgba(99,102,241,.08); }
+.plm-search__input:focus { outline: none; border-color: var(--accent, #9e63f1); box-shadow: 0 0 0 3px rgba(158, 99, 241,.08); }
 .plm-search__results { position: absolute; top: 100%; left: 0; right: 0; margin-top: .35rem; background: var(--admin-surface, #fff); border: 1px solid var(--admin-border, #e2e8f0); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,.1); max-height: 260px; overflow-y: auto; z-index: 10; }
 .plm-search__item { padding: .7rem 1rem; cursor: pointer; display: flex; align-items: center; gap: .6rem; transition: background .15s; border-bottom: 1px solid var(--admin-border, #e2e8f0); font-size: .82rem; color: var(--admin-text-primary, #0f172a); }
 .plm-search__item:last-child { border-bottom: none; }
 .plm-search__item:hover { background: var(--admin-surface-elevated, #f8fafc); }
-.plm-search__item svg { color: var(--accent, #6366f1); flex-shrink: 0; }
+.plm-search__item svg { color: var(--accent, #9e63f1); flex-shrink: 0; }
 
 .plm-coords { display: flex; gap: 1.5rem; padding: .75rem 1rem; background: var(--admin-surface-elevated, #f8fafc); border: 1px solid var(--admin-border, #e2e8f0); border-radius: 10px; flex-wrap: wrap; }
 .plm-coord { display: flex; gap: .35rem; font-size: .82rem; }

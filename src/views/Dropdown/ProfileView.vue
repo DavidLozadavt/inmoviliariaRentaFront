@@ -220,9 +220,6 @@
         <a href="#" class="social-btn instagram">
           <font-awesome-icon :icon="['fab', 'instagram']" />
         </a>
-        <a href="#" class="social-btn twitter">
-          <font-awesome-icon :icon="['fab', 'twitter']" />
-        </a>
         <a href="#" class="social-btn linkedin">
           <font-awesome-icon :icon="['fab', 'linkedin-in']" />
         </a>

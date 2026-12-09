@@ -274,7 +274,7 @@
       <button type="button" class="rx-btn rx-btn--ghost" @click="closeUserModal"
         style="padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; border: 1px solid var(--admin-border); background: var(--admin-surface); color: var(--admin-text-secondary); cursor: pointer;">Cancelar</button>
       <button type="submit" form="user-form" class="rx-btn rx-btn--accent" :disabled="saving"
-        style="padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(99,102,241,0.25);">
+        style="padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #9e63f1, #b381f8); color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(158, 99, 241,0.25);">
         {{ saving ? 'Guardando…' : (editingUser ? 'Actualizar' : 'Crear') }}
       </button>
     </template>
@@ -440,7 +440,7 @@ onUnmounted(() => {
   --txt2: var(--admin-text-secondary, #475569);
   --txt3: var(--admin-text-muted, #94a3b8);
   --brd: var(--admin-border, #e2e8f0);
-  --accent-color: var(--accent, #6366f1);
+  --accent-color: var(--accent, #9e63f1);
   --radius: 14px;
   --shadow: 0 1px 3px rgba(0, 0, 0, .04), 0 4px 12px rgba(0, 0, 0, .03);
   max-width: 1560px;
@@ -517,14 +517,14 @@ onUnmounted(() => {
 }
 
 .rx-btn--accent {
-  background: linear-gradient(135deg, #6366f1, #818cf8);
+  background: linear-gradient(135deg, #9e63f1, #b381f8);
   color: #fff;
-  box-shadow: 0 2px 10px rgba(99, 102, 241, .25);
+  box-shadow: 0 2px 10px rgba(158, 99, 241, .25);
 }
 
 .rx-btn--accent:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(99, 102, 241, .35);
+  box-shadow: 0 4px 16px rgba(158, 99, 241, .35);
 }
 
 .rx-btn--ghost {
@@ -661,7 +661,7 @@ onUnmounted(() => {
 .rx-search__input:focus {
   outline: none;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, .08);
+  box-shadow: 0 0 0 3px rgba(158, 99, 241, .08);
 }
 
 .rx-search__clear {
@@ -922,8 +922,8 @@ onUnmounted(() => {
 }
 
 .rx-act--edit:hover {
-  background: #6366f1;
-  border-color: #6366f1;
+  background: #9e63f1;
+  border-color: #9e63f1;
 }
 
 .rx-act--approve:hover {

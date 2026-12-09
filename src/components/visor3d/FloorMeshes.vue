@@ -36,7 +36,7 @@ function label(text: string): THREE.Mesh {
   c.width = 256
   c.height = 96
   const g = c.getContext('2d')!
-  g.fillStyle = 'rgba(40, 24, 16, 0.82)'
+  g.fillStyle = 'rgba(14, 13, 43, 0.82)'
   g.beginPath()
   g.roundRect(8, 14, 240, 68, 10)
   g.fill()
@@ -62,12 +62,12 @@ function woodTexture(): THREE.CanvasTexture {
     const l = 225 + Math.random() * 25
     g.fillStyle = `rgb(${l}, ${l - 14}, ${l - 30})`
     g.fillRect(0, i * 32, 256, 32)
-    g.fillStyle = 'rgba(80,50,30,.18)'
+    g.fillStyle = 'rgba(28, 25, 85,.18)'
     g.fillRect(0, i * 32, 256, 1.5)
     const off = Math.random() * 256
     g.fillRect(off, i * 32, 1.5, 32)
     for (let k = 0; k < 6; k++) {
-      g.strokeStyle = `rgba(120,80,50,${0.05 + Math.random() * 0.06})`
+      g.strokeStyle = `rgba(59, 47, 123,${0.05 + Math.random() * 0.06})`
       g.beginPath(); g.moveTo(0, i * 32 + 4 + k * 4.5); g.bezierCurveTo(80, i * 32 + k * 5, 170, i * 32 + 8 + k * 4, 256, i * 32 + 3 + k * 4.5); g.stroke()
     }
   }
@@ -92,7 +92,7 @@ function build() {
   // Losa del piso
   const slab = new THREE.Mesh(
     track(new THREE.BoxGeometry(f.w + 3, 0.4, f.d + 3)),
-    track(new THREE.MeshStandardMaterial({ color: '#3a2a22', roughness: 0.9 })),
+    track(new THREE.MeshStandardMaterial({ color: '#171547', roughness: 0.9 })),
   )
   slab.position.set(f.x, -0.25, f.z)
   group.value.add(slab)
@@ -136,8 +136,8 @@ function build() {
     segs.push([x - s.uw / 2, z, WALL_T, s.ud], [x + s.uw / 2, z, WALL_T, s.ud]) // laterales
     segs.push([x - DOOR / 2 - side / 2, z + s.ud / 2, side, WALL_T], [x + DOOR / 2 + side / 2, z + s.ud / 2, side, WALL_T]) // frente con puerta
   }
-  const walls = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#efe6da', roughness: 0.7 })), Math.max(1, segs.length))
-  const caps = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#7a5a44', roughness: 0.6 })), Math.max(1, segs.length))
+  const walls = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#e2daef', roughness: 0.7 })), Math.max(1, segs.length))
+  const caps = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#42348a', roughness: 0.6 })), Math.max(1, segs.length))
   segs.forEach(([x, z, sx, sz], i) => {
     walls.setMatrixAt(i, m.compose(v(x, WALL_H / 2, z), q, v(sx, WALL_H, sz)))
     caps.setMatrixAt(i, m.compose(v(x, WALL_H + 0.03, z), q, v(sx + 0.02, 0.06, sz + 0.02)))
@@ -147,8 +147,8 @@ function build() {
   // Muebles básicos: cama al fondo y sofá hacia el frente (escala según la unidad)
   const bed = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#e9e3f5', roughness: 0.8 })), n)
   const pillow = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#8b5cf6', roughness: 0.7 })), n)
-  const sofa = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#b98a5e', roughness: 0.75 })), n)
-  const table = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#5a3d2b', roughness: 0.5 })), n)
+  const sofa = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#814ccb', roughness: 0.75 })), n)
+  const table = new THREE.InstancedMesh(box, track(new THREE.MeshStandardMaterial({ color: '#2f2560', roughness: 0.5 })), n)
   props.slots.forEach((s, i) => {
     const x = px(s), z = pz(s)
     const bw = Math.min(1.8, s.uw * 0.32), bd = Math.min(2.1, s.ud * 0.3)

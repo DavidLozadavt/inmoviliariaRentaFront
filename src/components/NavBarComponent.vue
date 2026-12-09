@@ -3,7 +3,7 @@
 
     <!-- Logo -->
     <div class="logo" @click="goHome" style="cursor: pointer">
-      <NexiLivingLogo tono="claro" class="logo-nexiliving" />
+      <NexiLivingLogo tono="oscuro" class="logo-nexiliving" />
     </div>
 
     <!-- Barra de navegación (Desktop) -->
@@ -26,16 +26,23 @@
           <span class="nav-text">Inmobiliarias</span>
         </router-link>
 
+<!-- Nosotros oculto
         <router-link to="/sobre-nosotros" class="nav-link" :class="{ active: isActive('/sobre-nosotros') }"
           @click="closeMobileMenu">
           <font-awesome-icon icon="people-group" class="nav-icon" />
           <span class="nav-text">{{ $t('navbar.links.about') }}</span>
         </router-link>
+-->
       </div>
     </nav>
 
     <!-- Derecha del header -->
     <div class="header-right">
+
+      <!-- Tema claro/oscuro -->
+      <button class="theme-toggle" type="button" @click="toggleTheme" :aria-label="isDark ? 'Activar modo claro' : 'Activar modo oscuro'" :title="isDark ? 'Modo claro' : 'Modo oscuro'">
+        <font-awesome-icon :icon="['fas', isDark ? 'sun' : 'moon']" />
+      </button>
 
       <!-- Language Toggle -->
       <div class="language-toggle" @click="toggleLanguage">
@@ -114,7 +121,7 @@
           <div @click="openNotificaciones" class="dropdown-item">
             <font-awesome-icon icon="bell" class="item-icon" />
             <div class="item-text">{{ $t('navbar.dropdown.notifications') }}</div>
-            <span v-if="unreadCount > 0" class="notification-badge">{{ unreadCount }}</span>
+            <span v-if="unreadCount > 0" class="notification-badge">{{ unreadCount > 99 ? "99+" : unreadCount }}</span>
           </div>
           
           <div class="dropdown-divider"></div>
@@ -178,7 +185,7 @@
       <div v-if="showMobileMenu" class="mobile-side-menu" @click.stop>
         <div class="m-menu-header">
           <div class="logo">
-            <NexiLivingLogo tono="claro" class="logo-nexiliving" />
+            <NexiLivingLogo tono="oscuro" class="logo-nexiliving" />
           </div>
           <button class="m-close-btn" @click="closeMobileMenu">✕</button>
         </div>
@@ -193,9 +200,11 @@
           <router-link to="/edificios" class="m-link" @click="closeMobileMenu">
             <font-awesome-icon icon="cube" /> Inmobiliarias
           </router-link>
+<!-- Nosotros oculto
           <router-link to="/sobre-nosotros" class="m-link" @click="closeMobileMenu">
             <font-awesome-icon icon="people-group" /> {{ $t('navbar.links.about') }}
           </router-link>
+-->
           
           <div v-if="isLoggedIn" class="m-divider"></div>
           
@@ -260,6 +269,7 @@
 </template>
 
 <script setup lang="ts">
+import { useTheme } from '@/composables/useTheme';
 import NexiLivingLogo from "@/components/NexiLivingLogo.vue";
 import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import { useRouter, useRoute } from "vue-router";
@@ -294,6 +304,7 @@ const unreadCount          = ref(0);
 
 // Idioma
 const currentLanguage = ref(locale.value);
+const { isDark, toggleTheme } = useTheme();
 
 // Alertas
 interface Alert {

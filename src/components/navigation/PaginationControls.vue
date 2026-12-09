@@ -204,11 +204,11 @@ const goToPage = (page: number | string) => {
 }
 
 .nav-button:hover:not(.disabled) {
-  background: linear-gradient(135deg, #3b251d 0%, #8b6f47 100%);
-  border-color: #3b251d;
+  background: linear-gradient(135deg, #161444 0%, #5f2fa3 100%);
+  border-color: #161444;
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 37, 29, 0.2);
+  box-shadow: 0 4px 12px rgba(22, 20, 68, 0.2);
 }
 
 .nav-button:active:not(.disabled) {
@@ -277,10 +277,10 @@ const goToPage = (page: number | string) => {
 }
 
 .page-button.active {
-  background: linear-gradient(135deg, #3b251d 0%, #8b6f47 100%);
-  border-color: #3b251d;
+  background: linear-gradient(135deg, #161444 0%, #5f2fa3 100%);
+  border-color: #161444;
   color: white;
-  box-shadow: 0 4px 12px rgba(59, 37, 29, 0.3);
+  box-shadow: 0 4px 12px rgba(22, 20, 68, 0.3);
   transform: scale(1.05);
 }
 

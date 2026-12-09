@@ -38,7 +38,7 @@ const camPos = computed<[number, number, number]>(() => [
 </script>
 
 <template>
-   <TresCanvas clear-color="#1c120e" :preserve-drawing-buffer="!!capturable" :dpr="lowEnd ? [1, 1.25] : [1, 2]" :antialias="!lowEnd" power-preference="high-performance">
+   <TresCanvas clear-color="#0b0921" :preserve-drawing-buffer="!!capturable" :dpr="lowEnd ? [1, 1.25] : [1, 2]" :antialias="!lowEnd" power-preference="high-performance">
     <TresPerspectiveCamera :position="camPos" :fov="45" :near="0.5" :far="dist * 8" :look-at="center" />
     <OrbitControls
       make-default
@@ -49,11 +49,11 @@ const camPos = computed<[number, number, number]>(() => [
       :min-distance="8"
       :max-distance="dist * 3"
     />
-    <TresHemisphereLight :args="['#fff4e6', '#3a2a22', 0.9]" />
+    <TresHemisphereLight :args="['#efe7fe', '#171547', 0.9]" />
     <TresDirectionalLight :position="[dist, dist * 1.4, dist * 0.6]" :intensity="1.4" />
     <TresMesh v-if="!sitePlan" :rotation-x="-Math.PI / 2" :position="[center[0], -0.13, center[2]]">
       <TresCircleGeometry :args="[dist * 1.6, 48]" />
-      <TresMeshStandardMaterial color="#2d211b" :roughness="1" />
+      <TresMeshStandardMaterial color="#121038" :roughness="1" />
     </TresMesh>
     <BuildingMeshes
       :layout="layout"

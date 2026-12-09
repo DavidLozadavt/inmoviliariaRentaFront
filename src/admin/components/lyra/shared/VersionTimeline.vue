@@ -194,7 +194,7 @@ const statusClass = (status: string) => {
 
 .is-current .line-dot {
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 4px rgba(158, 99, 241, 0.2);
 }
 
 .timeline-content {
@@ -245,7 +245,7 @@ const statusClass = (status: string) => {
 .rollback-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(99, 102, 241, 0.05);
+  background: rgba(158, 99, 241, 0.05);
 }
 
 .v-changelog {

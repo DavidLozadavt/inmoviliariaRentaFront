@@ -572,21 +572,21 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 /* ══════════════════════════════════════════════════════════════
    PROPERTY DETAIL VIEW
    • padding-top: 65px  →  navbar fixed
-   • Paleta: #1a0e0a / #2e1d17 / #3b2416 + #da9c5f
+   • Paleta: #09081c / #111035 / #14123f + #925fda
    ══════════════════════════════════════════════════════════════ */
 .pd-page {
   min-height: calc(100vh - 65px);
   padding-top: 65px;
   position: relative;
   overflow-x: hidden;
-  background: linear-gradient(135deg, #1a0e0a 0%, #2e1d17 50%, #3b2416 100%);
+  background: #fbf8ff;
 }
 
 .pd-page::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(26, 14, 10, 0.4) 0%, rgba(46, 29, 23, 0.4) 100%);
+  background: #fbf8ff;
   opacity: 0.5;
   filter: blur(7px);
   pointer-events: none;
@@ -612,7 +612,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 .pd-bg__orb--1 {
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle, rgba(218, 156, 95, 0.45), transparent);
+  background: radial-gradient(circle, rgba(146, 95, 218, 0.45), transparent);
   top: -180px;
   right: -180px;
 }
@@ -620,7 +620,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 .pd-bg__orb--2 {
   width: 360px;
   height: 360px;
-  background: radial-gradient(circle, rgba(184, 121, 31, 0.3), transparent);
+  background: radial-gradient(circle, rgba(95, 31, 184, 0.3), transparent);
   bottom: 20%;
   left: -140px;
 }
@@ -643,8 +643,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 2px solid rgba(218, 156, 95, 0.2);
-  border-top-color: #da9c5f;
+  border: 2px solid rgba(146, 95, 218, 0.2);
+  border-top-color: #925fda;
   animation: spin 0.9s linear infinite;
 }
 
@@ -656,13 +656,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 
 .pd-state p {
   font-size: 0.95rem;
-  color: rgba(240, 229, 219, 0.5);
+  color: #5b5680;
 }
 
 .pd-state h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #f0e5db;
+  color: #16123b;
   margin: 0;
 }
 
@@ -684,10 +684,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 7px;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #da9c5f, #b8791f);
+  background: linear-gradient(135deg, #925fda, #5f1fb8);
   border: none;
   border-radius: 10px;
-  color: #1a0e0a;
+  color: #09081c;
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
@@ -715,23 +715,23 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 
 .pd-bc-item {
   font-size: 0.8rem;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .pd-bc-item:hover {
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .pd-bc-sep {
   font-size: 0.6rem;
-  color: rgba(240, 229, 219, 0.2);
+  color: #5b5680;
 }
 
 .pd-bc-current {
   font-size: 0.8rem;
-  color: #da9c5f;
+  color: #925fda;
   font-weight: 600;
   max-width: 250px;
   white-space: nowrap;
@@ -748,10 +748,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   position: relative;
   border-radius: 18px;
   overflow: hidden;
-  background: rgba(26, 14, 10, 0.6);
-  border: 1px solid rgba(218, 156, 95, 0.2);
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.2);
   aspect-ratio: 16/7;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 32px rgba(70, 30, 150, 0.12);
 }
 
 .pd-gallery__hero {
@@ -787,9 +787,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(26, 14, 10, 0.75);
-  border: 1px solid rgba(218, 156, 95, 0.35);
-  color: #f0e5db;
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.35);
+  color: #16123b;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -800,9 +800,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-nav-btn:not(:disabled):hover {
-  background: rgba(218, 156, 95, 0.2);
-  border-color: rgba(218, 156, 95, 0.6);
-  color: #da9c5f;
+  background: rgba(146, 95, 218, 0.2);
+  border-color: rgba(146, 95, 218, 0.6);
+  color: #925fda;
   transform: scale(1.05);
 }
 
@@ -820,12 +820,12 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 6px;
   padding: 0.3rem 0.85rem;
-  background: rgba(26, 14, 10, 0.8);
-  border: 1px solid rgba(218, 156, 95, 0.25);
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.25);
   border-radius: 100px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: rgba(240, 229, 219, 0.75);
+  color: rgba(227, 219, 240, 0.75);
   backdrop-filter: blur(8px);
 }
 
@@ -863,9 +863,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-status-badge--reserved {
-  background: rgba(99, 102, 241, 0.2);
-  border: 1px solid rgba(99, 102, 241, 0.4);
-  color: #a5b4fc;
+  background: rgba(158, 99, 241, 0.2);
+  border: 1px solid rgba(158, 99, 241, 0.4);
+  color: #16123b;
 }
 
 /* Thumbnails */
@@ -888,7 +888,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   height: 56px;
   border-radius: 8px;
   overflow: hidden;
-  border: 2px solid rgba(218, 156, 95, 0.15);
+  border: 2px solid rgba(146, 95, 218, 0.15);
   cursor: pointer;
   transition: all 0.2s;
   padding: 0;
@@ -896,13 +896,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-thumb:hover {
-  border-color: rgba(218, 156, 95, 0.5);
+  border-color: rgba(146, 95, 218, 0.5);
   transform: translateY(-2px);
 }
 
 .pd-thumb--active {
-  border-color: #da9c5f;
-  box-shadow: 0 0 0 2px rgba(218, 156, 95, 0.3);
+  border-color: #925fda;
+  box-shadow: 0 0 0 2px rgba(146, 95, 218, 0.3);
 }
 
 .pd-thumb img {
@@ -922,13 +922,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 
 /* Cards */
 .pd-card {
-  background: linear-gradient(135deg, rgba(62, 36, 24, 0.95), rgba(46, 29, 23, 0.95));
-  border: 1px solid rgba(218, 156, 95, 0.2);
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.2);
   border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 1.25rem;
   backdrop-filter: blur(20px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(70, 30, 150, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .pd-card__title {
@@ -937,10 +937,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   gap: 0.65rem;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #da9c5f;
+  color: #925fda;
   margin: 0 0 1.1rem;
   padding-bottom: 0.8rem;
-  border-bottom: 1px solid rgba(218, 156, 95, 0.15);
+  border-bottom: 1px solid rgba(146, 95, 218, 0.15);
 }
 
 /* Property header card */
@@ -962,9 +962,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-tag--type {
-  background: rgba(218, 156, 95, 0.12);
-  border: 1px solid rgba(218, 156, 95, 0.3);
-  color: #da9c5f;
+  background: rgba(146, 95, 218, 0.12);
+  border: 1px solid rgba(146, 95, 218, 0.3);
+  color: #925fda;
 }
 
 .pd-tag--gold {
@@ -974,9 +974,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-tag--blue {
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #a5b4fc;
+  background: rgba(158, 99, 241, 0.12);
+  border: 1px solid rgba(158, 99, 241, 0.3);
+  color: #16123b;
 }
 
 .pd-tag--green {
@@ -988,24 +988,24 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 .pd-prop-title {
   font-size: clamp(1.5rem, 3.5vw, 2.2rem);
   font-weight: 800;
-  color: #f0e5db;
+  color: #16123b;
   line-height: 1.2;
   margin: 0 0 0.75rem;
   letter-spacing: -0.02em;
-  text-shadow: 0 2px 12px rgba(218, 156, 95, 0.25);
+  text-shadow: 0 2px 12px rgba(146, 95, 218, 0.25);
 }
 
 .pd-location {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: rgba(240, 229, 219, 0.55);
+  color: #5b5680;
   font-size: 0.9rem;
   margin-bottom: 1.25rem;
 }
 
 .pd-location__ico {
-  color: #da9c5f;
+  color: #925fda;
   flex-shrink: 0;
 }
 
@@ -1014,8 +1014,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 1.5rem;
   padding: 1.1rem 1.25rem;
-  background: rgba(218, 156, 95, 0.08);
-  border: 1px solid rgba(218, 156, 95, 0.25);
+  background: rgba(146, 95, 218, 0.08);
+  border: 1px solid rgba(146, 95, 218, 0.25);
   border-radius: 12px;
   flex-wrap: wrap;
 }
@@ -1033,21 +1033,21 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
 }
 
 .pd-price-amount {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #da9c5f;
+  color: #925fda;
   line-height: 1;
-  text-shadow: 0 2px 8px rgba(218, 156, 95, 0.4);
+  text-shadow: 0 2px 8px rgba(146, 95, 218, 0.4);
 }
 
 .pd-deposit-amount {
   font-size: 1.1rem;
   font-weight: 700;
-  color: rgba(240, 229, 219, 0.65);
+  color: #5b5680;
 }
 
 /* Features */
@@ -1062,26 +1062,26 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 0.85rem;
   padding: 0.9rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(218, 156, 95, 0.15);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.15);
   border-radius: 12px;
   transition: all 0.2s;
 }
 
 .pd-feature:hover {
-  border-color: rgba(218, 156, 95, 0.35);
-  background: rgba(218, 156, 95, 0.06);
+  border-color: rgba(146, 95, 218, 0.35);
+  background: rgba(146, 95, 218, 0.06);
 }
 
 .pd-feature__ico {
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: rgba(218, 156, 95, 0.1);
+  background: rgba(146, 95, 218, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #da9c5f;
+  color: #925fda;
   flex-shrink: 0;
 }
 
@@ -1094,14 +1094,14 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 .pd-feature__val {
   font-size: 1.05rem;
   font-weight: 800;
-  color: #f0e5db;
+  color: #16123b;
   line-height: 1;
 }
 
 .pd-feature__lbl {
   font-size: 0.72rem;
   font-weight: 500;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -1109,7 +1109,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 /* Description */
 .pd-description {
   font-size: 0.92rem;
-  color: rgba(240, 229, 219, 0.65);
+  color: #5b5680;
   line-height: 1.8;
   margin: 0;
 }
@@ -1126,15 +1126,15 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 0.6rem;
   padding: 0.65rem 0.9rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(218, 156, 95, 0.15);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.15);
   border-radius: 9px;
   font-size: 0.84rem;
-  color: rgba(240, 229, 219, 0.65);
+  color: #5b5680;
 }
 
 .pd-service-ico {
-  color: #da9c5f;
+  color: #925fda;
   font-size: 0.85rem;
   flex-shrink: 0;
 }
@@ -1143,7 +1143,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 .pd-map-wrap {
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(218, 156, 95, 0.2);
+  border: 1px solid rgba(146, 95, 218, 0.2);
   height: 320px;
   margin-bottom: 0.75rem;
 }
@@ -1153,7 +1153,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 0.5rem;
   font-size: 0.78rem;
-  color: rgba(240, 229, 219, 0.35);
+  color: #5b5680;
 }
 
 /* ── Sidebar / Contact Card ──────────────────────────────────── */
@@ -1163,12 +1163,12 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-contact-card {
-  background: linear-gradient(135deg, rgba(62, 36, 24, 0.97), rgba(46, 29, 23, 0.97));
-  border: 1px solid rgba(218, 156, 95, 0.25);
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.25);
   border-radius: 18px;
   padding: 1.5rem;
   backdrop-filter: blur(20px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px rgba(70, 30, 150, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -1177,13 +1177,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 .pd-contact-head h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #f0e5db;
+  color: #16123b;
   margin: 0 0 0.25rem;
 }
 
 .pd-contact-head p {
   font-size: 0.82rem;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
   margin: 0;
 }
 
@@ -1193,12 +1193,12 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 0.6rem;
   padding: 0.7rem 1rem;
-  background: rgba(218, 156, 95, 0.1);
-  border: 1px solid rgba(218, 156, 95, 0.3);
+  background: rgba(146, 95, 218, 0.1);
+  border: 1px solid rgba(146, 95, 218, 0.3);
   border-radius: 10px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .pd-owner-actions {
@@ -1225,20 +1225,20 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-action-btn--primary {
-  background: linear-gradient(135deg, #da9c5f, #b8791f);
-  color: #1a0e0a;
-  box-shadow: 0 4px 14px rgba(218, 156, 95, 0.4);
+  background: linear-gradient(135deg, #925fda, #5f1fb8);
+  color: #09081c;
+  box-shadow: 0 4px 14px rgba(146, 95, 218, 0.4);
 }
 
 .pd-action-btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(218, 156, 95, 0.55);
+  box-shadow: 0 6px 20px rgba(146, 95, 218, 0.55);
 }
 
 .pd-action-btn--login {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(79, 70, 229, 0.8));
+  background: linear-gradient(135deg, rgba(158, 99, 241, 0.8), rgba(136, 70, 229, 0.8));
   color: #fff;
-  border: 1px solid rgba(99, 102, 241, 0.4);
+  border: 1px solid rgba(158, 99, 241, 0.4);
 }
 
 .pd-action-btn--login:hover {
@@ -1246,25 +1246,25 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-action-btn--phone {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(218, 156, 95, 0.25) !important;
-  color: rgba(240, 229, 219, 0.75);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.25) !important;
+  color: #5b5680;
 }
 
 .pd-action-btn--phone:hover {
-  background: rgba(218, 156, 95, 0.08);
-  color: #f0e5db;
-  border-color: rgba(218, 156, 95, 0.5);
+  background: rgba(146, 95, 218, 0.08);
+  color: #16123b;
+  border-color: rgba(146, 95, 218, 0.5);
 }
 
 .pd-action-btn--edit {
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #a5b4fc;
+  background: rgba(158, 99, 241, 0.12);
+  border: 1px solid rgba(158, 99, 241, 0.3);
+  color: #16123b;
 }
 
 .pd-action-btn--edit:hover {
-  background: rgba(99, 102, 241, 0.2);
+  background: rgba(158, 99, 241, 0.2);
 }
 
 .pd-action-btn--del {
@@ -1298,7 +1298,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 
 .pd-unavailable p {
   margin: 0;
-  color: rgba(240, 229, 219, 0.5);
+  color: #5b5680;
   font-size: 0.8rem;
 }
 
@@ -1315,10 +1315,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 5px;
   padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(218, 156, 95, 0.18);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.18);
   border-radius: 10px;
-  color: rgba(240, 229, 219, 0.5);
+  color: #5b5680;
   font-family: inherit;
   font-size: 0.7rem;
   font-weight: 600;
@@ -1327,9 +1327,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-icon-btn:hover {
-  background: rgba(218, 156, 95, 0.08);
-  color: #da9c5f;
-  border-color: rgba(218, 156, 95, 0.4);
+  background: rgba(146, 95, 218, 0.08);
+  color: #925fda;
+  border-color: rgba(146, 95, 218, 0.4);
 }
 
 .pd-icon-btn--active {
@@ -1341,19 +1341,19 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 /* Sidebar Gallery */
 .pd-sidebar-gallery {
   margin-top: 1.5rem;
-  background: linear-gradient(135deg, rgba(62, 36, 24, 0.97), rgba(46, 29, 23, 0.97));
-  border: 1px solid rgba(218, 156, 95, 0.25);
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.25);
   border-radius: 18px;
   padding: 1rem;
   backdrop-filter: blur(20px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 32px rgba(70, 30, 150, 0.12);
 }
 
 .pd-sidebar-gallery__header {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #da9c5f;
+  color: #925fda;
   font-size: 0.82rem;
   font-weight: 700;
   margin-bottom: 0.8rem;
@@ -1368,7 +1368,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   aspect-ratio: 1/1;
   border-radius: 12px;
   overflow: hidden;
-  background: #000;
+  background: #ffffff;
 }
 
 .pd-s-carousel__track {
@@ -1393,13 +1393,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 .pd-s-slide-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(26, 14, 10, 0.3);
+  background: rgba(9, 8, 28, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   transition: opacity 0.3s;
-  color: #fff;
+  color: #16123b;
   font-size: 1.5rem;
 }
 
@@ -1424,9 +1424,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(26, 14, 10, 0.8);
-  border: 1px solid rgba(218, 156, 95, 0.4);
-  color: #fff;
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.4);
+  color: #16123b;
   font-size: 0.7rem;
   cursor: pointer;
   display: flex;
@@ -1436,8 +1436,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-s-nav-btn:hover:not(:disabled) {
-  background: #da9c5f;
-  color: #1a0e0a;
+  background: #925fda;
+  color: #09081c;
 }
 
 .pd-s-nav-btn:disabled {
@@ -1458,7 +1458,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .pd-s-dot--active {
-  background: #da9c5f;
+  background: #925fda;
   width: 12px;
   border-radius: 10px;
 }
@@ -1468,7 +1468,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(10, 5, 3, 0.92);
+  background: #ffffff;
   backdrop-filter: blur(15px);
   display: flex;
   align-items: center;
@@ -1483,9 +1483,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: #f6f1ff;
+  border: 1px solid #ebe3f8;
+  color: #16123b;
   font-size: 1.2rem;
   cursor: pointer;
   transition: all 0.3s;
@@ -1519,13 +1519,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   max-width: 100%;
   max-height: 80vh;
   border-radius: 12px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(218, 156, 95, 0.2);
+  box-shadow: 0 30px 60px rgba(70, 30, 150, 0.12);
+  border: 1px solid rgba(146, 95, 218, 0.2);
 }
 
 .lb-caption {
   text-align: center;
-  color: #fff;
+  color: #16123b;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1537,7 +1537,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .lb-caption small {
-  color: #da9c5f;
+  color: #925fda;
   font-weight: 600;
 }
 
@@ -1545,9 +1545,9 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: rgba(218, 156, 95, 0.1);
-  border: 1px solid rgba(218, 156, 95, 0.3);
-  color: #da9c5f;
+  background: rgba(146, 95, 218, 0.1);
+  border: 1px solid rgba(146, 95, 218, 0.3);
+  color: #925fda;
   font-size: 1.4rem;
   cursor: pointer;
   display: flex;
@@ -1557,8 +1557,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
 }
 
 .lb-nav:hover {
-  background: #da9c5f;
-  color: #1a0e0a;
+  background: #925fda;
+  color: #09081c;
   transform: scale(1.1);
 }
 
@@ -1579,7 +1579,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 0.75rem;
-  border-top: 1px solid rgba(218, 156, 95, 0.12);
+  border-top: 1px solid rgba(146, 95, 218, 0.12);
 }
 
 .pd-meta-row {
@@ -1587,11 +1587,11 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
   align-items: center;
   gap: 0.6rem;
   font-size: 0.78rem;
-  color: rgba(240, 229, 219, 0.35);
+  color: #5b5680;
 }
 
 .pd-meta-row svg {
-  color: rgba(218, 156, 95, 0.5);
+  color: rgba(146, 95, 218, 0.5);
   flex-shrink: 0;
 }
 
@@ -1661,7 +1661,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); checkAuthenti
     left: 1rem;
     right: 1rem;
     z-index: 100;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(70, 30, 150, 0.12);
     width: calc(100% - 2rem);
   }
 }

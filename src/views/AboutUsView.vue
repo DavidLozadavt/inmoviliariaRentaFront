@@ -329,7 +329,7 @@ function initCanvas() {
                 const dist = Math.sqrt(dx * dx + dy * dy)
                 if (dist < 125) {
                     ctx.beginPath()
-                    ctx.strokeStyle = `rgba(201,145,92,${0.1 * (1 - dist / 125)})`
+                    ctx.strokeStyle = `rgba(137, 87, 206,${0.1 * (1 - dist / 125)})`
                     ctx.lineWidth = 0.5
                     ctx.moveTo(particles[i].x, particles[i].y)
                     ctx.lineTo(particles[j].x, particles[j].y)
@@ -342,7 +342,7 @@ function initCanvas() {
         particles.forEach(p => {
             ctx.beginPath()
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-            ctx.fillStyle = `rgba(201,145,92,${p.a})`
+            ctx.fillStyle = `rgba(137, 87, 206,${p.a})`
             ctx.fill()
             p.x += p.vx
             p.y += p.vy

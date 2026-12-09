@@ -1,10 +1,10 @@
 /* NexiLiving · capa de diseño global: paleta Living (café, dorado, carmesí) + morado Nexi,
    scroll personalizado, progreso de lectura, apariciones al hacer scroll y foco accesible. */
 :root {
-  --nl-bg: #2e1d17;
-  --nl-gold: #da9c5f;
-  --nl-gold-strong: #c9853d;
-  --nl-crimson: #b71540;
+  --nl-bg: #111035;
+  --nl-gold: #925fda;
+  --nl-gold-strong: #773dc9;
+  --nl-crimson: #5815b7;
   --nexi-purple: #8b5cf6;
   --nexi-purple-soft: rgba(139, 92, 246, 0.18);
   --nl-gradient: linear-gradient(135deg, var(--nl-gold) 0%, var(--nl-crimson) 55%, var(--nexi-purple) 100%);
@@ -18,12 +18,12 @@ html { scroll-behavior: smooth; }
 /* Barra de scroll */
 * { scrollbar-width: thin; scrollbar-color: var(--nl-gold) rgba(0, 0, 0, 0.25); }
 ::-webkit-scrollbar { width: 11px; height: 11px; }
-::-webkit-scrollbar-track { background: #1f140f; }
+::-webkit-scrollbar-track { background: #0c0a24; }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--nl-gold), var(--nl-crimson) 60%, var(--nexi-purple));
-  border-radius: 999px; border: 3px solid #1f140f;
+  border-radius: 999px; border: 3px solid #0c0a24;
 }
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #f0b878, var(--nexi-purple)); }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #aa78f0, var(--nexi-purple)); }
 
 /* Foco visible y consistente */
 :focus-visible { outline: 2px solid var(--nexi-purple); outline-offset: 2px; border-radius: 6px; }
@@ -33,4 +33,9 @@ html { scroll-behavior: smooth; }
 .nl-reveal.nl-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .nl-reveal { opacity: 1; transform: none; transition: none; } }
 
+
+
+/* Tipografía de NexiService Colombia: Inter para el texto y Poppins para los títulos. */
+body { font-family: 'Inter', system-ui, sans-serif; }
+h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', 'Inter', system-ui, sans-serif !important; }
 

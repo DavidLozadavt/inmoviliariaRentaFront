@@ -25,7 +25,7 @@ const camPos = computed<[number, number, number]>(() => [
 </script>
 
 <template>
-  <TresCanvas clear-color="#1c120e" :dpr="lowEnd ? [1, 1.25] : [1, 2]" :antialias="!lowEnd">
+  <TresCanvas clear-color="#0b0921" :dpr="lowEnd ? [1, 1.25] : [1, 2]" :antialias="!lowEnd">
     <TresPerspectiveCamera :position="camPos" :fov="42" :near="0.5" :far="dist * 10" :look-at="target" />
     <OrbitControls make-default :target="target" :enable-damping="true" :damping-factor="0.12"
       :max-polar-angle="Math.PI / 2.4" :min-distance="6" :max-distance="dist * 2.5" />

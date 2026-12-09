@@ -367,7 +367,7 @@ const donutData = ref({
   labels: ['Disponibles', 'Rentadas', 'Mantenimiento'],
   datasets: [{
     data: [0, 0, 0],
-    backgroundColor: ['#10b981', '#6366f1', '#f59e0b'],
+    backgroundColor: ['#10b981', '#9e63f1', '#f59e0b'],
     borderWidth: 0,
     hoverOffset: 6,
   }]
@@ -609,7 +609,7 @@ onUnmounted(() => {
   --txt2: var(--admin-text-secondary, #475569);
   --txt3: var(--admin-text-muted, #94a3b8);
   --brd: var(--admin-border, #e2e8f0);
-  --accent: var(--accent, #6366f1);
+  --accent: var(--accent, #9e63f1);
   --radius: 14px;
   --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
 
@@ -638,10 +638,10 @@ onUnmounted(() => {
   width: 48px; height: 48px;
   border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #9e63f1, #8b5cf6);
   color: #fff;
   font-size: 1.2rem;
-  box-shadow: 0 4px 14px rgba(99,102,241,.3);
+  box-shadow: 0 4px 14px rgba(158, 99, 241,.3);
 }
 .rx-topbar__title {
   font-size: 1.5rem; font-weight: 800;
@@ -664,11 +664,11 @@ onUnmounted(() => {
   font-family: inherit;
 }
 .rx-btn--accent {
-  background: linear-gradient(135deg, #6366f1, #818cf8);
+  background: linear-gradient(135deg, #9e63f1, #b381f8);
   color: #fff;
-  box-shadow: 0 2px 10px rgba(99,102,241,.25);
+  box-shadow: 0 2px 10px rgba(158, 99, 241,.25);
 }
-.rx-btn--accent:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(99,102,241,.35); }
+.rx-btn--accent:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(158, 99, 241,.35); }
 .rx-btn--ghost {
   background: var(--surface-alt);
   color: var(--txt2);
@@ -786,7 +786,7 @@ onUnmounted(() => {
   font-size: .8rem; font-weight: 700; flex-shrink: 0;
 }
 .rx-qa__badge.warn { background: #fef3c7; color: #d97706; }
-.rx-qa__badge.accent { background: #ede9fe; color: #6366f1; }
+.rx-qa__badge.accent { background: #ede9fe; color: #9e63f1; }
 .rx-qa__badge.neutral { background: #f1f5f9; color: #64748b; }
 .rx-qa__text { flex: 1; font-size: .875rem; font-weight: 600; color: var(--txt); }
 .rx-qa__arrow { color: var(--txt3); font-size: .7rem; }
@@ -848,7 +848,7 @@ onUnmounted(() => {
   transition: border-color .2s;
 }
 .rx-search__input::placeholder { color: var(--txt3); }
-.rx-search__input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,.08); }
+.rx-search__input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(158, 99, 241,.08); }
 .rx-search__clear {
   position: absolute; right: .75rem; top: 50%;
   transform: translateY(-50%);
@@ -1015,7 +1015,7 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 .rx-badge--available { background: #ecfdf5; color: #059669; }
-.rx-badge--rented { background: #eef2ff; color: #4f46e5; }
+.rx-badge--rented { background: #eef2ff; color: #8846e5; }
 .rx-badge--maintenance { background: #fffbeb; color: #d97706; }
 .rx-badge--pending { background: #fef3c7; color: #d97706; }
 .rx-badge--approved { background: #ecfdf5; color: #059669; }
@@ -1058,7 +1058,7 @@ onUnmounted(() => {
 .rx-act:hover { color: #fff; transform: scale(1.08); }
 .rx-act--approve:hover { background: #059669; border-color: #059669; }
 .rx-act--reject:hover { background: #dc2626; border-color: #dc2626; }
-.rx-act--edit:hover { background: #6366f1; border-color: #6366f1; }
+.rx-act--edit:hover { background: #9e63f1; border-color: #9e63f1; }
 .rx-act--delete:hover { background: #ef4444; border-color: #ef4444; }
 .rx-act:disabled { opacity: .4; cursor: not-allowed; }
 

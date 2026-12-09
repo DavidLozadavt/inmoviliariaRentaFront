@@ -424,13 +424,13 @@ async function onSave(data: { commercial_status: CommercialStatus; monthly_price
 .loading { height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--v3d-muted); }
 .spinner { width: 22px; height: 22px; border: 3px solid #c7d2fe; border-top-color: var(--v3d-accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.legend { position: absolute; top: 10px; left: 10px; list-style: none; background: rgba(28,18,14,.88); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.legend { position: absolute; top: 10px; left: 10px; list-style: none; background: rgba(11, 9, 33,.88); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
 .legend.low { top: auto; bottom: 10px; left: auto; right: 10px; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .legend i, .unit-list i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
 .legend b { margin-left: auto; padding-left: 8px; color: var(--v3d-muted); }
 .loading.dark { background: var(--v3d-stage); color: #d4d4d8; }
-.counters { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; align-items: stretch; background: rgba(28,18,14,.88); border-radius: 12px; padding: 8px 12px; pointer-events: none; }
+.counters { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; align-items: stretch; background: rgba(11, 9, 33,.88); border-radius: 12px; padding: 8px 12px; pointer-events: none; }
 .counters.dark { background: rgba(24,24,27,.82); color: #e4e4e7; }
 .counters div { display: flex; flex-direction: column; min-width: 74px; }
 .counters small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #71717a; font-family: ui-monospace, monospace; }
@@ -450,13 +450,13 @@ async function onSave(data: { commercial_status: CommercialStatus; monthly_price
 .live-unit.reserved { border-left-color: #eab308; } .live-unit.reserved i { background: #eab308; }
 .live-unit.sold, .live-unit.rented { border-left-color: #ef4444; } .live-unit.sold i, .live-unit.rented i { background: #ef4444; }
 .tip3d { position: absolute; z-index: 6; transform: translate(14px, -50%); pointer-events: none; display: flex; flex-direction: column; gap: 2px;
-  background: rgba(24, 15, 12, .92); border: 1px solid rgba(139, 92, 246, .55); border-radius: 10px; padding: 8px 12px; color: #f5efe6;
+  background: rgba(9, 8, 28, .92); border: 1px solid rgba(139, 92, 246, .55); border-radius: 10px; padding: 8px 12px; color: #ece6f5;
   box-shadow: 0 10px 28px rgba(0,0,0,.45); white-space: nowrap; backdrop-filter: blur(6px); }
 .tip3d strong { font-size: 13px; }
 .tip3d span { font-size: 12px; font-weight: 700; color: #4ade80; }
 .tip3d span.reserved { color: #facc15; }
 .tip3d span.rented, .tip3d span.sold { color: #f87171; }
-.tip3d small { font-size: 10px; color: #c2ad99; }
+.tip3d small { font-size: 10px; color: #a681da; }
 .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,.7); color: #fff; font-size: 12px; padding: 5px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
 .card-wrap { position: absolute; right: 10px; bottom: 10px; width: min(340px, calc(100% - 20px)); }
 .tour-msg { background: var(--v3d-surface); padding: 6px 10px; border-radius: 8px; margin-top: 6px; font-size: 13px; }

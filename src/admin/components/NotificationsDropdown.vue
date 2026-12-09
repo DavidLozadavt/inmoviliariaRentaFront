@@ -377,7 +377,7 @@ onUnmounted(() => {
 
 .icon-btn:hover {
   background: var(--header-btn-hover, rgba(0,0,0,0.05));
-  color: var(--accent, #6366f1);
+  color: var(--accent, #9e63f1);
 }
 
 .icon {
@@ -476,8 +476,8 @@ onUnmounted(() => {
 
 .mark-all-btn:hover {
   background: var(--header-btn-hover, #f9fafb);
-  border-color: var(--header-text-primary, #3b251d);
-  color: var(--header-text-primary, #3b251d);
+  border-color: var(--header-text-primary, #161444);
+  color: var(--header-text-primary, #161444);
 }
 
 /* Content */
@@ -510,7 +510,7 @@ onUnmounted(() => {
   width: 32px;
   height: 32px;
   border: 3px solid #f3f4f6;
-  border-top: 3px solid #3b251d;
+  border-top: 3px solid #161444;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -665,7 +665,7 @@ onUnmounted(() => {
   border-radius: 8px;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--header-text-primary, #3b251d);
+  color: var(--header-text-primary, #161444);
   cursor: pointer;
   transition: all 0.2s ease;
 }

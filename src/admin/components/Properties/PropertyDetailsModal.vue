@@ -93,7 +93,7 @@
 
     <template #footer>
       <button class="rx-btn rx-btn--ghost" @click="closeModal" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: 1px solid var(--admin-border); background: var(--admin-surface); color: var(--admin-text-secondary); cursor: pointer;"><font-awesome-icon :icon="['fas', 'times']" /> Cerrar</button>
-      <button class="rx-btn rx-btn--accent" @click="editProperty" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; cursor: pointer; box-shadow: 0 2px 10px rgba(99,102,241,.25);"><font-awesome-icon :icon="['fas', 'pen']" /> Editar Propiedad</button>
+      <button class="rx-btn rx-btn--accent" @click="editProperty" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #9e63f1, #b381f8); color: #fff; cursor: pointer; box-shadow: 0 2px 10px rgba(158, 99, 241,.25);"><font-awesome-icon :icon="['fas', 'pen']" /> Editar Propiedad</button>
     </template>
   </AdminModal>
 </template>
@@ -161,7 +161,7 @@ const getApprovalConfig = (status?: PropertyApprovalStatus) => {
 
 <style scoped>
 .pdm-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem; text-align: center; gap: .75rem; }
-.pdm-spinner { font-size: 2rem; color: var(--accent, #6366f1); }
+.pdm-spinner { font-size: 2rem; color: var(--accent, #9e63f1); }
 .pdm-loading p { color: var(--admin-text-muted, #94a3b8); font-size: .875rem; }
 .pdm-content { display: flex; flex-direction: column; gap: 1.25rem; }
 
@@ -175,8 +175,8 @@ const getApprovalConfig = (status?: PropertyApprovalStatus) => {
 
 .pdm-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .75rem; }
 .pdm-spec { background: var(--admin-surface, #fff); border: 1px solid var(--admin-border, #e2e8f0); border-radius: 10px; padding: .85rem; display: flex; align-items: center; gap: .75rem; transition: all .2s; }
-.pdm-spec:hover { border-color: var(--accent, #6366f1); transform: translateY(-1px); }
-.pdm-spec__ico { font-size: 1.2rem; color: var(--accent, #6366f1); flex-shrink: 0; }
+.pdm-spec:hover { border-color: var(--accent, #9e63f1); transform: translateY(-1px); }
+.pdm-spec__ico { font-size: 1.2rem; color: var(--accent, #9e63f1); flex-shrink: 0; }
 .pdm-spec__label { font-size: .68rem; font-weight: 600; color: var(--admin-text-muted, #94a3b8); text-transform: uppercase; letter-spacing: .03em; display: block; }
 .pdm-spec__val { font-size: 1.15rem; font-weight: 800; color: var(--admin-text-primary, #0f172a); display: block; }
 

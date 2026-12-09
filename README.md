@@ -65,7 +65,13 @@ This repository follows a strict ownership model to maintain code quality, secur
 *   **Language:** TypeScript Strict Mode
 *   **Build Engine:** Vite 7
 *   **State Management:** Pinia
-*   **Styling Strategy:** TailwindCSS
+*   **Styling Strategy:** CSS propio por vista (`src/assets/css/`) más `nexi-light.css`, que aplica la paleta de NexiService (modo claro y oscuro) y se carga al final desde `App.vue`.
+
+### 🎨 Diseño y temas
+*   **Paleta:** la misma de NexiService Colombia (`postandserviceFront/src/css/nexi-design.css`), con variables `--nx-*` en `src/assets/css/nexi-light.css`.
+*   **Modo oscuro:** botón sol/luna en la barra superior (`src/composables/useTheme.ts`). La elección se guarda en `localStorage` (`nexiliving_theme`); la primera vez sigue la preferencia del sistema. Un script en `index.html` aplica la clase `dark` antes de pintar.
+*   **Lyra:** el asistente (`src/components/VoiceAssistant.vue`) usa el diseño de NexiService: estilos en `src/assets/css/lyra.css` (prefijo `lx-`), iconos en `LyraIcon.vue` e invitaciones en `src/composables/useLyraInvites.ts` (máximo 3 por sesión; la × las silencia 7 días).
+*   **Buscador de propiedades:** queda fijo bajo la barra y se oculta al bajar y reaparece al subir, solo cuando ya está pegado arriba.
 
 ```text
 frontend-rentus/
@@ -73,7 +79,7 @@ frontend-rentus/
 ├── 📁 public/                 # Archivos estáticos accesibles públicamente (favicon, logos, etc.)
 ├── 📁 src/                    # 🟢 NÚCLEO DE LA APLICACIÓN CLIENTE
 │   ├── 📁 admin/              # (Admin Team) Panel de administración (páginas, componentes, rutas)
-│   ├── 📁 assets/             # Estilos globales (Tailwind), imágenes y fuentes
+│   ├── 📁 assets/             # Estilos por vista, nexi-light.css (tema), lyra.css, imágenes y fuentes
 │   ├── 📁 components/         # Piezas modulares reutilizables de UI (NavBar, Modales, Filtros de Búsqueda)
 │   ├── 📁 composables/        # Hooks de Vue para abstraer lógica (useProperties, useAlerts)
 │   ├── 📁 events/             # Bus de eventos global para comunicación entre componentes desvinculados

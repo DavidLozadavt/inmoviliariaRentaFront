@@ -85,7 +85,7 @@
 
     <template #footer>
       <button type="button" class="rx-btn rx-btn--ghost" @click="closeModal" :disabled="saving" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: 1px solid var(--admin-border); background: var(--admin-surface); color: var(--admin-text-secondary); cursor: pointer;"><font-awesome-icon :icon="['fas', 'times']" /> Cancelar</button>
-      <button type="button" class="rx-btn rx-btn--accent" @click="submitForm" :disabled="saving" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; cursor: pointer; box-shadow: 0 2px 10px rgba(99,102,241,.25);"><font-awesome-icon :icon="['fas', saving ? 'spinner' : 'save']" :spin="saving" /> {{ saving ? 'Guardando...' : (isCreateMode ? 'Continuar →' : 'Guardar Cambios') }}</button>
+      <button type="button" class="rx-btn rx-btn--accent" @click="submitForm" :disabled="saving" style="padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #9e63f1, #b381f8); color: #fff; cursor: pointer; box-shadow: 0 2px 10px rgba(158, 99, 241,.25);"><font-awesome-icon :icon="['fas', saving ? 'spinner' : 'save']" :spin="saving" /> {{ saving ? 'Guardando...' : (isCreateMode ? 'Continuar →' : 'Guardar Cambios') }}</button>
     </template>
   </AdminModal>
 
@@ -259,7 +259,7 @@ const saveProperty = async (locationData?: { lat: number; lng: number; accuracy:
 .pem-upload { display: flex; flex-direction: column; gap: .75rem; }
 .pem-upload__input { display: none; }
 .pem-upload__btn { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.25rem; background: var(--admin-surface, #fff); border: 2px dashed var(--admin-border, #e2e8f0); border-radius: 10px; font-weight: 600; font-size: .85rem; cursor: pointer; transition: all .2s; color: var(--admin-text-secondary, #475569); font-family: inherit; }
-.pem-upload__btn:hover { border-color: var(--accent, #6366f1); color: var(--accent, #6366f1); }
+.pem-upload__btn:hover { border-color: var(--accent, #9e63f1); color: var(--accent, #9e63f1); }
 .pem-upload__file { display: flex; align-items: center; gap: .6rem; padding: .7rem .85rem; background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.2); border-radius: 8px; font-size: .82rem; font-weight: 600; color: #059669; }
 .pem-upload__ok { color: #10b981; font-size: 1rem; }
 .pem-upload__remove { margin-left: auto; width: 22px; height: 22px; border: none; background: #ef4444; color: #fff; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .65rem; transition: all .2s; }
@@ -271,7 +271,7 @@ const saveProperty = async (locationData?: { lat: number; lng: number; accuracy:
 .pem-svc { display: flex; flex-direction: column; gap: .75rem; }
 .pem-svc__input { display: flex; gap: .6rem; }
 .pem-svc__input input { flex: 1; padding: .65rem .85rem; border-radius: 10px; border: 1px solid var(--admin-border, #e2e8f0); background: var(--admin-surface, #fff); color: var(--admin-text-primary, #0f172a); font-size: .85rem; font-family: inherit; }
-.pem-svc__input input:focus { outline: none; border-color: var(--accent, #6366f1); box-shadow: 0 0 0 3px rgba(99,102,241,.08); }
+.pem-svc__input input:focus { outline: none; border-color: var(--accent, #9e63f1); box-shadow: 0 0 0 3px rgba(158, 99, 241,.08); }
 .pem-svc__list { display: flex; flex-wrap: wrap; gap: .5rem; }
 .pem-svc__tag { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .85rem; background: var(--admin-surface, #fff); border: 1px solid var(--admin-border, #e2e8f0); border-radius: 8px; font-size: .78rem; font-weight: 600; color: var(--admin-text-primary, #0f172a); }
 .pem-svc__remove { width: 18px; height: 18px; border: none; background: #ef4444; color: #fff; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .6rem; transition: all .2s; }
