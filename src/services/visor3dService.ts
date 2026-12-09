@@ -86,9 +86,9 @@ export const visor3dService = {
 
   // ── Público ──
   publicConfig: (token: string, query: string) =>
-    unwrap<BuildingPayload>(publicApi.get(`/public/buildings/${token}?${query}`)),
+    unwrap<BuildingPayload>(publicApi.get(`/visor-publico/${token}?${query}`)),
   publicTour: (token: string, query: string, unitId: number) =>
-    unwrap<Tour>(publicApi.get(`/public/buildings/${token}?${query}&tour=${unitId}`)),
+    unwrap<Tour>(publicApi.get(`/visor-publico/${token}?${query}&tour=${unitId}`)),
 }
 
 /** Mensaje legible de un error de axios. */
