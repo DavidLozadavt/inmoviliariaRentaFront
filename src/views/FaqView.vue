@@ -109,14 +109,14 @@ onMounted(() => {
 /* 
   FAQ VIEW STYLES
   Design: Premium Dark Mode
-  Palette: Brown #1a120b, Gold #da9c5f
+  Palette: Brown #09081d, Gold #925fda
 */
 
 .faq-container {
   position: relative;
   min-height: 100vh;
-  background-color: #1a120b;
-  color: #f0e5db;
+  background-color: #ffffff;
+  color: #16123b;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -144,7 +144,7 @@ onMounted(() => {
 .blob-1 {
   width: 500px;
   height: 500px;
-  background: #da9c5f;
+  background: #925fda;
   top: -100px;
   right: -100px;
 }
@@ -152,7 +152,7 @@ onMounted(() => {
 .blob-2 {
   width: 400px;
   height: 400px;
-  background: #3b251d;
+  background: #ffffff;
   bottom: -50px;
   left: -50px;
   animation-delay: -5s;
@@ -161,7 +161,7 @@ onMounted(() => {
 .blob-3 {
   width: 300px;
   height: 300px;
-  background: #da9c5f;
+  background: #925fda;
   top: 40%;
   left: 10%;
   opacity: 0.1;
@@ -171,7 +171,7 @@ onMounted(() => {
 .blob-4 {
   width: 600px;
   height: 600px;
-  background: #2e1d17;
+  background: #ffffff;
   top: 20%;
   right: 20%;
   opacity: 0.1;
@@ -200,7 +200,7 @@ onMounted(() => {
 
 .faq-eyebrow {
   display: inline-block;
-  color: #da9c5f;
+  color: #925fda;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 4px;
@@ -212,7 +212,7 @@ onMounted(() => {
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.1;
-  background: linear-gradient(135deg, #f0e5db 0%, #da9c5f 100%);
+  background: linear-gradient(135deg, #6a12e4 0%, #9b2bfa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -222,10 +222,10 @@ onMounted(() => {
 .faq-header-line {
   width: 80px;
   height: 4px;
-  background: #da9c5f;
+  background: #925fda;
   margin: 0 auto;
   border-radius: 2px;
-  box-shadow: 0 0 15px rgba(218, 156, 95, 0.4);
+  box-shadow: 0 0 15px rgba(146, 95, 218, 0.4);
 }
 
 /* --- Accordion Styles --- */
@@ -236,8 +236,8 @@ onMounted(() => {
 }
 
 .faq-item {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(218, 156, 95, 0.1);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.1);
   border-radius: 16px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -245,16 +245,16 @@ onMounted(() => {
 }
 
 .faq-item:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(218, 156, 95, 0.3);
+  background: #f6f1ff;
+  border-color: rgba(146, 95, 218, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .faq-item.is-active {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(218, 156, 95, 0.5);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  background: #f6f1ff;
+  border-color: rgba(146, 95, 218, 0.5);
+  box-shadow: 0 15px 40px rgba(70, 30, 150, 0.12);
 }
 
 .faq-question-btn {
@@ -265,7 +265,7 @@ onMounted(() => {
   padding: 1.5rem 2rem;
   background: none;
   border: none;
-  color: #f0e5db;
+  color: #16123b;
   font-size: 1.15rem;
   font-weight: 500;
   text-align: left;
@@ -275,7 +275,7 @@ onMounted(() => {
 }
 
 .faq-item.is-active .faq-question-btn {
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .question-icon {
@@ -284,15 +284,15 @@ onMounted(() => {
   justify-content: center;
   width: 32px;
   height: 32px;
-  background: rgba(218, 156, 95, 0.1);
+  background: rgba(146, 95, 218, 0.1);
   border-radius: 50%;
   transition: all 0.4s ease;
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .faq-item.is-active .question-icon {
-  background: #da9c5f;
-  color: #1a120b;
+  background: #925fda;
+  color: #09081d;
   transform: rotate(180deg);
 }
 
@@ -311,7 +311,7 @@ onMounted(() => {
 }
 
 .faq-answer-content p {
-  color: rgba(240, 229, 219, 0.8);
+  color: #5b5680;
   line-height: 1.7;
   font-size: 1.05rem;
 }
@@ -320,13 +320,13 @@ onMounted(() => {
 .faq-empty {
   text-align: center;
   padding: 4rem 2rem;
-  background: rgba(255, 255, 255, 0.02);
+  background: #f6f1ff;
   border-radius: 20px;
-  border: 1px dashed rgba(218, 156, 95, 0.2);
+  border: 1px dashed rgba(146, 95, 218, 0.2);
 }
 
 .faq-empty h3 {
-  color: #da9c5f;
+  color: #925fda;
   margin-bottom: 1rem;
 }
 
@@ -337,11 +337,11 @@ onMounted(() => {
 
 .cta-card {
   position: relative;
-  background: linear-gradient(135deg, #2e1d17 0%, #1a120b 100%);
+  background: #ffffff;
   padding: 4rem 2rem;
   border-radius: 24px;
   text-align: center;
-  border: 1px solid rgba(218, 156, 95, 0.2);
+  border: 1px solid rgba(146, 95, 218, 0.2);
   overflow: hidden;
 }
 
@@ -352,7 +352,7 @@ onMounted(() => {
   transform: translate(-50%, -50%);
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(218, 156, 95, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(146, 95, 218, 0.15) 0%, transparent 70%);
   z-index: 0;
 }
 
@@ -370,8 +370,8 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  background: #da9c5f;
-  color: #1a120b;
+  background: #925fda;
+  color: #09081d;
   padding: 1.25rem 2.5rem;
   border-radius: 50px;
   font-size: 1.1rem;
@@ -379,13 +379,13 @@ onMounted(() => {
   border: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 10px 25px rgba(218, 156, 95, 0.3);
+  box-shadow: 0 10px 25px rgba(146, 95, 218, 0.3);
 }
 
 .cta-button:hover {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 15px 35px rgba(218, 156, 95, 0.4);
-  background: #e4ae78;
+  box-shadow: 0 15px 35px rgba(146, 95, 218, 0.4);
+  background: #a578e4;
 }
 
 /* --- Footer Transition --- */
@@ -396,7 +396,7 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 150px;
-  background: linear-gradient(to bottom, transparent, #1a120b);
+  background: #ffffff;
   z-index: 2;
   pointer-events: none;
 }

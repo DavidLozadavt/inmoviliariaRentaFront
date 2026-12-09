@@ -64,14 +64,14 @@ function windowTexture(): THREE.CanvasTexture {
   c.width = c.height = S
   const g = c.getContext('2d')!
   // Muro con leve textura
-  g.fillStyle = '#f4f1ec'
+  g.fillStyle = '#eeeaf6'
   g.fillRect(0, 0, S, S)
   for (let i = 0; i < 900; i++) {
     g.fillStyle = `rgba(0,0,0,${Math.random() * 0.025})`
     g.fillRect(Math.random() * S, Math.random() * S, 2, 2)
   }
   // Antepecho / losa
-  g.fillStyle = '#d9d3ca'
+  g.fillStyle = '#cdbfe4'
   g.fillRect(0, S - 26, S, 26)
   g.fillStyle = 'rgba(0,0,0,.12)'
   g.fillRect(0, S - 26, S, 3)
@@ -98,7 +98,7 @@ function windowTexture(): THREE.CanvasTexture {
   g.fillRect(S / 2 - 3, wy, 6, wh)
   g.fillRect(wx, wy + wh * 0.62, ww, 5)
   // Alféizar con sombra
-  g.fillStyle = '#e9e4dc'
+  g.fillStyle = '#dfd7ee'
   g.fillRect(wx - 10, wy + wh + 6, ww + 20, 7)
   g.fillStyle = 'rgba(0,0,0,.18)'
   g.fillRect(wx - 10, wy + wh + 13, ww + 20, 3)
@@ -128,8 +128,8 @@ function skyTexture(): THREE.CanvasTexture {
   const g = c.getContext('2d')!
   const grd = g.createLinearGradient(0, 0, 0, 256)
   grd.addColorStop(0, '#2a1d3d')
-  grd.addColorStop(0.45, '#2b1b16')
-  grd.addColorStop(1, '#170f0b')
+  grd.addColorStop(0.45, '#100f32')
+  grd.addColorStop(1, '#09081a')
   g.fillStyle = grd
   g.fillRect(0, 0, 4, 256)
   const t = new THREE.CanvasTexture(c)
@@ -260,7 +260,7 @@ function build() {
         texture(url, (tx) => { m.map = tx; m.needsUpdate = true })
         return m
       }
-      const roof = track(new THREE.MeshStandardMaterial({ color: props.roofColor || props.facade || '#b9a48c', roughness: 0.9, transparent: true }))
+      const roof = track(new THREE.MeshStandardMaterial({ color: props.roofColor || props.facade || '#9a70d5', roughness: 0.9, transparent: true }))
       if (fRoof) texture(fRoof, (tx) => { roof.map = tx; roof.color.set('#ffffff'); roof.needsUpdate = true })
       const bottom = track(new THREE.MeshStandardMaterial({ color: '#3f3f46', transparent: true }))
       // Orden de BoxGeometry: +x (derecha), -x (izquierda), +y (techo), -y, +z (frente), -z (trasera)
@@ -293,7 +293,7 @@ function build() {
 
   // Marcos de selección (cubo unitario escalado y rotado según la torre / unidad)
   const edges = track(new THREE.EdgesGeometry(unitGeo))
-  floorBox = new THREE.LineSegments(edges, track(new THREE.LineBasicMaterial({ color: '#da9c5f' })))
+  floorBox = new THREE.LineSegments(edges, track(new THREE.LineBasicMaterial({ color: '#925fda' })))
   floorBox.visible = false
   unitBox = new THREE.LineSegments(edges, track(new THREE.LineBasicMaterial({ color: '#ffffff' })))
   unitBox.visible = false

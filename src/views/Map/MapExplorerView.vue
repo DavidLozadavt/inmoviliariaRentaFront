@@ -95,9 +95,6 @@
               </div>
 
               <!-- Autocomplete -->
-              <small style="color:#999;font-size:10px">DBG: {{ localGeoSuggestions.length }} sugs, show: {{
-                showSuggestions
-                }}</small>
               <div v-if="showSuggestions && (localGeoSuggestions.length > 0 || addressSuggestions.length > 0)"
                 class="suggestions-dropdown">
                 <!-- Local geo matches (cities/departments) -->
@@ -329,11 +326,11 @@
                               d="M45 5 L65 15 L85 10 L95 30 L80 60 L70 90 L80 110 L60 125 L40 120 L20 100 L10 70 L5 40 L25 15 Z"
                               fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
                             <!-- Scanning Pulse (Dynamic highlight) -->
-                            <circle cx="50" cy="65" r="5" fill="#C4976A">
+                            <circle cx="50" cy="65" r="5" fill="#8d5ed0">
                               <animate attributeName="r" from="2" to="15" dur="2s" repeatCount="indefinite" />
                               <animate attributeName="opacity" from="0.8" to="0" dur="2s" repeatCount="indefinite" />
                             </circle>
-                            <circle cx="50" cy="65" r="3" fill="#C4976A" />
+                            <circle cx="50" cy="65" r="3" fill="#8d5ed0" />
                           </svg>
                           <span class="ds-label">{{ currentDepartment }}</span>
                         </div>
@@ -566,7 +563,7 @@
         <div class="map-compass" @click="resetMapNorth" title="Orientar al Norte">
           <div class="compass-inner" :style="{ transform: `rotate(${mapRotation}deg)` }">
             <svg width="40" height="40" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="rgba(61, 35, 20, 0.1)" stroke="var(--brand)" stroke-width="2" />
+              <circle cx="50" cy="50" r="45" fill="rgba(20, 18, 63, 0.1)" stroke="var(--brand)" stroke-width="2" />
               <path d="M50 10 L60 50 L50 90 L40 50 Z" fill="var(--gold)" />
               <path d="M50 10 L60 50 L50 50 L40 50 Z" fill="#f43f5e" />
               <text x="50" y="25" text-anchor="middle" fill="white" font-size="12" font-weight="900"
@@ -820,7 +817,7 @@
           <div v-if="isLoading" class="map-loading">
             <div class="brand-spinner large">
               <div class="spinner-ring"></div>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="#4D2F24">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#1d1958">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
               </svg>
             </div>
@@ -1425,14 +1422,14 @@ const proximityNoResultsSub = computed(() => {
 const currentDepartment = computed(() => filters.value.department || '');
 
 const proximityTiers = computed(() => [
-  { key: 'ultra', label: '< 300 m', desc: 'A pasos', color: '#D4A853', count: proximityBuckets.value.ultra.length },
-  { key: 'near', label: '300m – 1km', desc: 'Muy cerca', color: '#A67C52', count: proximityBuckets.value.near.length },
-  { key: 'medium', label: '1 – 3 km', desc: 'Zona cercana', color: '#8B5A42', count: proximityBuckets.value.medium.length },
-  { key: 'far', label: '> 3 km', desc: 'Misma ciudad', color: '#4D2F24', count: proximityBuckets.value.far.length },
+  { key: 'ultra', label: '< 300 m', desc: 'A pasos', color: '#8953d4', count: proximityBuckets.value.ultra.length },
+  { key: 'near', label: '300m – 1km', desc: 'Muy cerca', color: '#7138c0', count: proximityBuckets.value.near.length },
+  { key: 'medium', label: '1 – 3 km', desc: 'Zona cercana', color: '#5d2e9f', count: proximityBuckets.value.medium.length },
+  { key: 'far', label: '> 3 km', desc: 'Misma ciudad', color: '#1d1958', count: proximityBuckets.value.far.length },
 ]);
 
 const activeTierColor = computed(() =>
-  selectedTierKey.value ? TIER_META[selectedTierKey.value as keyof typeof TIER_META].color : '#6366f1'
+  selectedTierKey.value ? TIER_META[selectedTierKey.value as keyof typeof TIER_META].color : '#9e63f1'
 );
 
 const zoneStats = computed(() => {
@@ -1748,7 +1745,7 @@ function locateUser() {
     const cappedAccuracy = Math.min(accuracy, 800);
 
     userAccuracyCircle.value = L.circle([lat, lng], {
-      radius: cappedAccuracy, color: '#D4A853', fillColor: '#D4A853',
+      radius: cappedAccuracy, color: '#8953d4', fillColor: '#8953d4',
       fillOpacity: 0.15, weight: 1.5, dashArray: '4,4', opacity: 0.6,
     }).addTo(map);
 
@@ -2456,7 +2453,7 @@ function startDraw(e: L.LeafletMouseEvent) {
   clearDrawLayer();
   isDrawing.value = true;
   currentPolyline = L.polyline([e.latlng], {
-    color: '#3D2314',
+    color: '#14123f',
     weight: 4,
     opacity: 0.9,
     dashArray: '6, 8',
@@ -2479,8 +2476,8 @@ function endDraw(_: L.LeafletMouseEvent) {
     // Cerrar el polígono
     latlngs.push(latlngs[0]);
     drawnPolygonLayer = L.polygon(latlngs, {
-      color: '#3D2314',
-      fillColor: '#C4976A',
+      color: '#14123f',
+      fillColor: '#8d5ed0',
       fillOpacity: 0.25,
       weight: 3,
       dashArray: '6, 8',
@@ -2585,7 +2582,7 @@ function drawProximityOverlay(tierKey: string | null) {
   });
 
   if (searchAnchorLatLng.value) {
-    L.circleMarker([anchor.lat, anchor.lng], { radius: 6, color: '#fff', fillColor: '#6366f1', fillOpacity: 1, weight: 2.5 }).addTo(proximityOverlayLayer!);
+    L.circleMarker([anchor.lat, anchor.lng], { radius: 6, color: '#fff', fillColor: '#9e63f1', fillOpacity: 1, weight: 2.5 }).addTo(proximityOverlayLayer!);
   }
 
   // Auto clean up after 8 seconds to avoid cluttering the map forever
@@ -2601,7 +2598,7 @@ function createImageMarker(property: MapProperty, isSelected: boolean): L.DivIco
   const statusColorMap: Record<string, string> = {
     available: '#10b981', rented: '#f43f5e', maintenance: '#f59e0b',
   };
-  const statusColor = statusColorMap[property.status] ?? '#4D2F24';
+  const statusColor = statusColorMap[property.status] ?? '#1d1958';
   const selectedClass = isSelected ? 'marker-modern--selected' : '';
   return L.divIcon({
     className: '',

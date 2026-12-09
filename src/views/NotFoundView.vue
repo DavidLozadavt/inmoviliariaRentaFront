@@ -86,7 +86,7 @@ const goBack = () => router.go(-1);
   left: 10%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.3) 0%, rgba(79, 70, 229, 0) 70%);
+  background: radial-gradient(circle, rgba(136, 70, 229, 0.3) 0%, rgba(136, 70, 229, 0) 70%);
 }
 
 .orb-2 {
@@ -94,7 +94,7 @@ const goBack = () => router.go(-1);
   right: 10%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(201, 145, 92, 0.2) 0%, rgba(201, 145, 92, 0) 70%);
+  background: radial-gradient(circle, rgba(137, 87, 206, 0.2) 0%, rgba(137, 87, 206, 0) 70%);
   animation-delay: -5s;
 }
 
@@ -158,7 +158,7 @@ const goBack = () => router.go(-1);
   transform: translate(-50%, -50%);
   width: 120%;
   height: 120%;
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(136, 70, 229, 0.15) 0%, transparent 60%);
   filter: blur(40px);
   z-index: -1;
   pointer-events: none;

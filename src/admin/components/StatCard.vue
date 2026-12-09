@@ -56,7 +56,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  iconBg: 'linear-gradient(135deg, #3b251d 0%, #8b6f47 100%)',
+  iconBg: 'linear-gradient(135deg, #161444 0%, #5f2fa3 100%)',
   variant: 'default',
   loading: false,
 });
@@ -107,7 +107,7 @@ const changeIcon = computed(() => {
 // Color de la barra de progreso
 const progressColor = computed(() => {
   const colors: Record<string, string> = {
-    default: 'linear-gradient(90deg, #3b251d 0%, #8b6f47 100%)',
+    default: 'linear-gradient(90deg, #161444 0%, #5f2fa3 100%)',
     primary: 'linear-gradient(90deg, #3b86f7 0%, #1e40af 100%)',
     success: 'linear-gradient(90deg, #10b981 0%, #059669 100%)',
     warning: 'linear-gradient(90deg, #f59e0b 0%, #d97706 100%)',
@@ -178,7 +178,7 @@ const progressColor = computed(() => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(59, 37, 29, 0.15);
+  box-shadow: 0 4px 12px rgba(22, 20, 68, 0.15);
   transition: transform 0.3s ease;
 }
 
@@ -285,7 +285,7 @@ const progressColor = computed(() => {
   width: 32px;
   height: 32px;
   border: 3px solid #f3f4f6;
-  border-top: 3px solid #3b251d;
+  border-top: 3px solid #161444;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -300,7 +300,7 @@ const progressColor = computed(() => {
 .card-glow {
   position: absolute;
   inset: -2px;
-  background: linear-gradient(135deg, #3b251d, #8b6f47);
+  background: linear-gradient(135deg, #161444, #5f2fa3);
   opacity: 0;
   border-radius: 16px;
   transition: opacity 0.3s ease;

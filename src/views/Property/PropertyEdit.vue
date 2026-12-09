@@ -503,21 +503,21 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 /* ══════════════════════════════════════════════════════════════
    EDIT PROPERTY VIEW
    • padding-top: 65px  →  navbar fixed
-   • Paleta: #1a0e0a / #2e1d17 / #3b2416 + #da9c5f
+   • Paleta: #09081c / #111035 / #14123f + #925fda
    ══════════════════════════════════════════════════════════════ */
 .ep-page {
   min-height: calc(100vh - 65px);
   padding-top: 65px;
   position: relative;
   overflow-x: hidden;
-  background: linear-gradient(135deg, #1a0e0a 0%, #2e1d17 50%, #3b2416 100%);
+  background: #fbf8ff;
 }
 
 .ep-page::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url("https://i.pinimg.com/1200x/e2/d2/b7/e2d2b7877ffb88a68d6b72e5ea0bd965.jpg") center/cover no-repeat;
+  background: none;
   opacity: 0.1;
   filter: blur(7px);
   pointer-events: none;
@@ -543,7 +543,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-bg__orb--1 {
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle, rgba(218, 156, 95, 0.45), transparent);
+  background: radial-gradient(circle, rgba(146, 95, 218, 0.45), transparent);
   top: -180px;
   right: -180px;
 }
@@ -551,7 +551,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-bg__orb--2 {
   width: 360px;
   height: 360px;
-  background: radial-gradient(circle, rgba(184, 121, 31, 0.3), transparent);
+  background: radial-gradient(circle, rgba(95, 31, 184, 0.3), transparent);
   bottom: -120px;
   left: -120px;
 }
@@ -574,8 +574,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 2px solid rgba(218, 156, 95, 0.2);
-  border-top-color: #da9c5f;
+  border: 2px solid rgba(146, 95, 218, 0.2);
+  border-top-color: #925fda;
   animation: spin 0.9s linear infinite;
 }
 
@@ -587,13 +587,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-state p {
   font-size: 0.95rem;
-  color: rgba(240, 229, 219, 0.5);
+  color: #5b5680;
 }
 
 .ep-state h2 {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #f0e5db;
+  color: #16123b;
   margin: 0;
 }
 
@@ -615,10 +615,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   align-items: center;
   gap: 7px;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #da9c5f, #b8791f);
+  background: linear-gradient(135deg, #925fda, #5f1fb8);
   border: none;
   border-radius: 10px;
-  color: #1a0e0a;
+  color: #09081c;
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
@@ -650,23 +650,23 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-bc-item {
   font-size: 0.8rem;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .ep-bc-item:hover {
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .ep-bc-sep {
   font-size: 0.65rem;
-  color: rgba(240, 229, 219, 0.2);
+  color: #5b5680;
 }
 
 .ep-bc-current {
   font-size: 0.8rem;
-  color: #da9c5f;
+  color: #925fda;
   font-weight: 600;
 }
 
@@ -685,7 +685,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #da9c5f;
+  color: #925fda;
   margin-bottom: 0.6rem;
 }
 
@@ -694,23 +694,23 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #da9c5f;
-  box-shadow: 0 0 8px rgba(218, 156, 95, 0.7);
+  background: #925fda;
+  box-shadow: 0 0 8px rgba(146, 95, 218, 0.7);
 }
 
 .ep-title {
   font-size: clamp(1.9rem, 4vw, 2.6rem);
   font-weight: 800;
-  color: #f0e5db;
+  color: #16123b;
   line-height: 1.15;
   margin: 0 0 0.4rem;
   letter-spacing: -0.02em;
-  text-shadow: 0 4px 20px rgba(218, 156, 95, 0.35);
+  text-shadow: 0 4px 20px rgba(146, 95, 218, 0.35);
 }
 
 .ep-subtitle {
   font-size: 0.9rem;
-  color: rgba(240, 229, 219, 0.5);
+  color: #5b5680;
   margin: 0;
 }
 
@@ -718,25 +718,25 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(218, 156, 95, 0.2), rgba(184, 121, 31, 0.1));
-  border: 1px solid rgba(218, 156, 95, 0.35);
+  background: linear-gradient(135deg, rgba(146, 95, 218, 0.2), rgba(95, 31, 184, 0.1));
+  border: 1px solid rgba(146, 95, 218, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #da9c5f;
+  color: #925fda;
   font-size: 1.3rem;
   flex-shrink: 0;
 }
 
 /* Sections */
 .ep-section {
-  background: linear-gradient(135deg, rgba(62, 36, 24, 0.95), rgba(46, 29, 23, 0.95));
-  border: 1px solid rgba(218, 156, 95, 0.2);
+  background: #ffffff;
+  border: 1px solid rgba(146, 95, 218, 0.2);
   border-radius: 18px;
   padding: 1.75rem;
   margin-bottom: 1.5rem;
   backdrop-filter: blur(20px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(70, 30, 150, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .ep-section__head {
@@ -745,32 +745,32 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   gap: 1rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(218, 156, 95, 0.15);
+  border-bottom: 1px solid rgba(146, 95, 218, 0.15);
 }
 
 .ep-section__ico {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(218, 156, 95, 0.12);
-  border: 1px solid rgba(218, 156, 95, 0.25);
+  background: rgba(146, 95, 218, 0.12);
+  border: 1px solid rgba(146, 95, 218, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #da9c5f;
+  color: #925fda;
   flex-shrink: 0;
 }
 
 .ep-section__title {
   font-size: 1rem;
   font-weight: 700;
-  color: #f0e5db;
+  color: #16123b;
   margin: 0 0 0.2rem;
 }
 
 .ep-section__desc {
   font-size: 0.82rem;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
   margin: 0;
 }
 
@@ -797,7 +797,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   gap: 0.45rem;
   font-size: 0.79rem;
   font-weight: 700;
-  color: rgba(240, 229, 219, 0.55);
+  color: #5b5680;
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
@@ -810,10 +810,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-field textarea,
 .ep-field select {
   padding: 0.75rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(218, 156, 95, 0.22);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.22);
   border-radius: 10px;
-  color: #f0e5db;
+  color: #16123b;
   font-family: inherit;
   font-size: 0.9rem;
   transition: all 0.2s;
@@ -822,16 +822,16 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 
 .ep-field input::placeholder,
 .ep-field textarea::placeholder {
-  color: rgba(240, 229, 219, 0.25);
+  color: #5b5680;
 }
 
 .ep-field input:focus,
 .ep-field textarea:focus,
 .ep-field select:focus {
   outline: none;
-  border-color: rgba(218, 156, 95, 0.6);
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 3px rgba(218, 156, 95, 0.1);
+  border-color: rgba(146, 95, 218, 0.6);
+  background: #f6f1ff;
+  box-shadow: 0 0 0 3px rgba(146, 95, 218, 0.1);
 }
 
 .ep-field select {
@@ -839,8 +839,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 }
 
 .ep-field select option {
-  background: #2e1d17;
-  color: #f0e5db;
+  background: #ffffff;
+  color: #16123b;
 }
 
 .ep-field textarea {
@@ -852,16 +852,16 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-input-addon {
   display: flex;
   align-items: stretch;
-  border: 1px solid rgba(218, 156, 95, 0.22);
+  border: 1px solid rgba(146, 95, 218, 0.22);
   border-radius: 10px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
+  background: #f6f1ff;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .ep-input-addon:focus-within {
-  border-color: rgba(218, 156, 95, 0.6);
-  box-shadow: 0 0 0 3px rgba(218, 156, 95, 0.1);
+  border-color: rgba(146, 95, 218, 0.6);
+  box-shadow: 0 0 0 3px rgba(146, 95, 218, 0.1);
 }
 
 .ep-input-addon input {
@@ -880,15 +880,15 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   display: flex;
   align-items: center;
   padding: 0 0.85rem;
-  background: rgba(218, 156, 95, 0.1);
-  color: #da9c5f;
+  background: rgba(146, 95, 218, 0.1);
+  color: #925fda;
   font-size: 0.85rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .ep-addon--right {
-  border-left: 1px solid rgba(218, 156, 95, 0.15);
+  border-left: 1px solid rgba(146, 95, 218, 0.15);
 }
 
 .ep-price-help {
@@ -918,10 +918,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   gap: 0.6rem;
   font-size: 0.88rem;
   font-weight: 700;
-  color: rgba(240, 229, 219, 0.65);
+  color: #5b5680;
   margin: 0 0 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(218, 156, 95, 0.12);
+  border-bottom: 1px solid rgba(146, 95, 218, 0.12);
 }
 
 .ep-imgs-count {
@@ -931,11 +931,11 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  background: rgba(218, 156, 95, 0.2);
-  border: 1px solid rgba(218, 156, 95, 0.35);
+  background: rgba(146, 95, 218, 0.2);
+  border: 1px solid rgba(146, 95, 218, 0.35);
   border-radius: 6px;
   font-size: 0.72rem;
-  color: #da9c5f;
+  color: #925fda;
   font-weight: 700;
 }
 
@@ -944,25 +944,25 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 }
 
 .ep-dropzone {
-  border: 2px dashed rgba(218, 156, 95, 0.28);
+  border: 2px dashed rgba(146, 95, 218, 0.28);
   border-radius: 12px;
   padding: 2.5rem 2rem;
   text-align: center;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.02);
+  background: #f6f1ff;
   transition: all 0.3s;
 }
 
 .ep-dropzone:hover,
 .ep-dropzone--dragging {
-  border-color: rgba(218, 156, 95, 0.6);
-  background: rgba(218, 156, 95, 0.04);
+  border-color: rgba(146, 95, 218, 0.6);
+  background: rgba(146, 95, 218, 0.04);
   transform: translateY(-2px);
 }
 
 .ep-dropzone__ico {
   font-size: 2.5rem;
-  color: rgba(218, 156, 95, 0.45);
+  color: rgba(146, 95, 218, 0.45);
   margin-bottom: 0.65rem;
   display: block;
 }
@@ -970,13 +970,13 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-dropzone h4 {
   font-size: 0.95rem;
   font-weight: 600;
-  color: rgba(240, 229, 219, 0.55);
+  color: #5b5680;
   margin: 0 0 0.3rem;
 }
 
 .ep-dropzone p {
   font-size: 0.8rem;
-  color: rgba(240, 229, 219, 0.28);
+  color: #5b5680;
   margin: 0;
 }
 
@@ -989,19 +989,19 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 .ep-img-card {
   border-radius: 12px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(218, 156, 95, 0.15);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.15);
   transition: all 0.25s;
 }
 
 .ep-img-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 20px rgba(70, 30, 150, 0.12);
 }
 
 .ep-img-card--main {
-  border-color: #da9c5f;
-  box-shadow: 0 0 0 2px rgba(218, 156, 95, 0.3);
+  border-color: #925fda;
+  box-shadow: 0 0 0 2px rgba(146, 95, 218, 0.3);
 }
 
 .ep-img-preview {
@@ -1020,8 +1020,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
-  background: linear-gradient(135deg, #da9c5f, #b8791f);
-  color: #1a0e0a;
+  background: linear-gradient(135deg, #925fda, #5f1fb8);
+  color: #09081c;
   padding: 0.25rem 0.55rem;
   border-radius: 6px;
   font-size: 0.67rem;
@@ -1052,7 +1052,7 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
   border: none;
-  color: #1a0e0a;
+  color: #09081c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1076,19 +1076,19 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   justify-content: space-between;
   align-items: center;
   padding: 0.55rem 0.8rem;
-  border-top: 1px solid rgba(218, 156, 95, 0.1);
+  border-top: 1px solid rgba(146, 95, 218, 0.1);
 }
 
 .ep-img-num {
   font-size: 0.75rem;
   font-weight: 700;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
 }
 
 .ep-img-main-tag {
   font-size: 0.67rem;
   font-weight: 700;
-  color: #da9c5f;
+  color: #925fda;
 }
 
 /* Services */
@@ -1103,24 +1103,24 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   align-items: center;
   gap: 0.6rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(218, 156, 95, 0.18);
+  border: 1px solid rgba(146, 95, 218, 0.18);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: #f6f1ff;
   cursor: pointer;
   transition: all 0.2s;
   user-select: none;
 }
 
 .ep-service:hover {
-  border-color: rgba(218, 156, 95, 0.4);
-  background: rgba(218, 156, 95, 0.06);
+  border-color: rgba(146, 95, 218, 0.4);
+  background: rgba(146, 95, 218, 0.06);
   transform: translateY(-1px);
 }
 
 .ep-service--on {
-  border-color: rgba(218, 156, 95, 0.55);
-  background: rgba(218, 156, 95, 0.1);
-  box-shadow: 0 0 0 2px rgba(218, 156, 95, 0.12);
+  border-color: rgba(146, 95, 218, 0.55);
+  background: rgba(146, 95, 218, 0.1);
+  box-shadow: 0 0 0 2px rgba(146, 95, 218, 0.12);
 }
 
 .ep-service__native {
@@ -1132,14 +1132,14 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 }
 
 .ep-service__check {
-  color: rgba(240, 229, 219, 0.25);
+  color: #5b5680;
   font-size: 0.9rem;
   flex-shrink: 0;
   transition: color 0.2s;
 }
 
 .ep-service--on .ep-service__check {
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .ep-service__ico {
@@ -1148,25 +1148,25 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(240, 229, 219, 0.4);
+  color: #5b5680;
   font-size: 0.82rem;
   flex-shrink: 0;
   transition: color 0.2s;
 }
 
 .ep-service--on .ep-service__ico {
-  color: #da9c5f;
+  color: #925fda;
 }
 
 .ep-service__name {
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(240, 229, 219, 0.55);
+  color: #5b5680;
   transition: color 0.2s;
 }
 
 .ep-service--on .ep-service__name {
-  color: #f0e5db;
+  color: #16123b;
   font-weight: 600;
 }
 
@@ -1183,10 +1183,10 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   align-items: center;
   gap: 7px;
   padding: 0.8rem 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(218, 156, 95, 0.25);
+  background: #f6f1ff;
+  border: 1px solid rgba(146, 95, 218, 0.25);
   border-radius: 11px;
-  color: rgba(240, 229, 219, 0.6);
+  color: #5b5680;
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -1195,8 +1195,8 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
 }
 
 .ep-btn-cancel:hover {
-  background: rgba(218, 156, 95, 0.08);
-  color: #f0e5db;
+  background: rgba(146, 95, 218, 0.08);
+  color: #16123b;
 }
 
 .ep-btn-submit {
@@ -1204,22 +1204,22 @@ onMounted(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); fetchProperty
   align-items: center;
   gap: 7px;
   padding: 0.8rem 1.75rem;
-  background: linear-gradient(135deg, #da9c5f, #b8791f);
+  background: linear-gradient(135deg, #925fda, #5f1fb8);
   border: none;
   border-radius: 11px;
-  color: #1a0e0a;
+  color: #09081c;
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 4px 16px rgba(218, 156, 95, 0.4);
+  box-shadow: 0 4px 16px rgba(146, 95, 218, 0.4);
 }
 
 .ep-btn-submit:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(218, 156, 95, 0.55);
-  background: linear-gradient(135deg, #e0a96a, #c9851f);
+  box-shadow: 0 6px 22px rgba(146, 95, 218, 0.55);
+  background: linear-gradient(135deg, #9b6ae0, #661fc9);
 }
 
 .ep-btn-submit:disabled {

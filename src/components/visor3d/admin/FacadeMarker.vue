@@ -7,7 +7,7 @@ import { type Pt, type Quad, estimateFloors, loadImage, quadAspect, warpQuad } f
 
 type Face = 'front' | 'side' | 'left' | 'back' | 'roof'
 const FACES: { key: Face; label: string; color: string; hint: string }[] = [
-  { key: 'front', label: 'Frente', color: '#da9c5f', hint: 'La fachada principal (obligatoria)' },
+  { key: 'front', label: 'Frente', color: '#925fda', hint: 'La fachada principal (obligatoria)' },
   { key: 'side', label: 'Costado derecho', color: '#60a5fa', hint: 'El lado que se ve a la derecha' },
   { key: 'left', label: 'Costado izquierdo', color: '#a78bfa', hint: 'Si no la marcas, copia el derecho' },
   { key: 'back', label: 'Parte trasera', color: '#34d399', hint: 'Si no la marcas, copia el frente' },
@@ -234,10 +234,10 @@ const canSave = computed(() => state.front.mode === 'mark' ? !!state.front.img :
 </template>
 
 <style scoped>
-.fm { position: fixed; inset: 0; z-index: 100000; background: #140d0a; color: #f5efe6; display: flex; flex-direction: column; }
-header { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid rgba(218,156,95,.2); }
+.fm { position: fixed; inset: 0; z-index: 100000; background: #080717; color: #ece6f5; display: flex; flex-direction: column; }
+header { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid rgba(146, 95, 218,.2); }
 header div { display: flex; flex-direction: column; gap: 3px; }
-header small { color: #c2ad99; font-size: 13px; }
+header small { color: #a681da; font-size: 13px; }
 .x { background: none; border: 0; color: #fff; font-size: 20px; cursor: pointer; }
 .body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
 .photo { position: relative; overflow: auto; display: grid; place-items: center; padding: 16px; touch-action: none; }
@@ -245,25 +245,25 @@ header small { color: #c2ad99; font-size: 13px; }
 .box img { display: block; max-width: min(100%, 1100px); max-height: calc(100vh - 140px); user-select: none; -webkit-user-drag: none; }
 .box svg { position: absolute; inset: 0; overflow: visible; }
 .q { stroke-width: 3; }
-.h { cursor: grab; stroke: #1c120e; stroke-width: 3; }
-.off { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #c2ad99; text-align: center; }
-.side-panel { border-left: 1px solid rgba(218,156,95,.2); padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; background: rgba(28,18,14,.9); }
-.face { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid rgba(218,156,95,.25); background: transparent; color: #f5efe6; border-radius: 10px; padding: 8px; cursor: pointer; }
-.face.on { border-color: #da9c5f; background: rgba(218,156,95,.14); }
+.h { cursor: grab; stroke: #0b0921; stroke-width: 3; }
+.off { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #a681da; text-align: center; }
+.side-panel { border-left: 1px solid rgba(146, 95, 218,.2); padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; background: rgba(11, 9, 33,.9); }
+.face { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid rgba(146, 95, 218,.25); background: transparent; color: #ece6f5; border-radius: 10px; padding: 8px; cursor: pointer; }
+.face.on { border-color: #925fda; background: rgba(146, 95, 218,.14); }
 .face i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 .fi { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.fi small { color: #c2ad99; font-size: 11px; }
+.fi small { color: #a681da; font-size: 11px; }
 .face img { width: 44px; height: 56px; object-fit: cover; border-radius: 4px; background: #000; flex: none; }
-.floors { display: flex; flex-direction: column; gap: 4px; font-size: 13px; margin-top: 6px; padding: 10px; border: 1px solid rgba(218,156,95,.3); border-radius: 10px; }
-.floors input { padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(218,156,95,.35); background: #2c1b14; color: #f5efe6; }
-.floors small { color: #c2ad99; font-size: 11px; }
-.hintbtn { margin-left: 4px; background: none; border: 1px dashed rgba(218,156,95,.5); color: #da9c5f; border-radius: 6px; padding: 1px 6px; font-size: 11px; cursor: pointer; }
+.floors { display: flex; flex-direction: column; gap: 4px; font-size: 13px; margin-top: 6px; padding: 10px; border: 1px solid rgba(146, 95, 218,.3); border-radius: 10px; }
+.floors input { padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(146, 95, 218,.35); background: #100e32; color: #ece6f5; }
+.floors small { color: #a681da; font-size: 11px; }
+.hintbtn { margin-left: 4px; background: none; border: 1px dashed rgba(146, 95, 218,.5); color: #925fda; border-radius: 6px; padding: 1px 6px; font-size: 11px; cursor: pointer; }
 .cur-acts { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .err { color: #f87171; margin-top: 8px; }
 .acts { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }
-.primary { flex: 1; background: linear-gradient(135deg, #da9c5f, #c9853d); color: #2b1a0e; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+.primary { flex: 1; background: linear-gradient(135deg, #925fda, #773dc9); color: #0e0d2c; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
 .primary:disabled { opacity: .6; }
-.secondary { background: transparent; color: #f5efe6; border: 1px solid rgba(218,156,95,.3); border-radius: 10px; padding: 9px 12px; cursor: pointer; font-size: 13px; text-align: center; }
+.secondary { background: transparent; color: #ece6f5; border: 1px solid rgba(146, 95, 218,.3); border-radius: 10px; padding: 9px 12px; cursor: pointer; font-size: 13px; text-align: center; }
 .link { background: none; border: 0; color: #f87171; cursor: pointer; font-size: 13px; }
-@media (max-width: 860px) { .body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; } .side-panel { border-left: 0; border-top: 1px solid rgba(218,156,95,.2); max-height: 45vh; } }
+@media (max-width: 860px) { .body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; } .side-panel { border-left: 0; border-top: 1px solid rgba(146, 95, 218,.2); max-height: 45vh; } }
 </style>

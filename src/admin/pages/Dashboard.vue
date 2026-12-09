@@ -535,10 +535,9 @@ onUnmounted(() => {
   SaaS Inspired, Clear Hierarchy, Custom Space
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 .modern-dashboard {
-  --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-main: 'Poppins', system-ui, sans-serif;
   --bg-color: #f8fafc;
   --text-main: #0f172a;
   --text-muted: #64748b;

@@ -288,7 +288,7 @@ const getPriorityConfig = (priority: string) => {
 .rx-maintenances {
   --surface: var(--admin-surface, #fff); --surface-alt: var(--admin-surface-elevated, #f8fafc);
   --txt: var(--admin-text-primary, #0f172a); --txt2: var(--admin-text-secondary, #475569); --txt3: var(--admin-text-muted, #94a3b8);
-  --brd: var(--admin-border, #e2e8f0); --accent-color: var(--accent, #6366f1);
+  --brd: var(--admin-border, #e2e8f0); --accent-color: var(--accent, #9e63f1);
   --radius: 14px; --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
   max-width: 1560px; margin: 0 auto; color: var(--txt); animation: rxFade .4s ease;
 }
@@ -313,7 +313,7 @@ const getPriorityConfig = (priority: string) => {
 .rx-search__ico { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--txt3); font-size: .85rem; }
 .rx-search__input { width: 100%; padding: .7rem 2.5rem .7rem 2.75rem; border-radius: 10px; border: 1px solid var(--brd); background: var(--surface); color: var(--txt); font-size: .875rem; font-family: inherit; }
 .rx-search__input::placeholder { color: var(--txt3); }
-.rx-search__input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(99,102,241,.08); }
+.rx-search__input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(158, 99, 241,.08); }
 .rx-search__clear { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--txt3); cursor: pointer; }
 .rx-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .rx-select { padding: .65rem 2rem .65rem .85rem; border-radius: 10px; border: 1px solid var(--brd); background: var(--surface); color: var(--txt2); font-size: .8rem; font-family: inherit; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .75rem center; }
@@ -358,7 +358,7 @@ const getPriorityConfig = (priority: string) => {
 .rx-act { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--brd); background: var(--surface); color: var(--txt3); cursor: pointer; transition: all .2s; font-size: .75rem; }
 .rx-act:hover { color: #fff; transform: scale(1.08); }
 .rx-act--view:hover { background: #3b82f6; border-color: #3b82f6; }
-.rx-act--edit:hover { background: #6366f1; border-color: #6366f1; }
+.rx-act--edit:hover { background: #9e63f1; border-color: #9e63f1; }
 .rx-act--approve:hover { background: #10b981; border-color: #10b981; }
 
 .rx-pagination { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: 1rem; border-top: 1px solid var(--brd); flex-wrap: wrap; }

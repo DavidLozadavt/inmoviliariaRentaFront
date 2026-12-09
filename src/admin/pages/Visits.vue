@@ -174,7 +174,7 @@ const getBarWidth = (value: number, max: number) => max > 0 ? Math.round((value 
   --txt2: var(--admin-text-secondary, #475569);
   --txt3: var(--admin-text-muted, #94a3b8);
   --brd: var(--admin-border, #e2e8f0);
-  --accent-color: var(--accent, #6366f1);
+  --accent-color: var(--accent, #9e63f1);
   --radius: 14px;
   --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
   max-width: 1560px; margin: 0 auto; color: var(--txt);
@@ -231,7 +231,7 @@ const getBarWidth = (value: number, max: number) => max > 0 ? Math.round((value 
 
 .rx-rank-item__right { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
 .rx-rank-bar-wrap { width: 80px; height: 6px; background: var(--brd); border-radius: 99px; overflow: hidden; }
-.rx-rank-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #3b82f6, #6366f1); transition: width .6s ease; }
+.rx-rank-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #3b82f6, #9e63f1); transition: width .6s ease; }
 .rx-rank-bar--city { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
 
 .rx-rank-views { font-size: .78rem; font-weight: 700; color: #3b82f6; background: #eff6ff; padding: .25rem .65rem; border-radius: 7px; display: flex; align-items: center; gap: .3rem; border: 1px solid #bfdbfe; white-space: nowrap; }

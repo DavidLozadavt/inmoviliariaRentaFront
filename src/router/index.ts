@@ -19,7 +19,7 @@ const ProfileView = () => import("@/views/Dropdown/ProfileView.vue");
 const PropertyView = () => import("@/views/Property/PropertyView.vue");
 const PropertyCreate = () => import("@/views/Property/PropertyCreate.vue");
 const PropertyEdit = () => import("@/views/Property/PropertyEdit.vue");
-const AboutUsView = () => import("@/views/AboutUsView.vue");
+// const AboutUsView = () => import("@/views/AboutUsView.vue");
 const ContractView = () => import("@/views/Dropdown/ContractView.vue");
 const PaymentsView = () => import("@/views/Dropdown/PaymentsView.vue");
 const MaintenancesView = () => import("@/views/Dropdown/MaintenancesView.vue");
@@ -83,12 +83,13 @@ const routes: RouteRecordRaw[] = [
         component: PropertyEdit,
         meta: { title: "Editar Propiedad", requiresAuth: true },
       },
-      {
-        path: "/sobre-nosotros",
-        name: "AboutUsView",
-        component: AboutUsView,
-        meta: { title: "Sobre Nosotros" },
-      },
+      // Vista "Nosotros" oculta; para volver a mostrarla, descomentar la ruta y los enlaces.
+//       {
+//         path: "/sobre-nosotros",
+//         name: "AboutUsView",
+//         component: AboutUsView,
+//         meta: { title: "Sobre Nosotros" },
+//       },
       {
         path: "/contratos",
         name: "ContractView",

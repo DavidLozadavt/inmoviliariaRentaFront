@@ -9,7 +9,7 @@ const props = defineProps<Props>();
 
 const intentConfig = computed(() => {
   const map: Record<string, { label: string; icon: string; color: string }> = {
-    buscar_propiedad:   { label: 'Búsqueda', icon: 'search', color: '#6366f1' },
+    buscar_propiedad:   { label: 'Búsqueda', icon: 'search', color: '#9e63f1' },
     refinar_busqueda:   { label: 'Refinar', icon: 'filter', color: '#06b6d4' },
     consulta_analitica: { label: 'Analítica', icon: 'chart-bar', color: '#10b981' },
     saludo:             { label: 'Saludo', icon: 'hand-sparkles', color: '#f59e0b' },

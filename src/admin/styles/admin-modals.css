@@ -48,7 +48,7 @@
     left: 0;
     right: 0;
     height: 120px;
-    background: linear-gradient(180deg, rgba(99, 102, 241, 0.04) 0%, transparent 100%);
+    background: linear-gradient(180deg, rgba(158, 99, 241, 0.04) 0%, transparent 100%);
     pointer-events: none;
     z-index: -1;
 }
@@ -376,8 +376,8 @@
 .rx-form__group select:focus,
 .rx-form__group textarea:focus {
     outline: none;
-    border-color: var(--accent, #6366f1);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, .08);
+    border-color: var(--accent, #9e63f1);
+    box-shadow: 0 0 0 3px rgba(158, 99, 241, .08);
 }
 
 .rx-form__group small {
@@ -521,12 +521,12 @@
 }
 
 .rx-btn--ghost:hover {
-    border-color: var(--accent, #6366f1);
-    color: var(--accent, #6366f1);
+    border-color: var(--accent, #9e63f1);
+    color: var(--accent, #9e63f1);
 }
 
 .rx-btn--accent {
-    background: var(--accent, #6366f1);
+    background: var(--accent, #9e63f1);
     color: #fff;
 }
 

@@ -82,10 +82,10 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.public { min-height: 100vh; background: radial-gradient(circle at 20% 0%, #4a2c1e, #1c120e 60%); padding: 16px; color: var(--v3d-text); }
-.public.embed { padding: 8px; background: #1c120e; min-height: 0; }
+.public { min-height: 100vh; background: radial-gradient(circle at 20% 0%, #1a1751, #0b0921 60%); padding: 16px; color: var(--v3d-text); }
+.public.embed { padding: 8px; background: #0b0921; min-height: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; max-width: 1400px; margin: 0 auto 12px; }
-h1 { font-size: 22px; color: #f5efe6; }
+h1 { font-size: 22px; color: #ece6f5; }
 .head p { color: var(--v3d-muted); font-size: 14px; }
 .brand { color: var(--v3d-accent); font-weight: 700; text-decoration: none; font-size: 14px; }
 .state { padding: 80px 16px; text-align: center; color: var(--v3d-muted); }

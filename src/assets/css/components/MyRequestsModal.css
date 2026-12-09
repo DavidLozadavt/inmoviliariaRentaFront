@@ -97,12 +97,12 @@
   position: absolute;
   width: 5px;
   height: 5px;
-  background: linear-gradient(135deg, #da9c5f, #b8791f);
+  background: linear-gradient(135deg, #925fda, #5f1fb8);
   border-radius: 50%;
   opacity: 0;
   animation: particleFloat 5s ease-in-out infinite;
   animation-delay: var(--delay);
-  box-shadow: 0 0 12px rgba(218, 156, 95, 0.6);
+  box-shadow: 0 0 12px rgba(146, 95, 218, 0.6);
 }
 
 .particle:nth-child(1) {
@@ -152,7 +152,7 @@
 /* Header */
 .modal-header {
   padding: 26px 30px;
-  background: linear-gradient(135deg, #da9c5f 0%, #b8791f 100%);
+  background: linear-gradient(135deg, #925fda 0%, #5f1fb8 100%);
   position: relative;
   overflow: hidden;
   z-index: 1;
@@ -275,12 +275,12 @@
 }
 
 .modal-body::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #da9c5f 0%, #b8791f 100%);
+  background: linear-gradient(135deg, #925fda 0%, #5f1fb8 100%);
   border-radius: 4px;
 }
 
 .modal-body::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #da9c5f 0%, #b8791f 100%);
+  background: linear-gradient(135deg, #925fda 0%, #5f1fb8 100%);
 }
 
 /* Loading */
@@ -294,7 +294,7 @@
   margin: 0 auto 24px;
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #da9c5f 0%, #b8791f 100%);
+  background: linear-gradient(135deg, #925fda 0%, #5f1fb8 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -335,7 +335,7 @@
   top: 0;
   bottom: 0;
   width: 5px;
-  background: linear-gradient(135deg, #da9c5f 0%, #b8791f 100%);
+  background: linear-gradient(135deg, #925fda 0%, #5f1fb8 100%);
   transform: scaleY(0);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -507,9 +507,9 @@
 .counter-proposal {
   margin: 16px 0;
   padding: 16px;
-  background: linear-gradient(135deg, #fff8e1 0%, #fffbf0 100%);
+  background: linear-gradient(135deg, #fff8e1 0%, #f6f1fe 100%);
   border-radius: 14px;
-  border: 2px solid #ffc107;
+  border: 2px solid #6f0df9;
   position: relative;
   overflow: hidden;
 }
@@ -521,7 +521,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #ffc107, #f39c12);
+  background: linear-gradient(90deg, #6f0df9, #f39c12);
   animation: progressBar 2s ease-in-out infinite;
 }
 
@@ -552,7 +552,7 @@
 .counter-title {
   font-size: 13px;
   font-weight: 600;
-  color: #856404;
+  color: #3a0485;
 }
 
 .counter-value {
@@ -565,7 +565,7 @@
 .counter-value .date {
   font-size: 16px;
   font-weight: 700;
-  color: #856404;
+  color: #3a0485;
 }
 
 .counter-value .time {
@@ -616,12 +616,12 @@
 
 .status-badge.pending {
   background: linear-gradient(135deg, #fff3cd 0%, #fff8e1 100%);
-  color: #856404;
-  border: 1px solid #ffc107;
+  color: #3a0485;
+  border: 1px solid #6f0df9;
 }
 
 .status-badge.pending .status-dot {
-  background: #ffc107;
+  background: #6f0df9;
 }
 
 .status-badge.accepted {
@@ -646,7 +646,7 @@
 
 .status-badge.counter_proposed {
   background: linear-gradient(135deg, #fff3cd 0%, #fff8e1 100%);
-  color: #856404;
+  color: #3a0485;
   border: 1px solid #f39c12;
 }
 
@@ -768,7 +768,7 @@
 
 .info-message.pending {
   background: linear-gradient(135deg, #fff3cd 0%, #fff8e1 100%);
-  color: #856404;
+  color: #3a0485;
   border-color: #ffeaa7;
 }
 
@@ -792,7 +792,7 @@
 
 .empty-icon {
   font-size: 90px;
-  color: #da9c5f;
+  color: #925fda;
   opacity: 0.3;
   position: relative;
   z-index: 2;
@@ -801,7 +801,7 @@
 .empty-circle {
   position: absolute;
   inset: -24px;
-  border: 4px dashed #da9c5f;
+  border: 4px dashed #925fda;
   border-radius: 50%;
   opacity: 0.2;
   animation: rotateCircle 20s linear infinite;
@@ -832,7 +832,7 @@
 }
 
 .btn.primary-cta {
-  background: linear-gradient(135deg, #da9c5f 0%, #b8791f 100%);
+  background: linear-gradient(135deg, #925fda 0%, #5f1fb8 100%);
   color: white;
   padding: 14px 32px;
   font-size: 15px;
@@ -841,7 +841,7 @@
 }
 
 .btn.primary-cta:hover {
-  background: linear-gradient(135deg, #da9c5f 0%, #b8791f 100%);
+  background: linear-gradient(135deg, #925fda 0%, #5f1fb8 100%);
 }
 
 /* Responsive */

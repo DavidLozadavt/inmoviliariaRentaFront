@@ -279,7 +279,7 @@ const currentVersionData = computed(() => {
   right: -50%;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(158, 99, 241, 0.15) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -459,7 +459,7 @@ const currentVersionData = computed(() => {
 .modal-icon-create {
     width: 60px;
     height: 60px;
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(158, 99, 241, 0.1);
     color: var(--accent);
     border-radius: 50%;
     display: flex;

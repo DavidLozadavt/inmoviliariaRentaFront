@@ -60,7 +60,7 @@ const getStatusColor = (status: string) => {
     case 'reviewed': return '#10b981';
     case 'flagged':  return '#f59e0b';
     case 'blocked':  return '#ef4444';
-    default:         return '#6366f1';
+    default:         return '#9e63f1';
   }
 };
 </script>
@@ -388,7 +388,7 @@ const getStatusColor = (status: string) => {
   font-weight: 700;
   flex-shrink: 0;
 }
-.session-avatar.has-user { background: #6366f1; color: white; }
+.session-avatar.has-user { background: #9e63f1; color: white; }
 
 .session-info { flex: 1; min-width: 0; }
 .info-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem; }
@@ -414,7 +414,7 @@ const getStatusColor = (status: string) => {
   align-items: center;
 }
 
-.avatar-large { width: 56px; height: 56px; border-radius: 1.25rem; background: #6366f1; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; }
+.avatar-large { width: 56px; height: 56px; border-radius: 1.25rem; background: #9e63f1; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; }
 .avatar-large.anonymous { background: #64748b; }
 
 .chat-container {
@@ -535,7 +535,7 @@ const getStatusColor = (status: string) => {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+  box-shadow: 0 4px 12px rgba(158, 99, 241, 0.1);
 }
 
 .btn.replay {
@@ -545,9 +545,9 @@ const getStatusColor = (status: string) => {
 }
 
 .btn.replay:hover {
-  background: #4f46e5;
+  background: #8846e5;
   color: white;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 15px rgba(158, 99, 241, 0.3);
 }
 
 .btn.flag.active {
@@ -621,7 +621,7 @@ const getStatusColor = (status: string) => {
   width: 40px;
   height: 40px;
   border: 4px solid rgba(0,0,0,0.1);
-  border-left-color: #6366f1;
+  border-left-color: #9e63f1;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

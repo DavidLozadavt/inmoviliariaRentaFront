@@ -461,7 +461,7 @@
   },
   "footer": {
     "about": {
-      "title": "About Us",
+      "title": "NexiLiving",
       "description": "We are a platform dedicated to helping you find the ideal home according to your lifestyle."
     },
     "quickLinks": {
@@ -473,9 +473,9 @@
     },
     "contact": {
       "title": "Contact",
-      "email": "support@rentusco.com",
+      "email": "info@virtualt.org",
       "phone": "+57 3104939012",
-      "address": "Cl. 4 #2-80, Centro, Popayán, Cauca"
+      "address": "CL 71 N CR 57 N 804 CA 25 Conjunto Monte Sol, Popayán, Cauca"
     },
     "social": {
       "title": "Follow Us"

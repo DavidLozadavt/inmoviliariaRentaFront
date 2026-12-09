@@ -72,9 +72,9 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.spm { position: fixed; inset: 0; z-index: 99995; background: #140d0a; color: var(--v3d-text); display: flex; flex-direction: column; }
+.spm { position: fixed; inset: 0; z-index: 99995; background: #080717; color: var(--v3d-text); display: flex; flex-direction: column; }
 header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--v3d-border);
-  background: linear-gradient(135deg, rgba(62,36,24,.98), rgba(28,18,14,.98)); }
+  background: linear-gradient(135deg, rgba(22, 19, 67,.98), rgba(11, 9, 33,.98)); }
 .t { display: flex; flex-direction: column; flex: 1; min-width: 220px; }
 .t small { color: var(--v3d-muted); font-size: 12px; }
 .w { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--v3d-muted); }
@@ -85,7 +85,7 @@ header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding
 .body.with3d { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .plan-col { overflow: auto; padding: 20px 24px 24px; }
 .scene-col { position: relative; border-left: 1px solid var(--v3d-border); min-height: 300px; }
-.tag { position: absolute; top: 10px; left: 10px; font-size: 11px; background: rgba(20,13,10,.8); color: var(--v3d-accent); border-radius: 999px; padding: 4px 10px; pointer-events: none; }
+.tag { position: absolute; top: 10px; left: 10px; font-size: 11px; background: rgba(8, 7, 23,.8); color: var(--v3d-accent); border-radius: 999px; padding: 4px 10px; pointer-events: none; }
 .loading { height: 100%; display: grid; place-items: center; color: var(--v3d-muted); }
 @media (max-width: 900px) {
   .body.with3d { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 40vh; }

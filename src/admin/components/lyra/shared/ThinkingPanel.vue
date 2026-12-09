@@ -90,7 +90,7 @@ const metrics = computed(() => [
 
 .tk-val-ok { color: var(--success); }
 .tk-val-low { color: var(--warning); }
-.tk-val-results { color: #818cf8; }
+.tk-val-results { color: #b381f8; }
 
 .thinking-entities {
   border-top: 1px solid rgba(255, 255, 255, 0.1);

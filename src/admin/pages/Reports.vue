@@ -194,7 +194,7 @@
         <div class="rx-detail-item">
           <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; color: var(--admin-text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;"><font-awesome-icon :icon="['fas', 'user']" /> Reportado por</label>
           <div v-if="selectedReport.user" class="rx-user-cell" style="display: flex; align-items: center; gap: 0.65rem;">
-            <div class="rx-avatar" style="width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; background: #e0e7ff; color: #4338ca;">{{ getInitials(selectedReport.user.name) }}</div>
+            <div class="rx-avatar" style="width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; background: #e0e7ff; color: #7538ca;">{{ getInitials(selectedReport.user.name) }}</div>
             <div class="rx-user-cell__info" style="display: flex; flex-direction: column;">
               <span class="rx-user-cell__name" style="font-weight: 600; font-size: 0.82rem; color: var(--admin-text-primary);">{{ selectedReport.user.name }}</span>
               <span class="rx-user-cell__sub" style="font-size: 0.7rem; color: var(--admin-text-muted);">{{ selectedReport.user.email }}</span>
@@ -211,7 +211,7 @@
 
     <template #footer>
       <div v-if="selectedReport && selectedReport.status !== 'resolved' && selectedReport.status !== 'dismissed'" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <button v-if="selectedReport.status === 'pending'" class="rx-btn rx-btn--accent" @click="updateReportStatus(selectedReport.id, 'reviewed')" style="padding: 0.65rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 8px rgba(99,102,241,0.25);">
+        <button v-if="selectedReport.status === 'pending'" class="rx-btn rx-btn--accent" @click="updateReportStatus(selectedReport.id, 'reviewed')" style="padding: 0.65rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; border: none; background: linear-gradient(135deg, #9e63f1, #b381f8); color: #fff; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 8px rgba(158, 99, 241,0.25);">
           <font-awesome-icon :icon="['fas', 'clipboard-check']" /> Revisar
         </button>
         <button class="rx-btn" @click="updateReportStatus(selectedReport.id, 'resolved')" style="padding: 0.65rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; border: none; background: #10b981; color: #fff; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 8px rgba(16,185,129,0.25);">
@@ -370,7 +370,7 @@ const getTypeConfig = (type: string) => {
   --txt2: var(--admin-text-secondary, #475569);
   --txt3: var(--admin-text-muted, #94a3b8);
   --brd: var(--admin-border, #e2e8f0);
-  --accent-color: var(--accent, #6366f1);
+  --accent-color: var(--accent, #9e63f1);
   --radius: 14px;
   --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
   max-width: 1560px; margin: 0 auto; color: var(--txt);
@@ -398,14 +398,14 @@ const getTypeConfig = (type: string) => {
 .rx-search__ico { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--txt3); font-size: .85rem; }
 .rx-search__input { width: 100%; padding: .7rem 2.5rem .7rem 2.75rem; border-radius: 10px; border: 1px solid var(--brd); background: var(--surface); color: var(--txt); font-size: .875rem; font-family: inherit; transition: border-color .2s; }
 .rx-search__input::placeholder { color: var(--txt3); }
-.rx-search__input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(99,102,241,.08); }
+.rx-search__input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(158, 99, 241,.08); }
 .rx-search__clear { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--txt3); cursor: pointer; }
 .rx-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .rx-select { padding: .65rem 2rem .65rem .85rem; border-radius: 10px; border: 1px solid var(--brd); background: var(--surface); color: var(--txt2); font-size: .8rem; font-family: inherit; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .75rem center; }
 .rx-select:focus { outline: none; border-color: var(--accent-color); }
 
 .rx-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.25rem; border-radius: 10px; font-weight: 600; font-size: .875rem; border: none; cursor: pointer; transition: all .2s; font-family: inherit; }
-.rx-btn--accent { background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; }
+.rx-btn--accent { background: linear-gradient(135deg, #9e63f1, #b381f8); color: #fff; }
 .rx-btn--ghost { background: var(--surface-alt); color: var(--txt2); border: 1px solid var(--brd); }
 .rx-btn--ghost:hover { border-color: var(--accent-color); color: var(--accent-color); }
 .rx-btn--success { background: #10b981; color: #fff; }

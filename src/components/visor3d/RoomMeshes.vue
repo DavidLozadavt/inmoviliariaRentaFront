@@ -32,19 +32,19 @@ function emptyTexture(surface: Surface): THREE.CanvasTexture {
   const c = document.createElement('canvas')
   c.width = c.height = 512
   const g = c.getContext('2d')!
-  const base = surface === 'floor' ? '#cfc4b6' : surface === 'ceiling' ? '#f3efe9' : '#e7e0d6'
+  const base = surface === 'floor' ? '#bda1e4' : surface === 'ceiling' ? '#ece7f5' : '#dbd2eb'
   g.fillStyle = base
   g.fillRect(0, 0, 512, 512)
-  g.strokeStyle = 'rgba(90,70,50,.12)'
+  g.strokeStyle = 'rgba(49, 39, 102,.12)'
   g.lineWidth = 2
   for (let i = 0; i <= 512; i += 64) {
     g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke()
     g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke()
   }
   if (props.editable) {
-    g.fillStyle = 'rgba(218,156,95,.92)'
+    g.fillStyle = 'rgba(146, 95, 218,.92)'
     g.beginPath(); g.roundRect(96, 200, 320, 112, 24); g.fill()
-    g.fillStyle = '#2b1a0e'
+    g.fillStyle = '#0e0d2c'
     g.font = 'bold 40px system-ui, sans-serif'
     g.textAlign = 'center'; g.textBaseline = 'middle'
     g.fillText('+ ' + (SURFACES.find((s) => s.key === surface)?.short ?? ''), 256, 240)
@@ -102,7 +102,7 @@ function build() {
   })
 
   // Marco de la cara resaltada (en edición)
-  ring = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, 1)), new THREE.LineBasicMaterial({ color: '#da9c5f' }))
+  ring = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, 1)), new THREE.LineBasicMaterial({ color: '#925fda' }))
   ring.visible = false
   group.value.add(ring)
   mark()

@@ -1,0 +1,417 @@
+/* Sitio público con la paleta del modo claro de NexiService Colombia
+   (postandserviceFront/src/css/nexi-design.css). Se carga después de los estilos de cada vista. */
+:root {
+  --nx-bg: #fbf8ff;
+  --nx-surface: #ffffff;
+  --nx-border: #ebe3f8;
+  --nx-text: #16123b;
+  --nx-text-2: #45406a;
+  --nx-primary: #6a14e2;
+  --nx-grad: linear-gradient(90deg, #6a12e4 0%, #9b2bfa 100%);
+  --nx-hero-bg: radial-gradient(120% 90% at 0% 0%, #f6ecff 0%, #fbf8ff 55%, #fbf8ff 100%);
+  --nx-banner-bg: linear-gradient(100deg, #f3eaff 0%, #fbf8ff 55%, #f1e6ff 100%);
+  --nx-soft: #f1e8ff; --nx-soft-2: #f6efff; --nx-soft-3: #ebdeff; --nx-bad-bg: #fdecea;
+  --nx-surface-glass: rgba(255, 255, 255, .9); --nx-header-bg: rgba(255, 255, 255, 0.92);
+  --nx-ink: #5a14c4; --nx-muted: #5f5a82; --nx-ok: #0f7a43; --nx-warn: #8a5300; --nx-bad: #b3261e;
+}
+
+/* Cabecera */
+html body #app header.property-header { background: var(--nx-header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--nx-border); box-shadow: none; }
+html body #app header.property-header .nav-links { background: transparent; border-color: transparent; }
+html body #app header.property-header .nav-link { color: var(--nx-text-2); }
+html body #app header.property-header .nav-link:hover { color: var(--nx-primary); background: var(--nx-soft); }
+html body #app header.property-header .nav-link.active { color: #fff; background: var(--nx-grad); }
+html body #app header.property-header :is(.user-greeting, .dropdown-arrow, .logo-text strong) { color: var(--nx-text); }
+html body #app header.property-header .hamburger-btn.active span { background: var(--nx-primary); }
+html body #app header.property-header .lang-btn:not(.active) { color: var(--nx-text-2); }
+
+/* Hero y banner final */
+html body #app .modern-hero { background: var(--nx-hero-bg); }
+html body #app .modern-hero .hero-text-section { color: var(--nx-text); }
+html body #app .modern-hero :is(.hero-badge, .stat-inline-item) { background: var(--nx-surface); border-color: var(--nx-border); color: var(--nx-text); }
+html body #app .modern-hero .hero-text-section :is(h1, p, span:not(.gradient-text), div) { color: var(--nx-text); }
+html body #app .modern-hero h1 .gradient-text { background-image: var(--nx-grad); }
+html body #app .modern-hero .hero-scroll-indicator { color: var(--nx-primary); border-color: var(--nx-primary); }
+html body #app .cta-modern-section { background: var(--nx-banner-bg); }
+html body #app .cta-modern-section .cta-content, html body #app .cta-modern-section .cta-content :is(h2, p) { color: var(--nx-text); }
+html body #app .cta-modern-section .cta-btn.primary { background: var(--nx-grad); color: #fff; }
+html body #app .cta-modern-section .cta-btn.secondary { background: var(--nx-surface); color: var(--nx-primary); border-color: var(--nx-border); }
+
+/* Botones */
+html body #app :is(.search-btn-modern, .btn-view-details, .view-all-btn-modern, .retry-btn-modern, .btn-reset-premium) { background: var(--nx-grad); color: #fff; }
+html body #app .btn-explore-map { background: var(--nx-surface); color: var(--nx-primary); border: 1px solid var(--nx-border); }
+html body #app .section-subtitle-badge { background: var(--nx-soft); color: var(--nx-primary); }
+
+/* Pie */
+html body #app .footer { background: var(--nx-surface); color: var(--nx-text-2); border-top: 1px solid var(--nx-border); }
+html body #app .footer .footer-col h4 { color: var(--nx-text); }
+html body #app .footer .footer-col a { color: var(--nx-text-2); }
+html body #app .footer .footer-col a:hover { color: var(--nx-primary); }
+html body #app .footer hr { background: var(--nx-border); }
+/* Los iconos remotos son blancos: se oscurecen sobre el fondo claro. */
+html body #app .footer :is(.footer-col li img, .social-icons img) { filter: brightness(0) opacity(0.65); }
+html body #app .footer .social-icons a { background: var(--nx-soft); }
+html body #app .footer .social-icons a:hover { background: #d9cbf4; }
+html body #app :is(.search-btn, .btn-search, .explore-btn, .btn-explore, .search-button, .map-button) { background: var(--nx-grad); color: #fff; }
+html body #app :is(.search-btn-primary, .login-btn, .btn-primary, .submit-btn) { background: var(--nx-grad); color: #fff; }
+html body #app .search-btn-explore-map { background: var(--nx-surface); color: var(--nx-primary); border: 1px solid var(--nx-border); }
+html body #app header.property-header [class*="lang"] button:not(.active) { color: var(--nx-text-2); }
+html body #app .footer .footer-links :is(a, span) { color: var(--nx-text-2); }
+
+/* Barra de scroll clara */
+html ::-webkit-scrollbar-track, html::-webkit-scrollbar-track { background: var(--nx-bg); }
+html ::-webkit-scrollbar-thumb, html::-webkit-scrollbar-thumb { border-color: var(--nx-bg); }
+html body #app .btn-submit { background: var(--nx-grad); color: #fff; }
+
+/* Una sola tipografía: Inter en todo y Poppins en los títulos. */
+html body #app :not(h1, h2, h3, h4, h5, h6, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *, svg *, code, pre) { font-family: 'Inter', system-ui, sans-serif !important; }
+html body #app :is(h1, h2, h3, h4, h5, h6, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *):not(svg, svg *) { font-family: 'Poppins', 'Inter', system-ui, sans-serif !important; }
+
+/* Selector de idioma */
+html body #app .language-toggle .toggle-track { background: var(--nx-soft); border-color: var(--nx-border); }
+html body #app .language-toggle .language-option .lang-code { color: var(--nx-text-2); text-shadow: none; }
+html body #app .language-toggle .language-option.active .lang-code { color: #fff; }
+
+/* Buscador: campo y botones con el mismo alto, radio y letra */
+html body #app .ultra-search-section .search-top-row { display: flex; align-items: stretch; gap: 0.75rem; }
+html body #app .ultra-search-section .input-group { flex: 1; min-width: 0; margin: 0; }
+html body #app .ultra-search-section .action-group { display: flex; gap: 0.75rem; margin: 0; }
+html body #app .ultra-search-section :is(.search-input-wrapper, .search-btn-primary, .search-btn-explore-map) { height: 3.25rem; min-height: 0; border-radius: 14px; margin: 0; box-sizing: border-box; }
+html body #app .ultra-search-section .search-input-wrapper input { height: 100%; font-size: 0.95rem; }
+html body #app .ultra-search-section :is(.search-btn-primary, .search-btn-explore-map) { width: 9.5rem; padding: 0; justify-content: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; box-shadow: none; }
+html body #app .ultra-search-section .categories-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+@media (max-width: 768px) {
+  html body #app .ultra-search-section .search-top-row { flex-direction: column; }
+  html body #app .ultra-search-section :is(.search-btn-primary, .search-btn-explore-map) { flex: 1; width: auto; }
+  html body #app .ultra-search-section .input-group .search-input-wrapper { width: 100%; }
+}
+
+/* Acceso y registro: fondo lavanda de NexiService, sin el lienzo morado */
+html body #app .auth-container { background: var(--nx-hero-bg); color: var(--nx-text); }
+html body #app .auth-container .bg-canvas { display: none; }
+html body #app .auth-container .welcome-title { color: var(--nx-text); }
+html body #app .auth-container .welcome-text { color: var(--nx-text-2); }
+
+/* El buscador se monta sobre la banda destacada sin tapar su contenido. */
+html body #app .modern-carousel .carousel-main { margin-bottom: 0; }
+
+/* El visor 3D conserva su escena oscura; la página que lo rodea es clara. */
+html body #app :is(.pd-page, .cp-page, .ep-page) { background: var(--nx-bg); color: var(--nx-text); }
+html body #app :is(.pd-page, .cp-page, .ep-page)::before { display: none; }
+
+/* Acceso y registro: dos columnas centradas, marca y mensaje a la izquierda y formulario a la derecha */
+@media (min-width: 1024px) {
+  html body #app .auth-container .content-wrapper {
+    display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 28rem); grid-template-rows: auto auto;
+    justify-content: center; align-content: center; align-items: center; column-gap: 5rem; row-gap: 2rem; padding: 2rem; box-sizing: border-box;
+  }
+  html body #app .auth-container .brand-section { grid-area: 1 / 1; align-self: end; position: static; padding: 0; }
+  html body #app .auth-container .dynamic-text-section { grid-area: 2 / 1; align-self: start; position: static; max-width: none; padding: 0; }
+  html body #app .auth-container .floating-form-modal { grid-area: 1 / 2 / 3 / 3; position: static; width: 100%; max-width: none; height: auto; max-height: none; margin: 0; }
+}
+html body #app .auth-container .floating-form-modal { border: 1px solid var(--nx-border); box-shadow: 0 24px 60px -28px rgba(70, 30, 150, 0.45); border-radius: 22px; }
+
+/* Títulos y banda destacada */
+html body #app .modern-carousel :is(.property-title, .featured-badge, .feature-chip) { text-shadow: none; box-shadow: none; }
+html body #app .auth-container :is(.form-row, .form-grid, .input-row) { grid-template-columns: 1fr; flex-direction: column; }
+html body #app .auth-container .register-form { grid-template-columns: 1fr; gap: 0.75rem; }
+html body #app .auth-container .register-form > * { grid-column: 1 / -1; margin-bottom: 0; }
+
+/* Buscador de propiedades: mismo ancho que el contenido (.main-container) */
+html body #app .ultra-search-section { max-width: 1300px; padding: 0 1rem; box-sizing: border-box; }
+@media (max-width: 1280px) { html body #app .ultra-search-section { max-width: 1200px; padding: 0 1.5rem; } }
+@media (max-width: 768px) { html body #app .ultra-search-section { padding: 0 1rem; } }
+
+/* Hero de propiedades: misma posición y alto que el de Home (sin hueco bajo el menú) */
+html body #app .properties-view { padding-top: 0; }
+html body #app .properties-view .ultra-search-section { margin-top: -50px; }
+
+/* Carga de propiedades: misma estructura que la vista real (hero, buscador superpuesto, grilla de 2 columnas) */
+html body #app .pl-hero { height: 60vh; min-height: 550px; background: var(--nx-hero-bg); display: flex; align-items: center; justify-content: center; }
+html body #app .pl-hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 30rem; padding: 0 1rem; }
+html body #app .pl-search { max-width: 1300px; margin: -50px auto 40px; padding: 0 1rem; box-sizing: border-box; position: relative; z-index: 10; }
+html body #app .pl-search-box { background: var(--nx-surface); border: 1px solid rgba(226, 232, 240, .8); border-radius: 20px; padding: 20px 24px; height: 180px; box-sizing: border-box; box-shadow: 0 15px 40px rgba(0, 0, 0, .08); display: flex; flex-direction: column; justify-content: space-between; }
+html body #app .pl-search-row { display: flex; gap: .75rem; }
+html body #app .pl-input { flex: 1; height: 3.25rem; border-radius: 14px; background: #e1d9ef; }
+html body #app .pl-btn { width: 9.5rem; height: 3.25rem; border-radius: 14px; background: #d4c8e8; }
+html body #app .pl-pills { display: flex; justify-content: center; gap: .75rem; }
+html body #app .pl-pill { width: 7.5rem; height: 2.4rem; border-radius: 20px; background: #d4c8e8; }
+html body #app .pl-main { max-width: 1300px; margin: 0 auto; padding: 0 1rem 4rem; box-sizing: border-box; }
+html body #app .pl-header { height: 91px; display: flex; flex-direction: column; justify-content: center; gap: .6rem; }
+html body #app .pl-title { width: 16rem; height: 28px; }
+html body #app .pl-sub { width: 9rem; }
+html body #app .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 1.6rem; }
+html body #app .pl-card { background: var(--nx-surface); border-radius: 20px; overflow: hidden; box-shadow: 0 2px 12px rgba(0, 0, 0, .05); }
+html body #app .pl-card-img { height: 260px; background: #e1d9ef; }
+html body #app .pl-card-body { height: 342px; box-sizing: border-box; padding: 1.4rem; display: flex; flex-direction: column; gap: .9rem; }
+html body #app .pl-card-body .skeleton-line { height: 16px; }
+@media (max-width: 1280px) { html body #app .pl-search, html body #app .pl-main { max-width: 1200px; padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (max-width: 768px) { html body #app .pl-hero { height: 30rem; min-height: 30rem; } html body #app .pl-search-row { flex-direction: column; } html body #app .pl-btn { width: 100%; } html body #app .pl-search-box { height: auto; gap: 1rem; } html body #app .pl-grid { grid-template-columns: 1fr; } }
+html body #app .cta-modern-section { margin-top: 0; }
+
+/* Buscador: sigue disponible pero se oculta al bajar y vuelve al subir (solo transform/opacity) */
+html body #app .ultra-search-section { top: 76px; transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease-out !important; }
+html body #app .ultra-search-section.is-hidden { transform: translateY(-170%) !important; opacity: 0; pointer-events: none; }
+html body #app .ultra-search-section:focus-within { transform: none !important; opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html body #app .ultra-search-section { transition: opacity 150ms ease !important; }
+  html body #app .ultra-search-section.is-hidden { transform: none !important; }
+}
+
+/* Un solo borde para todo: logo, texto del hero, buscador y contenido (ancho útil 1200px, margen mínimo 1.8rem) */
+@media (min-width: 769px) {
+  html body #app .ultra-search-section { max-width: none; padding: 0 max(1.8rem, calc((100% - 1200px) / 2)); }
+  html body #app .main-container { max-width: none; padding-left: max(1.8rem, calc((100% - 1200px) / 2)); padding-right: max(1.8rem, calc((100% - 1200px) / 2)); }
+  html body #app .pl-search { max-width: none; padding: 0 max(1.8rem, calc((100% - 1200px) / 2)); }
+  html body #app .pl-main { max-width: none; padding-left: max(1.8rem, calc((100% - 1200px) / 2)); padding-right: max(1.8rem, calc((100% - 1200px) / 2)); }
+}
+
+/* Propiedades en bloques de 3 (9 por página = 3 filas); 2 en tablet y 1 en móvil */
+@media (min-width: 1025px) {
+  html body #app .properties-grid, html body #app .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  html body #app .properties-grid, html body #app .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* En 3 columnas la tarjeta es más angosta: icono arriba y texto centrado para que no se corte */
+@media (min-width: 1025px) {
+  html body #app .property-card .feature-item { flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; padding: 0.75rem 0.35rem; }
+  html body #app .property-card .feature-content { align-items: center; width: 100%; }
+}
+
+/* ── Interruptor de idioma: pastilla blanca con texto morado (antes blanco sobre lila pálido) ── */
+html body #app .language-toggle:hover { transform: none; }
+html body #app .language-toggle .toggle-track { background: var(--nx-soft); border: 1px solid var(--nx-border); box-shadow: none; backdrop-filter: none; padding: 3px; }
+html body #app .language-toggle:hover .toggle-track { background: var(--nx-soft-3); box-shadow: none; border-color: var(--nx-primary); }
+html body #app .language-toggle .toggle-slider { background: var(--nx-surface); box-shadow: 0 1px 4px rgba(60, 20, 120, .18); top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1), left 280ms cubic-bezier(0.23, 1, 0.32, 1); }
+html body #app .language-toggle .toggle-slider::before { display: none; }
+html body #app .language-toggle .toggle-slider.active { left: 50%; background: var(--nx-surface); }
+html body #app .language-toggle .toggle-glow { display: none; }
+html body #app .language-toggle .language-option { min-width: 52px; padding: 0.4rem 0.7rem; }
+html body #app .language-toggle .language-option .lang-code { color: var(--nx-text-2); transform: none; font-weight: 600; transition: color 200ms ease; }
+html body #app .language-toggle .language-option.active .lang-code { color: var(--nx-primary); }
+
+/* ── Menú de perfil: anclado al borde del contenido, sólido y sobrio ── */
+html body #app header.property-header .user-dropdown-menu {
+  position: absolute; top: calc(100% + 8px); right: max(1.8rem, calc((100% - 1200px) / 2)); left: auto; margin: 0;
+  width: 320px; min-width: 0; max-width: calc(100vw - 2rem);
+  background: var(--nx-surface); backdrop-filter: none; border: 1px solid var(--nx-border); border-radius: 16px;
+  box-shadow: 0 18px 40px -12px rgba(40, 16, 90, .25), 0 2px 8px rgba(40, 16, 90, .06);
+  animation: none; transform-origin: top right;
+}
+html body #app .user-dropdown-menu .dropdown-header { padding: 1rem 1.1rem; gap: .8rem; border-bottom: 1px solid var(--nx-border); }
+html body #app .user-dropdown-menu .header-background { background: var(--nx-hero-bg); opacity: 1; }
+html body #app .user-dropdown-menu .dropdown-avatar-wrapper .avatar-glow { display: none; }
+html body #app .user-dropdown-menu .dropdown-avatar { width: 48px; height: 48px; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--nx-border); }
+html body #app .user-dropdown-menu .dropdown-name { font-size: .95rem; color: var(--nx-text); }
+html body #app .user-dropdown-menu .dropdown-email { font-size: .78rem; color: var(--nx-text-2); }
+html body #app .user-dropdown-menu .dropdown-close-btn { display: none; }
+html body #app .user-dropdown-menu .dropdown-items { padding: 6px; max-height: min(60vh, 520px); overflow-y: auto; }
+html body #app .user-dropdown-menu .dropdown-item { padding: .55rem .7rem; gap: .75rem; border-radius: 10px; opacity: 1; animation: none; transition: background-color 150ms ease; }
+html body #app .user-dropdown-menu .dropdown-item::before, html body #app .user-dropdown-menu .dropdown-item .icon-glow, html body #app .user-dropdown-menu .dropdown-item .item-arrow { display: none; }
+html body #app .user-dropdown-menu .dropdown-item:hover { background: var(--nx-soft-2); transform: none; padding-left: .7rem; }
+html body #app .user-dropdown-menu .item-icon-wrapper { width: 32px; height: 32px; border-radius: 9px; background: var(--nx-soft); box-shadow: none; }
+html body #app .user-dropdown-menu .dropdown-item:hover .item-icon-wrapper { background: var(--nx-soft-3); box-shadow: none; }
+html body #app .user-dropdown-menu .item-icon { color: var(--nx-primary); width: 15px; height: 15px; }
+html body #app .user-dropdown-menu .dropdown-item:hover .item-icon { color: var(--nx-primary); transform: none; }
+html body #app .user-dropdown-menu .item-text { font-size: .9rem; font-weight: 500; color: var(--nx-text); transform: none; }
+html body #app .user-dropdown-menu .dropdown-divider { margin: 4px 8px; background: var(--nx-border); height: 1px; }
+html body #app .user-dropdown-menu .notification-badge { background: var(--nx-primary); box-shadow: none; animation: none; margin-left: auto; }
+html body #app .user-dropdown-menu .logout-item .item-text { color: #b3261e; }
+html body #app .user-dropdown-menu .logout-item .item-icon-wrapper { background: var(--nx-bad-bg); }
+html body #app .user-dropdown-menu .logout-item .item-icon { color: #b3261e; }
+html body #app .user-dropdown-menu .logout-item:hover { background: var(--nx-bad-bg); }
+
+/* Inicio: 3 destacadas en una fila */
+@media (min-width: 1025px) { html body #app .properties-modern-section .properties-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ── Menú lateral móvil: claro, igual que el resto de la app ── */
+html body #app .mobile-side-menu { background: var(--nx-surface); border-left: 1px solid var(--nx-border); box-shadow: -18px 0 40px -16px rgba(40, 16, 90, .3); }
+html body #app .m-menu-header { background: var(--nx-hero-bg); border-bottom: 1px solid var(--nx-border); }
+html body #app .m-close-btn { background: var(--nx-surface); color: var(--nx-text); border: 1px solid var(--nx-border); }
+html body #app .m-close-btn:hover { background: var(--nx-soft); color: var(--nx-primary); }
+html body #app .m-link { background: transparent; border: 1px solid transparent; color: var(--nx-text); font-size: 1rem; font-weight: 500; padding: .8rem 1rem; }
+html body #app .m-link svg { color: var(--nx-primary); }
+html body #app .m-link:hover, html body #app .m-link.router-link-active { background: var(--nx-soft-2); border-color: transparent; color: var(--nx-primary); box-shadow: none; }
+html body #app .m-link.router-link-active { background: var(--nx-grad); color: #fff; }
+html body #app .m-link.router-link-active svg { color: #fff; transform: none; }
+html body #app .m-divider { background: var(--nx-border); margin: .8rem 0; }
+html body #app .m-badge { background: var(--nx-primary); }
+html body #app .m-link.logout { color: #b3261e; background: transparent; }
+html body #app .m-link.logout svg { color: #b3261e; }
+html body #app .m-link.admin { background: var(--nx-soft-2); border: 1px dashed var(--nx-border); }
+
+/* ── Móvil: cabecera y hero claros (los estilos móviles antiguos los forzaban a azul oscuro) ── */
+@media (max-width: 768px) {
+  html body #app header.property-header { background: var(--nx-header-bg) !important; border-bottom: 1px solid var(--nx-border) !important; }
+  html body #app header.property-header .hamburger-btn span { background: var(--nx-primary) !important; }
+  html body #app .modern-hero { background: var(--nx-hero-bg) !important; }
+  html body #app .modern-hero .hero-text-section :is(h1, p, span:not(.gradient-text), div) { color: var(--nx-text) !important; text-shadow: none !important; }
+}
+
+/* ═══ Contraste y coherencia: barrido de todas las vistas ═══ */
+:root { --nx-ink: #5a14c4; --nx-muted: #5f5a82; --nx-ok: #0f7a43; --nx-warn: #8a5300; --nx-bad: #b3261e; --nx-ok-bg: #15803d; }
+html body { background: var(--nx-bg); }
+
+/* Morado de texto sobre fondos claros */
+html body #app :is(.filters-section-title, .filter-hint, .filter-hint strong, .price-separator, .prox-header__pill, .phc-badge, .pt-count, .pt-chevron, .lnb-sub, .property-card__location, .pv-eyebrow, .btn-manage-methods, .cell-contract, .mx-eyebrow, .mx-tab--active, .mx-tab__count, .cell-prop, .rv-eyebrow, .faq-eyebrow, .legal-eyebrow, .back-link, .location-badge, .location-badge *, .eyebrow) { color: var(--nx-ink); }
+/* Grises demasiado claros */
+html body #app :is(.feature-label, .stat-label-compact, .info-label, .property-price .period, .stat-label, .pc-scale, .results-text, .mx-subtitle, .mx-search__ico, .profile-handle, .profile-username, .pager-arrow, .card .property-address, .card p) { color: var(--nx-muted); }
+html body #app .footer-links > span { color: var(--nx-muted); }
+/* Estados */
+html body #app :is(.stat-num.available-num, .pnl-title, .pnl-title svg, .prox-header__sub, .property-card__status.status--available, .pay-status--paid, .card .estado-activo) { color: var(--nx-ok); }
+html body #app .stat-num.rented-num { color: var(--nx-bad); }
+html body #app .stat-num.visible-num { color: #1d4ed8; }
+html body #app :is(.pnl-zone, .pdist-zone) { color: #a3124b; }
+html body #app :is(.pay-status--pending, .status-chip--pending, .prio-chip--medium, .trend-label) { color: var(--nx-warn); }
+html body #app .prio-chip--high { color: var(--nx-bad); }
+html body #app .prio-chip--low { color: var(--nx-muted); }
+html body #app :is(.status-text, .property-status.status-available, .status-pill.available) { color: #fff; }
+html body #app :is(.property-status.status-available, .status-badge.available) { background: var(--nx-ok-bg); }
+html body #app .status-indicator-badge, html body #app .property-card .status-badge:has(.status-text) { background: var(--nx-ok-bg); }
+/* Texto/icono claro sobre fondos de marca */
+html body #app :is(.btn-gold, .btn-gold--sm, .settings-actions .btn-primary, .actions .btn-primary, .search-map-btn, .map-fab-trigger, .lnb-icon-wrap, .avatar-overlay, .social-btn) { color: #fff; }
+html body #app :is(.search-map-btn, .map-fab-trigger, .lnb-icon-wrap, .avatar-overlay, .social-btn) svg { color: #fff; stroke: currentColor; }
+html body #app :is(.btn-gold, .btn-gold--sm) { background: var(--nx-grad); }
+html body #app :is(.search-map-btn, .map-fab-trigger) { background: var(--nx-primary); }
+html body #app :is(.search-map-btn, .map-fab-trigger):hover { background: #5410bd; }
+html body #app .lnb-icon-wrap { background: var(--nx-primary); }
+/* Sin brillos de texto heredados del tema oscuro */
+html body #app :is(h1, h2, h3, .titulo, .profile-name, .mx-title, .carousel-counter) { text-shadow: none; }
+html body #app :is(.titulo, .profile-name, .mx-title, .carousel-counter) { color: var(--nx-text); }
+/* Contratos: controles del carrusel en la paleta de la app */
+html body #app .carousel-controls button { background: var(--nx-surface); color: var(--nx-primary); border: 1px solid var(--nx-border); }
+html body #app .carousel-controls button:hover:not(:disabled) { background: var(--nx-soft); }
+html body #app .carousel-controls button:disabled { color: #9b96b8; background: var(--nx-soft-2); opacity: 1; }
+
+/* Mantenimiento: página clara */
+html body #app .mx-page { background: var(--nx-bg); color: var(--nx-text); }
+html body #app .mx-search input, html body #app .mx-search { color: var(--nx-text); }
+/* Ajustes: menú lateral claro */
+html body #app .settings-nav { background: var(--nx-surface); border: 1px solid var(--nx-border); box-shadow: none; }
+html body #app .settings-nav .nav-item { color: var(--nx-text-2); background: transparent; border: 1px solid transparent; }
+html body #app .settings-nav .nav-item svg { color: var(--nx-primary); }
+html body #app .settings-nav .nav-item:hover { background: var(--nx-soft-2); color: var(--nx-primary); }
+html body #app .settings-nav .nav-item.active { background: var(--nx-grad); color: #fff; box-shadow: none; }
+html body #app .settings-nav .nav-item.active svg { color: #fff; }
+/* Inmobiliarias (visor 3D): cabecera y tarjetas claras */
+html body #app .hero { background: var(--nx-hero-bg); border-bottom: 1px solid var(--nx-border); }
+html body #app .hero h1 { color: var(--nx-text); }
+html body #app .hero .head p { color: var(--nx-text-2); }
+html body #app .hero .eyebrow { color: var(--nx-ink); }
+html body #app .cover { background: linear-gradient(160deg, #f1e8ff, #e6d8fb); }
+html body #app .cover-empty { color: var(--nx-muted); }
+html body #app .item .tag { background: var(--nx-header-bg); color: var(--nx-ink); border-color: var(--nx-border); }
+html body #app .item .avail { background: var(--nx-header-bg); color: var(--nx-ok); }
+html body #app .item .avail i { background: var(--nx-ok); }
+html body #app .state.err { color: var(--nx-bad); }
+html body #app .new { background: var(--nx-ok-bg); color: #fff; }
+
+/* Segunda pasada de contraste */
+html body #app .footer-links span { color: var(--nx-muted) !important; }
+html body #app :is(.search-input-wrapper, .search-input-modern) > svg { color: #6b6788; }
+html body #app :is(.featured-badge, .featured-badge *, .feature-chip, .feature-chip *) { color: var(--nx-ink); }
+html body #app .view-details-btn, html body #app .view-details-btn * { color: #fff !important; }
+html body #app .btn-plus-icon { color: var(--nx-primary); }
+html body #app :is(.pc-scale, .pt-count, .pt-chevron, .ppp-period, .username, .profile-header-info .username, .page-indicator, .carousel-counter .page-indicator) { color: var(--nx-muted); }
+html body #app .pt-count { color: var(--nx-ink); }
+html body #app .property-price .amount { color: var(--nx-ok); }
+html body #app :is(.pager-arrow, .carousel-controls button):disabled { color: #7c7799; }
+html body #app button.btn-primary, html body #app button.btn-primary * { color: #fff !important; }
+
+/* Hover y estados */
+html body #app .quick-nav-btn:hover, html body #app .quick-nav-btn:hover * { color: #fff !important; }
+html body #app :is(.status-pill--available) { color: var(--nx-ok); }
+html body #app :is(.status-pill--rented) { color: var(--nx-bad); }
+html body #app :is(.status-pill--maintenance) { color: var(--nx-warn); }
+html body #app .prox-close { color: var(--nx-bad); }
+html body #app .carousel-btn:hover svg, html body #app :is(.carousel-nav, .nav-btn, .carousel-arrow):hover svg { color: var(--nx-ink); }
+html body #app .carousel-controls button:disabled { color: #6b6788; }
+html body #app .footer-links span { opacity: 1 !important; }
+html body #app :is(.pc-scale, .ppp-period) { color: var(--nx-muted) !important; }
+html body #app .pt-count { color: var(--nx-ink) !important; }
+html body #app .pt-chevron { color: var(--nx-muted) !important; }
+
+/* Hover de tarjetas: sin velo blanco sobre la foto */
+html body #app .property-card .image-gradient, html body #app .property-card:hover .image-gradient { opacity: 0 !important; background: transparent; }
+html body #app .property-card:hover { box-shadow: 0 18px 40px -14px rgba(60, 20, 140, .28), 0 0 0 1px var(--nx-border); }
+
+/* ═══ Modo oscuro (paleta Dark Premium de NexiService Colombia) ═══ */
+.theme-toggle { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--nx-border); background: var(--nx-surface); color: var(--nx-primary); cursor: pointer; flex-shrink: 0; transition: background-color 150ms ease, transform 150ms ease; }
+.theme-toggle:hover { background: var(--nx-soft); }
+.theme-toggle:active { transform: scale(0.96); }
+.theme-toggle:focus-visible { outline: 2px solid var(--nx-primary); outline-offset: 2px; }
+html.dark {
+  --nx-bg: #0c0b29; --nx-bg-2: #160f43; --nx-surface: #15143a; --nx-surface-2: #1c1a4a;
+  --nx-surface-glass: rgba(26, 23, 70, 0.72); --nx-border: rgba(148, 116, 255, 0.24); --nx-border-strong: rgba(168, 128, 255, 0.45);
+  --nx-text: #ffffff; --nx-text-2: #d2cdee; --nx-muted: #a9a5cc;
+  --nx-primary: #7a2bf9; --nx-primary-2: #a046ff;
+  --nx-grad: linear-gradient(90deg, #6b12f0 0%, #a12dfd 100%);
+  --nx-header-bg: rgba(13, 11, 44, 0.86);
+  --nx-hero-bg: radial-gradient(120% 100% at 0% 0%, #2a0f5f 0%, #120d3a 45%, #0c0b29 100%);
+  --nx-banner-bg: linear-gradient(100deg, #1b1250 0%, #2a1673 55%, #3a1d93 100%);
+  --nx-soft: rgba(122, 43, 249, 0.2); --nx-soft-2: rgba(122, 43, 249, 0.12); --nx-soft-3: rgba(122, 43, 249, 0.3); --nx-bad-bg: rgba(248, 113, 113, 0.16);
+  --nx-ink: #c4a3ff; --nx-ok: #4ade80; --nx-warn: #fbbf24; --nx-bad: #f87171; --nx-ok-bg: #15803d;
+}
+
+/* Oscuro · fondos de página */
+html.dark body #app :is(.container, .page-background, .pv-page, .rv-page, .mx-page, .page, .full-page-wrapper, .properties-view, .properties-modern-section, .sidebar, .filters-panel, .pd-page, .cp-page, .ep-page, .auth-container) { background: var(--nx-bg) !important; color: var(--nx-text); }
+html.dark body #app .modern-hero, html.dark body #app .hero { background: var(--nx-hero-bg) !important; border-color: var(--nx-border); }
+/* Oscuro · tarjetas y paneles */
+html.dark body #app :is(.search-main-container, .category-chip, .property-card, .properties-counter, .nav-btn, .nav-button, .toolbar, .sidebar-header, .prox-panel, .map-compass, .map-stats-bar, .property-list-panel, .pc-prop-dot__tooltip, .quick-nav-btn, .card, .card.active, .stat-item, .pv-counters, .pv-panel, .mx-counters, .mx-tabs, .mx-panel, .rv-panel, .settings-card, .floating-card, .type-tag, .map-topcity-badge, .property-image, .hero-image-placeholder, .stat-inline-item, .hero-badge, .cta-modern-section, .footer) { background: var(--nx-surface) !important; color: var(--nx-text); border-color: var(--nx-border); }
+html.dark body #app .footer { background: #0b0b26 !important; }
+html.dark body #app .property-list-panel { background: var(--nx-surface-glass) !important; }
+/* Oscuro · campos, chips y superficies internas */
+html.dark body #app :is(.input-group, .feature-item, .search, select, input, textarea, .filter-input, .filter-select, .status-pill, .prop-chip, .mx-select, .pv-select, .rv-select, th, .btn-manage-methods, .pager-arrow, .disabled-input, .btn-secondary, .bio-section-inline, .stat-card-compact, .info-card, .content-section, .prox-header, .prox-tier--active, .pnl-count, .prop-price-pill, .map-overlay-content, .map-live-badge, li.item, .image-wrapper, .card-header-right, .cover) { background: var(--nx-surface-2) !important; color: var(--nx-text); border-color: var(--nx-border); }
+html.dark body #app :is(input, textarea)::placeholder { color: var(--nx-muted); }
+html.dark body #app .property-card__status.status--available { background: rgba(74, 222, 128, .16); color: var(--nx-ok); }
+html.dark body #app .property-card .property-img { opacity: 1; }
+html.dark body #app .theme-toggle { color: #f7d505; }
+html.dark body #app header.property-header { background: var(--nx-header-bg); }
+html.dark body #app .language-toggle .toggle-slider { background: var(--nx-surface-2); box-shadow: none; }
+html.dark body #app .language-toggle .toggle-track { background: var(--nx-soft); }
+html.dark body #app .mobile-side-menu { background: var(--nx-surface); }
+html.dark body #app .user-dropdown-menu { background: var(--nx-surface); }
+html.dark body #app .user-dropdown-menu .dropdown-item:hover { background: var(--nx-soft); }
+
+/* Oscuro · tipografía: principal, secundario y acento */
+html.dark body #app :is(.card-text, .live-text, .city-stats-info, .section-title-modern, .type-text, .card-title, .feature-value, .sidebar-title, .prox-header__city, .pt-range, .pnl-name, .stat-num, .property-card__title, .ppp-amount, .lnb-title, .bio-text, .info-value, .feature, .pv-title, .cell-amount, .cell-title, .rv-title, .logout-btn, .plp-title, .status-chip--in_progress, .titulo, .profile-name, .mx-title, .settings-card h1, .settings-card h2, .settings-card h3, .content-section h3, .bio-section-inline h4, .item dd, .secondary, .hero h1, .item h3, .stat-card-compact span, .stat-num.available-num, .stat-num.rented-num) { color: var(--nx-text) !important; }
+html.dark body #app :is(.card-text, .type-text, .feature, .logout-btn, .property-card__title, .plp-title, .bio-section-inline, .info-card, .settings-card, .content-section) svg { color: var(--nx-text-2); }
+html.dark body #app :is(.section-description, .card-description, .results-text, .results-text strong, .counter-separator, .counter-total, .muted, .count, .sidebar-count, .filter-label, .price-sign, .pt-title, .pt-desc, .pnl-price, .pnl-rank, .stat-lbl, .pv-subtitle, .pv-counter__lbl, .pv-search__ico, .cell-id, .cell-muted, .pager-info, .mx-counter__lbl, .mx-tab, .rv-subtitle, .rv-search__ico, .avatar-hint, .settings-card label, .field-note, .char-counter, .pc-scale, .pt-chevron, .ppp-period, .fa-bed, .fa-bath, .carousel-controls button, .info-label, .stat-label-compact, .stat-label, .profile-username, .mx-subtitle, .mx-search__ico, .feature-label, .property-address, .card p) { color: var(--nx-muted) !important; }
+html.dark body #app :is(.lang-code, .fa-fire, .fa-map-location-dot, .section-subtitle-badge, .city-name-highlight, .fa-phone, .count-number, .pt-price, .fa-lock, .fa-bell, .fa-palette, .mx-tab__count, .btn-explore-map, .search-btn-explore-map, .search-btn-explore-map span, .search-btn-explore-map svg, .eyebrow, .pv-eyebrow, .mx-eyebrow, .rv-eyebrow, .cell-prop, .cell-contract, .property-card__location, .filters-section-title, .filter-hint, .filter-hint strong, .price-separator, .prox-header__pill, .phc-badge, .pt-count, .lnb-sub, .btn-manage-methods, .location-badge, .location-badge *) { color: var(--nx-ink) !important; }
+html.dark body #app .language-toggle .language-option.active .lang-code { color: var(--nx-ink) !important; }
+html.dark body #app :is(.pnl-zone, .pdist-zone) { color: #f9a8d4 !important; }
+html.dark body #app .stat-num.visible-num { color: #93c5fd !important; }
+html.dark body #app .mx-tab.mx-tab--active { color: var(--nx-text) !important; }
+
+/* Oscuro · bordes, carrusel y controles del mapa */
+html.dark body #app *:not(.lx, .lx *, button, [class*="active"], [class*="primary"], img, .leaflet-container *, .status-badge, [class*="badge"]) { border-color: var(--nx-border); }
+html.dark body #app .slide-overlay { background: linear-gradient(90deg, #0c0b29 38%, rgba(12, 11, 41, 0.62) 55%, rgba(12, 11, 41, 0) 75%); }
+@media (max-width: 768px) { html.dark body #app .slide-overlay { background: rgba(12, 11, 41, 0.86); } }
+html.dark body #app header.property-header { background: rgba(13, 11, 44, 0.96); }
+html.dark body #app :is(.leaflet-control-zoom a, .leaflet-bar a) { background: var(--nx-surface); color: var(--nx-text); border-color: var(--nx-border); }
+html.dark body #app :is(.leaflet-control-zoom a, .leaflet-bar a):hover { background: var(--nx-surface-2); }
+html.dark body #app .leaflet-popup-content-wrapper, html.dark body #app .leaflet-popup-tip { background: var(--nx-surface); color: var(--nx-text); }
+html.dark body #app :is(.item .stats > div, .item dl > div, li.item div:has(> dt)) { background: var(--nx-surface-2) !important; }
+html.dark body #app .item dt { color: var(--nx-muted); }
+html.dark body #app .user-dropdown-menu :is(.item-icon, .dropdown-item:hover .item-icon) { color: var(--nx-ink); }
+html.dark body #app .user-dropdown-menu .item-icon-wrapper { background: var(--nx-soft); }
+html.dark body #app .user-dropdown-menu .logout-item :is(.item-text, .item-icon) { color: var(--nx-bad); }
+html.dark body #app .user-dropdown-menu .logout-item .item-icon-wrapper, html.dark body #app .user-dropdown-menu .logout-item:hover { background: var(--nx-bad-bg); }
+html.dark body #app .user-dropdown-menu .dropdown-email { color: var(--nx-muted); }
+html.dark body #app .m-link { color: var(--nx-text); }
+html.dark body #app .m-link:hover { background: var(--nx-soft); color: var(--nx-ink); }
+html.dark body #app .m-menu-header { background: var(--nx-hero-bg); }
+html.dark body #app .m-close-btn { background: var(--nx-surface-2); color: var(--nx-text); }
+html.dark body #app :is(.type-tag, .feature-item, .stat-card-compact, .info-card, .card-text) svg, html.dark body #app :is(.fa-house, .fa-star, .fa-location-dot, .fa-ruler-combined, .fa-user) { color: var(--nx-text-2); }
+html.dark body #app :is(.fa-bed, .fa-bath) { color: var(--nx-text-2) !important; }
+html.dark body #app :is(.results-text, .results-text *, p.results-text strong, .view-more-modern p, .view-more-modern strong) { color: var(--nx-muted) !important; }
+html.dark body #app :is(.prox-concentric, .prox-tiers, .prox-tier, .pt-right, .prop-price-pill, .map-property-card, .pnl-item) { background: var(--nx-surface-2) !important; }
+html.dark body #app :is(.pen-to-square, .fa-pen-to-square, .fa-trash) { color: var(--nx-text-2); }
+html.dark body #app :is(.content-section h3, .content-section h4, .property-card h4, .empty-state h3, .empty-state p, .property-card .location, .property-card span) { color: var(--nx-text); }
+html.dark body #app .mx-tab__count { background: var(--nx-soft-3) !important; color: var(--nx-text) !important; }
+html.dark body #app .footer :is(.footer-col li img, .social-icons img) { filter: brightness(0) invert(1) opacity(0.8); }
+html.dark body #app .footer .social-icons a { background: var(--nx-soft); }
+html.dark body #app .footer .social-icons a:hover { background: var(--nx-soft-3); }
+html.dark body #app .footer :is(.footer-col a, .footer-links :is(a, span)) { color: var(--nx-text-2); }

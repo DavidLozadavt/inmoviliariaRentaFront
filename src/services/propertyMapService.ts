@@ -1084,10 +1084,10 @@ export const STATUS_OPTIONS = [
 ];
 
 export const TIER_META: Record<string, { color: string; label: string; emoji: string }> = {
-  ultra: { color: '#D4A853', label: '< 300m', emoji: '🏆' },
-  near: { color: '#B08B45', label: '300m–1km', emoji: '🥇' },
-  medium: { color: '#8C6D38', label: '1–3km', emoji: '🥈' },
-  far: { color: '#6B512A', label: '> 3km', emoji: '🥉' },
+  ultra: { color: '#8953d4', label: '< 300m', emoji: '🏆' },
+  near: { color: '#6f37be', label: '300m–1km', emoji: '🥇' },
+  medium: { color: '#45368e', label: '1–3km', emoji: '🥈' },
+  far: { color: '#34296c', label: '> 3km', emoji: '🥉' },
 };
 
 // ─────────────────────────────────────────────

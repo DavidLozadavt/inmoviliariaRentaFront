@@ -5,34 +5,58 @@
          ESTADO: CARGANDO
          status === 'loading'
     ══════════════════════════════════════════════ -->
-    <div v-if="status === 'loading'" class="state-container loading-state">
-      <div class="loader-ring">
-        <svg class="loader-svg" viewBox="0 0 80 80">
-          <circle class="loader-track" cx="40" cy="40" r="34" />
-          <circle class="loader-fill" cx="40" cy="40" r="34" />
-        </svg>
-        <div class="loader-icon">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M9 22V12h6v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
+    <div v-if="status === 'loading'" class="pl-loading" role="status" aria-live="polite">
+      <div class="pl-hero">
+        <div class="pl-hero-inner">
+          <div class="loader-ring">
+            <svg class="loader-svg" viewBox="0 0 80 80">
+              <circle class="loader-track" cx="40" cy="40" r="34" />
+              <circle class="loader-fill" cx="40" cy="40" r="34" />
+            </svg>
+            <div class="loader-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9 22V12h6v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+          <p class="state-title loading-title">{{ $t('property.loading.title') }}</p>
+          <p class="state-message">{{ $t('property.loading.message') }}</p>
         </div>
       </div>
-      <p class="state-title loading-title">{{ $t('property.loading.title') }}</p>
-      <p class="state-message">{{ $t('property.loading.message') }}</p>
-      <div class="skeleton-grid">
-        <div class="skeleton-card" v-for="n in 6" :key="n">
-          <div class="skeleton-img shimmer"></div>
-          <div class="skeleton-body">
-            <div class="skeleton-line wide shimmer"></div>
-            <div class="skeleton-line medium shimmer"></div>
-            <div class="skeleton-line short shimmer"></div>
-            <div class="skeleton-chips">
-              <div class="skeleton-chip shimmer"></div>
-              <div class="skeleton-chip shimmer"></div>
-              <div class="skeleton-chip shimmer"></div>
+
+      <div class="pl-search">
+        <div class="pl-search-box">
+          <div class="pl-search-row">
+            <div class="pl-input shimmer"></div>
+            <div class="pl-btn shimmer"></div>
+            <div class="pl-btn shimmer"></div>
+          </div>
+          <div class="pl-pills">
+            <div class="pl-pill shimmer" v-for="n in 4" :key="n"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-main">
+        <div class="pl-header">
+          <div class="skeleton-line shimmer pl-title"></div>
+          <div class="skeleton-line shimmer pl-sub"></div>
+        </div>
+        <div class="pl-grid">
+          <div class="pl-card" v-for="n in 4" :key="n">
+            <div class="pl-card-img shimmer"></div>
+            <div class="pl-card-body">
+              <div class="skeleton-line wide shimmer"></div>
+              <div class="skeleton-line medium shimmer"></div>
+              <div class="skeleton-line short shimmer"></div>
+              <div class="skeleton-chips">
+                <div class="skeleton-chip shimmer"></div>
+                <div class="skeleton-chip shimmer"></div>
+                <div class="skeleton-chip shimmer"></div>
+              </div>
             </div>
           </div>
         </div>

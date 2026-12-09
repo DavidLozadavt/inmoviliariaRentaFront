@@ -26,8 +26,8 @@ const statusLabel = computed(() => {
             <circle cx="20" cy="20" r="3" fill="white" opacity="0.9"/>
             <defs>
               <linearGradient id="lgAv" x1="0" y1="0" x2="40" y2="40">
-                <stop offset="0%" stop-color="#818cf8"/>
-                <stop offset="100%" stop-color="#6366f1"/>
+                <stop offset="0%" stop-color="#b381f8"/>
+                <stop offset="100%" stop-color="#9e63f1"/>
               </linearGradient>
             </defs>
           </svg>

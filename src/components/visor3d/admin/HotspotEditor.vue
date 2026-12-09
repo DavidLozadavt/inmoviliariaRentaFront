@@ -108,6 +108,6 @@ select { padding: 7px 8px; border: 1px solid var(--v3d-border); border-radius: 8
 .secondary { color: var(--v3d-text); background: var(--v3d-surface-2); border: 1px solid var(--v3d-border); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
 .link { background: none; border: 0; color: var(--v3d-accent); cursor: pointer; }
 .danger { color: #f87171; }
-:deep(.hs) { background: rgba(218, 156, 95, .92); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+:deep(.hs) { background: rgba(146, 95, 218, .92); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
 :deep(.hs.pending) { background: #f59e0b; padding: 2px 8px; }
 </style>

@@ -107,7 +107,7 @@ function getPropertyImage(p: MapProperty) {
     background: #faf9f7;
     transform: translateX(-4px);
     z-index: 2;
-    box-shadow: -4px 0 15px rgba(61, 35, 20, 0.05);
+    box-shadow: -4px 0 15px rgba(20, 18, 63, 0.05);
 }
 
 .property-card::after {
@@ -291,7 +291,7 @@ function getPropertyImage(p: MapProperty) {
     background: var(--brand-pale);
     padding: 4px 10px;
     border-radius: 20px;
-    border: 1px solid rgba(196, 151, 106, 0.2);
+    border: 1px solid rgba(141, 94, 208, 0.2);
 }
 
 .ppp-amount {
@@ -319,12 +319,12 @@ function getPropertyImage(p: MapProperty) {
     font-weight: 800;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 10px rgba(61, 35, 20, 0.15);
+    box-shadow: 0 4px 10px rgba(20, 18, 63, 0.15);
 }
 
 .detail-btn-pro:hover {
     background: var(--brand-mid);
     transform: translateY(-1.5px);
-    box-shadow: 0 6px 15px rgba(61, 35, 20, 0.25);
+    box-shadow: 0 6px 15px rgba(20, 18, 63, 0.25);
 }
 </style>

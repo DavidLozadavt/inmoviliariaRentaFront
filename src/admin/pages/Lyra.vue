@@ -89,10 +89,9 @@ const changeTab = (id: string) => {
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 .lyra-admin-container {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   color: var(--white);
   padding: 0.5rem;
   max-width: 1600px;
@@ -135,7 +134,7 @@ const changeTab = (id: string) => {
 .tab-btn.active {
   background: var(--accent);
   color: white;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 15px rgba(158, 99, 241, 0.3);
 }
 
 .lyra-content {

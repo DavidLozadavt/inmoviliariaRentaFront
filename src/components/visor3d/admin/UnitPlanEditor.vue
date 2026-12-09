@@ -18,8 +18,8 @@ const selected = ref<string | null>(props.plan.rooms[0]?.space ?? null)
 const connectFrom = ref<string | null>(null)
 const svg = ref<SVGSVGElement>()
 const KIND_COLOR: Record<string, string> = {
-  sala: '#e0a45e', comedor: '#d4935a', cocina: '#7fb3c8', habitacion: '#9d8ec9', bano: '#6fc2b3',
-  balcon: '#8fbf6a', estudio: '#c79bd1', lavanderia: '#a3b8c2', patio: '#7fb069', fachada: '#b0a090', otro: '#b8a99a',
+  sala: '#945ee0', comedor: '#8d5ad4', cocina: '#7fb3c8', habitacion: '#9d8ec9', bano: '#6fc2b3',
+  balcon: '#8fbf6a', estudio: '#c79bd1', lavanderia: '#a3b8c2', patio: '#7fb069', fachada: '#976cd4', otro: '#a17ad8',
 }
 
 const sel = computed(() => props.plan.rooms.find((r) => r.space === selected.value) ?? null)
@@ -130,17 +130,17 @@ function useTemplate() {
       <svg ref="svg" :viewBox="`0 0 ${W} ${H}`" class="grid" @pointermove="move" @pointerup="end" @pointerleave="end">
         <defs>
           <pattern id="cell" :width="CELL" :height="CELL" patternUnits="userSpaceOnUse">
-            <path :d="`M ${CELL} 0 L 0 0 0 ${CELL}`" fill="none" stroke="rgba(218,156,95,.14)" stroke-width="1" />
+            <path :d="`M ${CELL} 0 L 0 0 0 ${CELL}`" fill="none" stroke="rgba(146, 95, 218,.14)" stroke-width="1" />
           </pattern>
         </defs>
-        <rect :width="W" :height="H" fill="#1c120e" />
+        <rect :width="W" :height="H" fill="#0b0921" />
         <rect :width="W" :height="H" fill="url(#cell)" />
 
         <g v-for="r in plan.rooms" :key="r.space" class="room"
           :class="{ sel: selected === r.space, from: connectFrom === r.space, connect: mode === 'connect' }"
           @pointerdown.prevent="start(r, 'move', $event)">
           <rect :x="shown(r).x * CELL + 3" :y="shown(r).y * CELL + 3" :width="shown(r).w * CELL - 6" :height="shown(r).h * CELL - 6"
-            rx="8" :fill="(KIND_COLOR[r.kind ?? 'otro'] ?? '#b8a99a') + 'cc'" />
+            rx="8" :fill="(KIND_COLOR[r.kind ?? 'otro'] ?? '#a17ad8') + 'cc'" />
           <text :x="(shown(r).x + shown(r).w / 2) * CELL" :y="(shown(r).y + shown(r).h / 2) * CELL - 6" text-anchor="middle" class="t1">
             {{ kindIcon(r.kind) }} {{ r.space }}
           </text>
@@ -201,11 +201,11 @@ function useTemplate() {
 .room rect:first-child { stroke: rgba(0,0,0,.35); stroke-width: 2; }
 .room.sel rect:first-child { stroke: #fff; stroke-width: 3; }
 .room.from rect:first-child { stroke: #4ade80; stroke-width: 4; stroke-dasharray: 8 5; }
-.t1 { fill: #1c120e; font-weight: 800; font-size: 14px; pointer-events: none; }
-.t2 { fill: rgba(28,18,14,.75); font-size: 11px; pointer-events: none; }
-.rsz { fill: #fff; stroke: #da9c5f; stroke-width: 2; cursor: nwse-resize; }
-.door line { stroke: #f5efe6; stroke-width: 3; stroke-dasharray: 6 5; pointer-events: none; }
-.door circle { fill: #1c120e; stroke: #da9c5f; stroke-width: 2; pointer-events: none; }
+.t1 { fill: #0b0921; font-weight: 800; font-size: 14px; pointer-events: none; }
+.t2 { fill: rgba(11, 9, 33,.75); font-size: 11px; pointer-events: none; }
+.rsz { fill: #fff; stroke: #925fda; stroke-width: 2; cursor: nwse-resize; }
+.door line { stroke: #ece6f5; stroke-width: 3; stroke-dasharray: 6 5; pointer-events: none; }
+.door circle { fill: #0b0921; stroke: #925fda; stroke-width: 2; pointer-events: none; }
 .door text { font-size: 13px; pointer-events: none; }
 aside { display: flex; flex-direction: column; gap: 8px; }
 .lbl { font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--v3d-muted); }

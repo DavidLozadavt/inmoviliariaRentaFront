@@ -567,7 +567,7 @@ function createEditablePopup(lat: number, lng: number, accuracy: number) {
       </div>
       
       ${!isAccurate
-        ? `<div style="background: ${accuracy > 1000 ? '#f8d7da' : '#fff3cd'}; color: ${accuracy > 1000 ? '#721c24' : '#856404'}; padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 12px;">
+        ? `<div style="background: ${accuracy > 1000 ? '#f8d7da' : '#fff3cd'}; color: ${accuracy > 1000 ? '#721c24' : '#3a0485'}; padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 12px;">
               ${accuracy > 1000 ? '❌ Precisión muy baja' : '⚠️ Precisión media'}<br>
               <small>El círculo muestra el área de incertidumbre</small>
              </div>`
@@ -696,7 +696,7 @@ function createReadonlyPopup(lat: number, lng: number, accuracy: number) {
   const formattedAccuracy = formatAccuracy(accuracy);
   
   const canEditMsg = !isOwner.value && propertyId.value 
-    ? '<div style="background: #fff3cd; color: #856404; padding: 6px; border-radius: 4px; margin-top: 8px; font-size: 11px;">🔒 Solo el dueño puede editar la ubicación</div>' 
+    ? '<div style="background: #fff3cd; color: #3a0485; padding: 6px; border-radius: 4px; margin-top: 8px; font-size: 11px;">🔒 Solo el dueño puede editar la ubicación</div>' 
     : '';
 
   const popupHtml = `
@@ -707,7 +707,7 @@ function createReadonlyPopup(lat: number, lng: number, accuracy: number) {
       </div>
       
       <div style="background: ${isAccurate ? '#d4edda' : accuracy > 1000 ? '#f8d7da' : '#fff3cd'}; 
-            color: ${isAccurate ? '#155724' : accuracy > 1000 ? '#721c24' : '#856404'}; 
+            color: ${isAccurate ? '#155724' : accuracy > 1000 ? '#721c24' : '#3a0485'}; 
             padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 12px; text-align: center;">
         <strong>Radio de Precisión:</strong><br>
         <span style="font-size: 16px; font-weight: 700;">

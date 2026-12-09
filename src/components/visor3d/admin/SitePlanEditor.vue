@@ -213,19 +213,19 @@ defineExpose({ spread })
 .spe { display: flex; flex-direction: column; gap: 8px; }
 .plan { position: relative; border-radius: 10px; overflow: visible; margin-top: 44px; border: 1px solid var(--v3d-border); touch-action: none; user-select: none; background: #000; }
 .plan img { display: block; width: 100%; height: auto; pointer-events: none; border-radius: 10px; }
-.tw { position: absolute; min-width: 10px; min-height: 10px; border: 2px solid #da9c5f; background: rgba(218, 156, 95, .35); border-radius: 3px; cursor: grab; box-shadow: 0 2px 8px rgba(0,0,0,.4); transform-origin: center center; }
-.tw.on { border-color: #fff; background: rgba(218, 156, 95, .5); z-index: 2; }
+.tw { position: absolute; min-width: 10px; min-height: 10px; border: 2px solid #925fda; background: rgba(146, 95, 218, .35); border-radius: 3px; cursor: grab; box-shadow: 0 2px 8px rgba(0,0,0,.4); transform-origin: center center; }
+.tw.on { border-color: #fff; background: rgba(146, 95, 218, .5); z-index: 2; }
 .tw.dragging { cursor: grabbing; }
 .tw.locked { cursor: pointer; border-style: dashed; background: rgba(34, 197, 94, .3); border-color: #4ade80; }
 .grid { position: absolute; inset: 0; pointer-events: none; opacity: .55;
   background-image:
-    linear-gradient(to right, rgba(28,18,14,.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28,18,14,.55) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 9, 33,.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 9, 33,.55) 1px, transparent 1px);
   background-size: calc(100% / var(--cols)) 100%, 100% calc(100% / var(--rows)); }
-.lbl { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 11px; color: #1c120e; pointer-events: none; text-shadow: 0 0 3px rgba(255,255,255,.7); }
+.lbl { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 11px; color: #0b0921; pointer-events: none; text-shadow: 0 0 3px rgba(255,255,255,.7); }
 .rot-stem { position: absolute; left: 50%; top: -22px; width: 2px; height: 22px; background: #fff; transform: translateX(-50%); pointer-events: none; }
-.rot { position: absolute; left: 50%; top: -40px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #fff; color: #1c120e; display: grid; place-items: center; font-size: 14px; cursor: grab; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
-.rsz { position: absolute; right: -8px; bottom: -8px; width: 16px; height: 16px; border-radius: 3px; background: #fff; border: 2px solid #da9c5f; cursor: nwse-resize; }
+.rot { position: absolute; left: 50%; top: -40px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #fff; color: #0b0921; display: grid; place-items: center; font-size: 14px; cursor: grab; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.rsz { position: absolute; right: -8px; bottom: -8px; width: 16px; height: 16px; border-radius: 3px; background: #fff; border: 2px solid #925fda; cursor: nwse-resize; }
 .panel { border: 1px solid var(--v3d-border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; background: rgba(0,0,0,.18); }
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .tabs button { border: 1px solid var(--v3d-border); background: transparent; color: var(--v3d-text); border-radius: 7px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-weight: 700; }

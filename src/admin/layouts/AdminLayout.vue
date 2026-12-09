@@ -47,7 +47,6 @@ const toggleMobile = () => {
    ADMIN DESIGN SYSTEM — LIGHT / DARK THEMES
    ================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import '../styles/admin-modals.css';
 
 /* ──────────── LIGHT THEME ──────────── */
@@ -61,12 +60,12 @@ const toggleMobile = () => {
   --admin-border: #e2e8f0;
   --admin-border-light: #f1f5f9;
 
-  --accent: #6366f1;
-  --accent-dark: #4338ca;
-  --accent-light: #818cf8;
-  --accent-shadow: rgba(99, 102, 241, 0.25);
-  --accent-ring: rgba(99, 102, 241, 0.12);
-  --accent-bg: rgba(99, 102, 241, 0.06);
+  --accent: #9e63f1;
+  --accent-dark: #7538ca;
+  --accent-light: #b381f8;
+  --accent-shadow: rgba(158, 99, 241, 0.25);
+  --accent-ring: rgba(158, 99, 241, 0.12);
+  --accent-bg: rgba(158, 99, 241, 0.06);
 
   --sidebar-bg: #ffffff;
   --sidebar-border: #e2e8f0;
@@ -74,7 +73,7 @@ const toggleMobile = () => {
   --sidebar-text-secondary: #64748b;
   --sidebar-text-muted: #94a3b8;
   --sidebar-hover: #f8fafc;
-  --sidebar-active-bg: rgba(99, 102, 241, 0.08);
+  --sidebar-active-bg: rgba(158, 99, 241, 0.08);
 
   --header-bg: rgba(255, 255, 255, 0.85);
   --header-border: #e2e8f0;
@@ -106,12 +105,12 @@ const toggleMobile = () => {
   --admin-border: #27272a;
   --admin-border-light: #1f1f23;
 
-  --accent: #818cf8;
-  --accent-dark: #6366f1;
-  --accent-light: #a5b4fc;
-  --accent-shadow: rgba(129, 140, 248, 0.2);
-  --accent-ring: rgba(129, 140, 248, 0.15);
-  --accent-bg: rgba(129, 140, 248, 0.08);
+  --accent: #b381f8;
+  --accent-dark: #9e63f1;
+  --accent-light: #c9a5fc;
+  --accent-shadow: rgba(179, 129, 248, 0.2);
+  --accent-ring: rgba(179, 129, 248, 0.15);
+  --accent-bg: rgba(179, 129, 248, 0.08);
 
   --sidebar-bg: #0c0c0e;
   --sidebar-border: #27272a;
@@ -119,7 +118,7 @@ const toggleMobile = () => {
   --sidebar-text-secondary: #a1a1aa;
   --sidebar-text-muted: #71717a;
   --sidebar-hover: rgba(255, 255, 255, 0.05);
-  --sidebar-active-bg: rgba(129, 140, 248, 0.12);
+  --sidebar-active-bg: rgba(179, 129, 248, 0.12);
 
   --header-bg: rgba(9, 9, 11, 0.92);
   --header-border: #27272a;
@@ -408,7 +407,7 @@ const toggleMobile = () => {
   background: var(--header-btn-hover) !important;
 }
 .admin-shell.theme-dark .notification-item.unread {
-  background: rgba(129, 140, 248, 0.06) !important;
+  background: rgba(179, 129, 248, 0.06) !important;
 }
 .admin-shell.theme-dark .dropdown-footer {
   background: var(--dropdown-header-bg) !important;
@@ -611,9 +610,9 @@ const toggleMobile = () => {
   border-color: rgba(59, 130, 246, 0.25) !important;
 }
 .admin-shell.theme-dark .city-count {
-  background: rgba(79, 70, 229, 0.12) !important;
-  color: #a5b4fc !important;
-  border-color: rgba(79, 70, 229, 0.25) !important;
+  background: rgba(136, 70, 229, 0.12) !important;
+  color: #c9a5fc !important;
+  border-color: rgba(136, 70, 229, 0.25) !important;
 }
 
 /* Loading / empty states in small panels */

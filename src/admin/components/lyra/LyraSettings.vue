@@ -236,7 +236,7 @@ textarea {
   border-radius: 12px;
   min-height: 100px;
   outline: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   transition: all 0.2s;
 }
 
@@ -286,10 +286,10 @@ input[type="range"] {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  background: rgba(99, 102, 241, 0.05);
+  background: rgba(158, 99, 241, 0.05);
   padding: 1.25rem;
   border-radius: 16px;
-  border: 1px solid rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(158, 99, 241, 0.1);
 }
 
 .toggle-switch {
@@ -443,10 +443,10 @@ input[type="range"] {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 4px 15px rgba(158, 99, 241, 0.4);
 }
 
-.save-btn:hover { background: #4f46e5; transform: translateY(-2px); }
+.save-btn:hover { background: #8846e5; transform: translateY(-2px); }
 .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 @keyframes fadeIn {

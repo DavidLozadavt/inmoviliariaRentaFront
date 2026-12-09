@@ -74,8 +74,8 @@ const privacySections = computed(() => [
 .legal-container {
   position: relative;
   min-height: 100vh;
-  background-color: #1a120b;
-  color: #f0e5db;
+  background-color: #ffffff;
+  color: #16123b;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -99,10 +99,10 @@ const privacySections = computed(() => [
   animation: float 20s infinite alternate ease-in-out;
 }
 
-.blob-1 { width: 500px; height: 500px; background: #da9c5f; top: -100px; right: -100px; }
-.blob-2 { width: 400px; height: 400px; background: #3b251d; bottom: -50px; left: -50px; animation-delay: -5s; }
-.blob-3 { width: 300px; height: 300px; background: #da9c5f; top: 40%; left: 10%; opacity: 0.1; animation-delay: -10s; }
-.blob-4 { width: 600px; height: 600px; background: #2e1d17; top: 20%; right: 20%; opacity: 0.1; }
+.blob-1 { width: 500px; height: 500px; background: #925fda; top: -100px; right: -100px; }
+.blob-2 { width: 400px; height: 400px; background: #ffffff; bottom: -50px; left: -50px; animation-delay: -5s; }
+.blob-3 { width: 300px; height: 300px; background: #925fda; top: 40%; left: 10%; opacity: 0.1; animation-delay: -10s; }
+.blob-4 { width: 600px; height: 600px; background: #ffffff; top: 20%; right: 20%; opacity: 0.1; }
 
 @keyframes float {
   0% { transform: translate(0, 0) scale(1); }
@@ -125,7 +125,7 @@ const privacySections = computed(() => [
 
 .legal-eyebrow {
   display: inline-block;
-  color: #da9c5f;
+  color: #925fda;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 4px;
@@ -137,7 +137,7 @@ const privacySections = computed(() => [
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.1;
-  background: linear-gradient(135deg, #f0e5db 0%, #da9c5f 100%);
+  background: linear-gradient(135deg, #6a12e4 0%, #9b2bfa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -147,10 +147,10 @@ const privacySections = computed(() => [
 .legal-header-line {
   width: 80px;
   height: 4px;
-  background: #da9c5f;
+  background: #925fda;
   margin: 0 auto;
   border-radius: 2px;
-  box-shadow: 0 0 15px rgba(218, 156, 95, 0.4);
+  box-shadow: 0 0 15px rgba(146, 95, 218, 0.4);
 }
 
 .legal-sections {
@@ -161,7 +161,7 @@ const privacySections = computed(() => [
 
 .legal-section {
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(218, 156, 95, 0.1);
+  border-bottom: 1px solid rgba(146, 95, 218, 0.1);
 }
 
 .legal-section:last-child {
@@ -171,12 +171,12 @@ const privacySections = computed(() => [
 .section-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #da9c5f;
+  color: #925fda;
   margin-bottom: 1.25rem;
 }
 
 .section-body {
-  color: rgba(240, 229, 219, 0.85);
+  color: #5b5680;
   line-height: 1.8;
   font-size: 1.1rem;
 }
@@ -197,7 +197,7 @@ const privacySections = computed(() => [
 .legal-footer {
   margin-top: 5rem;
   padding-top: 3rem;
-  border-top: 1px solid rgba(218, 156, 95, 0.2);
+  border-top: 1px solid rgba(146, 95, 218, 0.2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -206,7 +206,7 @@ const privacySections = computed(() => [
 }
 
 .legal-footer p {
-  color: rgba(240, 229, 219, 0.5);
+  color: #5b5680;
   font-size: 0.9rem;
 }
 
@@ -214,18 +214,18 @@ const privacySections = computed(() => [
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  color: #da9c5f;
+  color: #925fda;
   text-decoration: none;
   font-weight: 600;
   transition: all 0.3s ease;
   padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(218, 156, 95, 0.3);
+  border: 1px solid rgba(146, 95, 218, 0.3);
   border-radius: 50px;
 }
 
 .back-link:hover {
-  background: rgba(218, 156, 95, 0.1);
-  border-color: #da9c5f;
+  background: rgba(146, 95, 218, 0.1);
+  border-color: #925fda;
   transform: translateX(-5px);
 }
 

@@ -186,7 +186,7 @@ const {
 .log-date { color: var(--admin-text-secondary); }
 
 .log-service-tag {
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(158, 99, 241, 0.1);
   color: var(--accent);
   padding: 2px 8px;
   border-radius: 4px;

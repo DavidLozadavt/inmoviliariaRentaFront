@@ -72,7 +72,7 @@ const towers = computed(() =>
 .lv-label { width: 30px; border: 0; background: var(--v3d-surface-2); border-radius: 4px; font-size: 11px; color: var(--v3d-muted); cursor: pointer; }
 .lv-label:disabled { cursor: default; }
 .units { display: grid; gap: 3px; flex: 1; }
-.unit { border: 1px solid rgba(0, 0, 0, .25); border-radius: 4px; font-size: 11px; padding: 6px 2px; cursor: pointer; color: #1c120e; font-weight: 600; }
+.unit { border: 1px solid rgba(0, 0, 0, .25); border-radius: 4px; font-size: 11px; padding: 6px 2px; cursor: pointer; color: #0b0921; font-weight: 600; }
 .unit.sel { outline: 2px solid #111827; outline-offset: 1px; }
 .special { flex: 1; border-radius: 4px; font-size: 11px; padding: 6px; color: #1f2937; text-align: center; }
 </style>

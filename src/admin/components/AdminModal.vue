@@ -157,15 +157,15 @@ onUnmounted(() => {
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent, #6366f1), #818cf8);
+  background: linear-gradient(135deg, var(--accent, #9e63f1), #b381f8);
   color: #ffffff;
   font-size: 1.25rem;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 14px rgba(158, 99, 241, 0.3);
   flex-shrink: 0;
 }
 
 :global(body.dark-mode) .admin-modal__icon {
-  background: linear-gradient(135deg, var(--accent, #6366f1), #4f46e5);
+  background: linear-gradient(135deg, var(--accent, #9e63f1), #8846e5);
 }
 
 .admin-modal__title {

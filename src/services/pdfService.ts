@@ -112,11 +112,11 @@ function generateContractHTML(contract: ContractData): string {
         }
         .header {
           text-align: center;
-          border-bottom: 3px solid #2e1d17;
+          border-bottom: 3px solid #111035;
           padding-bottom: 20px;
           margin-bottom: 30px;
         }
-        .header h1 { color: #2e1d17; margin: 0; font-size: 24px; }
+        .header h1 { color: #111035; margin: 0; font-size: 24px; }
         .parties { display: flex; justify-content: space-between; margin: 30px 0; }
         .party { flex: 1; padding: 15px; border: 1px solid #ddd; margin: 0 10px; }
         .contract-details { background: #f9f9f9; padding: 20px; border-radius: 8px; margin: 20px 0; }
@@ -124,7 +124,7 @@ function generateContractHTML(contract: ContractData): string {
         .clause { margin: 15px 0; padding-left: 20px; }
         .signatures { display: flex; justify-content: space-between; margin-top: 60px; }
         .signature-line { border-top: 1px solid #333; width: 200px; text-align: center; padding-top: 5px; }
-        .highlight { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .highlight { background: #fff3cd; padding: 10px; border-left: 4px solid #6f0df9; margin: 10px 0; }
         .footer { text-align: center; margin-top: 40px; font-size: 12px; color: #666; }
       </style>
     </head>
