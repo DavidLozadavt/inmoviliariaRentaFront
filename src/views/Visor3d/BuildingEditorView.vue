@@ -931,12 +931,12 @@ input[type='color'] { padding: 2px; height: 34px; width: 46px; }
 .pmodes button.on { background: var(--v3d-accent-soft); color: var(--v3d-accent); border-color: var(--v3d-accent); }
 .pmodes input { flex: 1; min-width: 120px; accent-color: var(--v3d-accent); }
 .stage { position: relative; }
-.ref-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b0921; }
+.ref-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0c0c12; }
 .stage.compare .scene, .stage.compare :deep(canvas) { position: relative; z-index: 1; }
 .stage.compare :deep(canvas) { mix-blend-mode: screen; }
 .cover-preview { position: relative; border-radius: 10px; overflow: hidden; }
 .cover-preview img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
-.cover-actions { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 8px; align-items: center; background: rgba(11, 9, 33,.8); padding: 6px 10px; border-radius: 10px; }
+.cover-actions { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 8px; align-items: center; background: rgba(21, 21, 29,.8); padding: 6px 10px; border-radius: 10px; }
 .drop { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 12px; border: 2px dashed var(--v3d-border); border-radius: 12px; cursor: pointer; text-align: center; color: var(--v3d-muted); transition: border-color .2s; }
 .drop:hover { border-color: var(--v3d-accent); }
 .drop strong { color: var(--v3d-text); font-size: 14px; }
@@ -984,7 +984,7 @@ input[type='color'] { padding: 2px; height: 34px; width: 46px; }
 .opt { font-size: 10px; color: var(--v3d-muted); font-weight: 400; }
 .plan-thumb { position: relative; padding: 0; border: 1px solid var(--v3d-border); border-radius: 12px; overflow: hidden; cursor: pointer; background: #000; }
 .plan-thumb img { width: 100%; max-height: 220px; object-fit: cover; display: block; opacity: .85; transition: opacity .2s; }
-.plan-thumb span { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(8, 7, 23,.85); color: #fff; line-height: 1.3; text-align: center; border: 1px solid var(--v3d-accent);
+.plan-thumb span { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(12, 12, 18,.85); color: #fff; line-height: 1.3; text-align: center; border: 1px solid var(--v3d-accent);
   border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
 .plan-thumb:hover img { opacity: 1; }
 .inline { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 12px; }

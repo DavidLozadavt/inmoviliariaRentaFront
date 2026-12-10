@@ -234,7 +234,7 @@ const canSave = computed(() => state.front.mode === 'mark' ? !!state.front.img :
 </template>
 
 <style scoped>
-.fm { position: fixed; inset: 0; z-index: 100000; background: #080717; color: #ece6f5; display: flex; flex-direction: column; }
+.fm { position: fixed; inset: 0; z-index: 100000; background: #0c0c12; color: #ece6f5; display: flex; flex-direction: column; }
 header { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid rgba(146, 95, 218,.2); }
 header div { display: flex; flex-direction: column; gap: 3px; }
 header small { color: #a681da; font-size: 13px; }
@@ -245,9 +245,9 @@ header small { color: #a681da; font-size: 13px; }
 .box img { display: block; max-width: min(100%, 1100px); max-height: calc(100vh - 140px); user-select: none; -webkit-user-drag: none; }
 .box svg { position: absolute; inset: 0; overflow: visible; }
 .q { stroke-width: 3; }
-.h { cursor: grab; stroke: #0b0921; stroke-width: 3; }
+.h { cursor: grab; stroke: #0c0c12; stroke-width: 3; }
 .off { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #a681da; text-align: center; }
-.side-panel { border-left: 1px solid rgba(146, 95, 218,.2); padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; background: rgba(11, 9, 33,.9); }
+.side-panel { border-left: 1px solid rgba(146, 95, 218,.2); padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; background: rgba(21, 21, 29,.9); }
 .face { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid rgba(146, 95, 218,.25); background: transparent; color: #ece6f5; border-radius: 10px; padding: 8px; cursor: pointer; }
 .face.on { border-color: #925fda; background: rgba(146, 95, 218,.14); }
 .face i { width: 12px; height: 12px; border-radius: 50%; flex: none; }

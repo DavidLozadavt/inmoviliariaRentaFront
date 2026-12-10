@@ -227,7 +227,7 @@ defineExpose({ spread })
   background-size: calc(100% / var(--cols)) 100%, 100% calc(100% / var(--rows)); }
 .lbl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 2px 8px; border-radius: 999px; background: #fff; color: #3b1a73;
   font-weight: 800; font-size: 11px; letter-spacing: .3px; pointer-events: none; box-shadow: 0 1px 4px rgba(0,0,0,.3); white-space: nowrap; }
-.dim { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); padding: 3px 9px; border-radius: 6px; background: #1b1546; color: #fff;
+.dim { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); padding: 3px 9px; border-radius: 6px; background: #1c1c26; color: #fff;
   font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-variant-numeric: tabular-nums; }
 .rot-stem { position: absolute; left: 50%; top: -24px; width: 0; height: 24px; border-left: 1.5px dashed #6d36b9; transform: translateX(-50%); pointer-events: none; }
 .rot { position: absolute; left: 50%; top: -44px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #fff; color: #6d36b9; border: 2px solid #6d36b9;

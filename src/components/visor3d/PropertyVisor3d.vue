@@ -119,6 +119,6 @@ b.rented, b.sold { background: rgba(239,68,68,.18); color: #f87171; }
 .strip button:hover { border-color: var(--v3d-accent); transform: translateY(-2px); }
 .strip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .strip span { display: block; font-size: 13px; padding: 6px 10px; }
-.strip em { position: absolute; top: 6px; left: 6px; font-style: normal; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(11, 9, 33,.8); color: var(--v3d-accent); }
+.strip em { position: absolute; top: 6px; left: 6px; font-style: normal; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(21, 21, 29,.8); color: var(--v3d-accent); }
 .primary { background: linear-gradient(135deg, var(--v3d-accent), var(--v3d-accent-strong)); color: var(--v3d-on-accent); border: 0; border-radius: 12px; padding: 11px 18px; font-weight: 700; cursor: pointer; }
 </style>

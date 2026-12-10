@@ -503,7 +503,7 @@ onMounted(load)
 .empty { color: var(--v3d-muted); font-size: 13px; }
 .type-card { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--v3d-border); background: transparent; color: var(--v3d-text); border-radius: 12px; padding: 10px; cursor: pointer; }
 .type-card.on { border-color: var(--v3d-accent); background: var(--v3d-accent-soft); }
-.type-card .code { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; color: #0b0921; flex: none; }
+.type-card .code { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; color: #0c0c12; flex: none; }
 .tinfo { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .tinfo small { color: var(--v3d-muted); font-size: 11px; }
 .count { font-family: ui-monospace, monospace; font-size: 12px; background: var(--v3d-surface-2); border-radius: 999px; padding: 2px 9px; }
@@ -552,9 +552,9 @@ select { padding: 7px 9px; border: 1px solid var(--v3d-border); border-radius: 8
 .checklist span.ok { color: #4ade80; border-color: rgba(34,197,94,.4); }
 .photos { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .photo { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--v3d-border); border-radius: 12px; padding: 6px; background: var(--v3d-surface-2); }
-.thumb { position: relative; aspect-ratio: 4 / 3; background: #0b0921; border-radius: 8px; overflow: hidden; }
+.thumb { position: relative; aspect-ratio: 4 / 3; background: #0c0c12; border-radius: 8px; overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.proj, .start { position: absolute; top: 6px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(11, 9, 33,.85); }
+.proj, .start { position: absolute; top: 6px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(21, 21, 29,.85); }
 .proj { left: 6px; color: #c9a8ff; }
 .start { right: 6px; color: #4ade80; }
 .pano-note { font-size: 11px; color: var(--v3d-muted); padding: 4px 2px; }

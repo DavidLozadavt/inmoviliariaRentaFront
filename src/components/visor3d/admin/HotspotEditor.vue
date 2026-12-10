@@ -94,7 +94,7 @@ function add() {
 </template>
 
 <style scoped>
-.hs-editor { position: fixed; inset: 0; z-index: 100000; background: #0b1120; display: flex; flex-direction: column; color: #fff; }
+.hs-editor { position: fixed; inset: 0; z-index: 100000; background: #0c0c12; display: flex; flex-direction: column; color: #fff; }
 header { display: flex; justify-content: space-between; padding: 10px 16px; }
 .x { background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer; }
 .pano { flex: 1; min-height: 0; }

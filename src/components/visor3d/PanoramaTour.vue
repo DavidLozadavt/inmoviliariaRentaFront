@@ -207,7 +207,7 @@ onBeforeUnmount(() => {
       <div v-if="plan" class="minimap" :class="{ closed: !showMap }">
         <button type="button" class="mm-toggle" @click="showMap = !showMap">{{ showMap ? 'Ocultar plano' : '📐 Plano' }}</button>
         <svg v-if="showMap" :viewBox="`0 0 ${PLAN_COLS * 20} ${PLAN_ROWS * 20}`">
-          <rect :width="PLAN_COLS * 20" :height="PLAN_ROWS * 20" fill="rgba(8, 7, 23,.6)" />
+          <rect :width="PLAN_COLS * 20" :height="PLAN_ROWS * 20" fill="rgba(12, 12, 18,.6)" />
           <g v-for="r in plan.rooms" :key="r.space" class="mm-room"
             :class="{ on: currentGroup && r.space.toLowerCase() === currentGroup.space.toLowerCase(), off: !groupByName(r.space) }"
             @click="goName(r.space)">
@@ -252,13 +252,13 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.tour { position: fixed; inset: 0; z-index: 100000; background: #080717; display: flex; flex-direction: column; color: #ece6f5; }
+.tour { position: fixed; inset: 0; z-index: 100000; background: #0c0c12; display: flex; flex-direction: column; color: #ece6f5; }
 .stage { position: relative; flex: 1; min-height: 0; }
 .viewer { position: absolute; inset: 0; }
 
 /* Encabezado flotante, translúcido sobre la imagen */
 .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
-  padding: 14px 18px 26px; background: linear-gradient(to bottom, rgba(8, 7, 23,.92), rgba(8, 7, 23,.55) 65%, transparent); pointer-events: none; }
+  padding: 14px 18px 26px; background: linear-gradient(to bottom, rgba(12, 12, 18,.92), rgba(12, 12, 18,.55) 65%, transparent); pointer-events: none; }
 .bar > * { pointer-events: auto; }
 .back { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #925fda, #773dc9); color: #0e0d2c;
   border: 0; border-radius: 999px; padding: 10px 18px 10px 14px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
@@ -269,20 +269,20 @@ onBeforeUnmount(() => {
 .where small { color: #c0a6e5; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .where strong { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 .badge { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: var(--dk-ink, #925fda); border: 1px solid var(--dk-line, rgba(146, 95, 218,.45));
-  background: rgba(8, 7, 23,.6); border-radius: 999px; padding: 5px 11px; }
-.count { font-family: ui-monospace, monospace; font-size: 13px; color: #ece6f5; background: rgba(8, 7, 23,.6); border-radius: 999px; padding: 5px 11px; }
-.tip { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 4; background: rgba(8, 7, 23,.72); color: #d7cde9;
+  background: rgba(12, 12, 18,.6); border-radius: 999px; padding: 5px 11px; }
+.count { font-family: ui-monospace, monospace; font-size: 13px; color: #ece6f5; background: rgba(12, 12, 18,.6); border-radius: 999px; padding: 5px 11px; }
+.tip { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 4; background: rgba(12, 12, 18,.72); color: #d7cde9;
   font-size: 12px; padding: 6px 14px; border-radius: 999px; pointer-events: none; white-space: nowrap; animation: fade 6s forwards; }
 @keyframes fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
 
 .room { position: absolute; inset: 0; }
 .doors { position: absolute; left: 16px; bottom: 120px; z-index: 6; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .doors span { font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #d7cde9;
-  background: rgba(8, 7, 23,.7); padding: 3px 8px; border-radius: 6px; }
+  background: rgba(12, 12, 18,.7); padding: 3px 8px; border-radius: 6px; }
 .doors button { background: rgba(146, 95, 218,.95); color: #0e0d2c; border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 13px;
   cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
 .doors button:hover { background: #aa78f0; }
-.minimap { position: absolute; top: 84px; right: 16px; z-index: 6; width: 260px; background: rgba(8, 7, 23,.82); border: 1px solid var(--dk-line, rgba(146, 95, 218,.35));
+.minimap { position: absolute; top: 84px; right: 16px; z-index: 6; width: 260px; background: rgba(12, 12, 18,.82); border: 1px solid var(--dk-line, rgba(146, 95, 218,.35));
   border-radius: 12px; padding: 6px; backdrop-filter: blur(6px); }
 .minimap.closed { width: auto; }
 .minimap svg { width: 100%; height: auto; display: block; border-radius: 8px; }
@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
 .mm-room.on text { fill: #0e0d2c; }
 .mm-door { stroke: #ece6f5; stroke-width: 1.5; stroke-dasharray: 3 3; pointer-events: none; }
 .views { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; display: flex; gap: 6px; max-width: calc(100% - 140px);
-  overflow-x: auto; padding: 6px; background: rgba(8, 7, 23,.78); border: 1px solid var(--dk-line, rgba(146, 95, 218,.3)); border-radius: 14px; backdrop-filter: blur(6px); }
+  overflow-x: auto; padding: 6px; background: rgba(12, 12, 18,.78); border: 1px solid var(--dk-line, rgba(146, 95, 218,.3)); border-radius: 14px; backdrop-filter: blur(6px); }
 .views button { flex: none; width: 86px; display: flex; flex-direction: column; gap: 3px; align-items: center; background: transparent; border: 2px solid transparent;
   border-radius: 9px; padding: 3px; color: #ece6f5; cursor: pointer; font-size: 10px; }
 .views button img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; }
@@ -306,12 +306,12 @@ onBeforeUnmount(() => {
 .flat .bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(30px) brightness(.4); }
 .flat .photo { position: relative; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
 .nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 52px; height: 52px; border-radius: 50%;
-  border: 1px solid var(--dk-line, rgba(146, 95, 218,.5)); background: rgba(8, 7, 23,.65); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; backdrop-filter: blur(6px); }
+  border: 1px solid var(--dk-line, rgba(146, 95, 218,.5)); background: rgba(12, 12, 18,.65); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; backdrop-filter: blur(6px); }
 .nav:hover { background: #925fda; color: #0e0d2c; }
 .prev { left: 16px; } .next { right: 16px; }
 
 .state { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 6; display: flex; align-items: center; gap: 10px;
-  background: rgba(8, 7, 23,.8); padding: 12px 18px; border-radius: 10px; pointer-events: none; }
+  background: rgba(12, 12, 18,.8); padding: 12px 18px; border-radius: 10px; pointer-events: none; }
 .state.error { background: #b91c1c; }
 .spin { width: 18px; height: 18px; border: 3px solid var(--dk-line, rgba(146, 95, 218,.3)); border-top-color: #925fda; border-radius: 50%; animation: sp .8s linear infinite; }
 @keyframes sp { to { transform: rotate(360deg); } }
@@ -320,7 +320,7 @@ onBeforeUnmount(() => {
 
 /* Franja de espacios */
 .spaces { display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); overflow-x: auto;
-  background: linear-gradient(135deg, rgba(22, 19, 67,.98), rgba(11, 9, 33,.98)); border-top: 1px solid var(--dk-line, rgba(146, 95, 218,.25)); }
+  background: linear-gradient(135deg, rgba(28, 28, 38,.98), rgba(21, 21, 29,.98)); border-top: 1px solid var(--dk-line, rgba(146, 95, 218,.25)); }
 .spaces button { flex: 0 0 auto; width: 150px; display: flex; flex-direction: column; gap: 4px; background: rgba(0,0,0,.25);
   border: 2px solid transparent; border-radius: 12px; color: #ece6f5; padding: 5px; cursor: pointer; text-align: left; transition: transform .15s, border-color .15s; }
 .spaces button:hover { transform: translateY(-2px); border-color: var(--dk-line, rgba(146, 95, 218,.45)); }
@@ -329,11 +329,11 @@ onBeforeUnmount(() => {
 .spaces small { color: #a681da; font-size: 10px; padding: 0 3px 2px; }
 .th { position: relative; display: block; }
 .th img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
-.th em { position: absolute; top: 5px; left: 5px; font-style: normal; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(8, 7, 23,.8); color: var(--dk-ink, #925fda); }
-.th b { position: absolute; top: 5px; right: 5px; font-size: 10px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: rgba(8, 7, 23,.8); }
+.th em { position: absolute; top: 5px; left: 5px; font-style: normal; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(12, 12, 18,.8); color: var(--dk-ink, #925fda); }
+.th b { position: absolute; top: 5px; right: 5px; font-size: 10px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: rgba(12, 12, 18,.8); }
 
 /* Controles de Photo Sphere Viewer con la paleta del sitio */
-.viewer :deep(.psv-navbar) { background: linear-gradient(to top, rgba(8, 7, 23,.9), rgba(8, 7, 23,.5)); }
+.viewer :deep(.psv-navbar) { background: linear-gradient(to top, rgba(12, 12, 18,.9), rgba(12, 12, 18,.5)); }
 .viewer :deep(.psv-button) { color: #ece6f5; }
 .viewer :deep(.psv-button:hover) { color: var(--dk-ink, #925fda); }
 .viewer :deep(.psv-loader) { color: var(--dk-ink, #925fda); }

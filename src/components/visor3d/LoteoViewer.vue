@@ -61,7 +61,7 @@ onMounted(() => {
   }
   const height = () => el.clientHeight || 520
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color('#0b0921')
+  scene.background = new THREE.Color('#0c0c12')
   const camera = new THREE.PerspectiveCamera(45, el.clientWidth / height(), 0.1, 5000)
   renderer = new THREE.WebGLRenderer({ antialias: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.loteo { position: relative; height: 70vh; min-height: 420px; border-radius: 14px; overflow: hidden; background: #0b0921; }
+.loteo { position: relative; height: 70vh; min-height: 420px; border-radius: 14px; overflow: hidden; background: #0c0c12; }
 .canvas { width: 100%; height: 100%; }
 .state { position: absolute; inset: 0; display: grid; place-items: center; color: var(--v3d-muted); }
 .legend { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 12px; list-style: none; margin: 0; padding: 6px 10px; background: rgba(0, 0, 0, 0.55); border-radius: 8px; font-size: 12px; color: #fff; }

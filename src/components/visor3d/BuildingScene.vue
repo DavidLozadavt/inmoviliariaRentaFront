@@ -38,7 +38,7 @@ const camPos = computed<[number, number, number]>(() => [
 </script>
 
 <template>
-   <TresCanvas clear-color="#0b0921" :preserve-drawing-buffer="!!capturable" :dpr="lowEnd ? [1, 1.25] : [1, 2]" :antialias="!lowEnd" power-preference="high-performance">
+   <TresCanvas clear-color="#0c0c12" :preserve-drawing-buffer="!!capturable" :dpr="lowEnd ? [1, 1.25] : [1, 2]" :antialias="!lowEnd" power-preference="high-performance">
     <TresPerspectiveCamera :position="camPos" :fov="45" :near="0.5" :far="dist * 8" :look-at="center" />
     <OrbitControls
       make-default

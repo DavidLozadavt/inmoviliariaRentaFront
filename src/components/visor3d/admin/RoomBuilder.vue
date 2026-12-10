@@ -116,9 +116,9 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); document.b
 </template>
 
 <style scoped>
-.rb { position: fixed; inset: 0; z-index: 99995; background: #080717; color: var(--v3d-text); display: flex; flex-direction: column; }
+.rb { position: fixed; inset: 0; z-index: 99995; background: #0c0c12; color: var(--v3d-text); display: flex; flex-direction: column; }
 header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--v3d-border);
-  background: linear-gradient(135deg, rgba(22, 19, 67,.98), rgba(11, 9, 33,.98)); }
+  background: linear-gradient(135deg, rgba(28, 28, 38,.98), rgba(21, 21, 29,.98)); }
 .t { display: flex; flex-direction: column; flex: 1; min-width: 220px; }
 .t small { color: var(--v3d-muted); font-size: 12px; }
 .prog { font-family: ui-monospace, monospace; font-size: 12px; color: var(--v3d-accent); border: 1px solid var(--v3d-border); border-radius: 999px; padding: 4px 10px; }
@@ -126,11 +126,11 @@ header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding
 .body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
 .scene { position: relative; min-height: 300px; }
 .loading { height: 100%; display: grid; place-items: center; color: var(--v3d-muted); }
-.busy { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(8, 7, 23,.85);
+.busy { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(12, 12, 18,.85);
   padding: 8px 14px; border-radius: 999px; font-size: 13px; }
 .spin { width: 14px; height: 14px; border: 2px solid rgba(146, 95, 218,.3); border-top-color: #925fda; border-radius: 50%; animation: s .8s linear infinite; }
 @keyframes s { to { transform: rotate(360deg); } }
-aside { border-left: 1px solid var(--v3d-border); padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; background: rgba(11, 9, 33,.92); }
+aside { border-left: 1px solid var(--v3d-border); padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; background: rgba(21, 21, 29,.92); }
 .hint { color: var(--v3d-muted); font-size: 12px; line-height: 1.5; }
 .face { display: flex; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--v3d-border); background: transparent; color: var(--v3d-text); border-radius: 10px; padding: 6px; cursor: pointer; }
 .face.on { border-color: var(--v3d-accent); background: var(--v3d-accent-soft); }

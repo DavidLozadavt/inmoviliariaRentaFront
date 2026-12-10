@@ -133,7 +133,7 @@ function useTemplate() {
             <path :d="`M ${CELL} 0 L 0 0 0 ${CELL}`" fill="none" stroke="rgba(146, 95, 218,.14)" stroke-width="1" />
           </pattern>
         </defs>
-        <rect :width="W" :height="H" fill="#0b0921" />
+        <rect :width="W" :height="H" fill="#0c0c12" />
         <rect :width="W" :height="H" fill="url(#cell)" />
 
         <g v-for="r in plan.rooms" :key="r.space" class="room"
@@ -201,11 +201,11 @@ function useTemplate() {
 .room rect:first-child { stroke: rgba(0,0,0,.35); stroke-width: 2; }
 .room.sel rect:first-child { stroke: #fff; stroke-width: 3; }
 .room.from rect:first-child { stroke: #4ade80; stroke-width: 4; stroke-dasharray: 8 5; }
-.t1 { fill: #0b0921; font-weight: 800; font-size: 14px; pointer-events: none; }
-.t2 { fill: rgba(11, 9, 33,.75); font-size: 11px; pointer-events: none; }
+.t1 { fill: #0c0c12; font-weight: 800; font-size: 14px; pointer-events: none; }
+.t2 { fill: rgba(21, 21, 29,.75); font-size: 11px; pointer-events: none; }
 .rsz { fill: #fff; stroke: #925fda; stroke-width: 2; cursor: nwse-resize; }
 .door line { stroke: #ece6f5; stroke-width: 3; stroke-dasharray: 6 5; pointer-events: none; }
-.door circle { fill: #0b0921; stroke: #925fda; stroke-width: 2; pointer-events: none; }
+.door circle { fill: #0c0c12; stroke: #925fda; stroke-width: 2; pointer-events: none; }
 .door text { font-size: 13px; pointer-events: none; }
 aside { display: flex; flex-direction: column; gap: 8px; }
 .lbl { font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--v3d-muted); }

@@ -15,7 +15,7 @@ defineEmits<{ pick: [surface: Surface] }>()
 </script>
 
 <template>
-  <TresCanvas clear-color="#080717">
+  <TresCanvas clear-color="#0c0c12">
     <TresPerspectiveCamera :position="[0, 0, 0.05]" :fov="75" :near="0.01" :far="50" />
     <OrbitControls make-default :target="[0, 0, 0]" :enable-zoom="false" :enable-pan="false"
       :rotate-speed="-0.35" :enable-damping="true" :damping-factor="0.1" />

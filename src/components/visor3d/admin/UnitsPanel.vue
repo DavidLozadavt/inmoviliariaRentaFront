@@ -301,7 +301,7 @@ h4 { font-size: 13px; color: var(--v3d-muted); margin-bottom: 6px; }
 .empty { color: var(--v3d-muted); font-size: 13px; }
 .prices { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .price-card { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--v3d-border); border-radius: 12px; padding: 12px; background: var(--v3d-surface-2); cursor: text; }
-.tc { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: #0b0921; flex: none; }
+.tc { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: #0c0c12; flex: none; }
 .pi { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
 .pi small { color: var(--v3d-muted); font-size: 11px; }
 .money { display: flex; align-items: center; gap: 6px; border: 1px solid var(--v3d-border); border-radius: 8px; padding: 0 10px; background: var(--v3d-surface-2); margin-top: 4px; }

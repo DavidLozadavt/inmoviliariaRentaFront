@@ -424,13 +424,13 @@ async function onSave(data: { commercial_status: CommercialStatus; monthly_price
 .loading { height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--v3d-muted); }
 .spinner { width: 22px; height: 22px; border: 3px solid #c7d2fe; border-top-color: var(--v3d-accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.legend { position: absolute; top: 10px; left: 10px; list-style: none; background: rgba(11, 9, 33,.88); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.legend { position: absolute; top: 10px; left: 10px; list-style: none; background: rgba(21, 21, 29,.88); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
 .legend.low { top: auto; bottom: 10px; left: auto; right: 10px; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .legend i, .unit-list i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
 .legend b { margin-left: auto; padding-left: 8px; color: var(--v3d-muted); }
 .loading.dark { background: var(--v3d-stage); color: #d4d4d8; }
-.counters { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; align-items: stretch; background: rgba(11, 9, 33,.88); border-radius: 12px; padding: 8px 12px; pointer-events: none; }
+.counters { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; align-items: stretch; background: rgba(21, 21, 29,.88); border-radius: 12px; padding: 8px 12px; pointer-events: none; }
 .counters.dark { background: rgba(24,24,27,.82); color: #e4e4e7; }
 .counters div { display: flex; flex-direction: column; min-width: 74px; }
 .counters small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #71717a; font-family: ui-monospace, monospace; }
