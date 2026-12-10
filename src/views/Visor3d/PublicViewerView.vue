@@ -66,7 +66,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="public" :class="{ embed }">
+  <div class="public v3d-on-dark" :class="{ embed }">
     <header v-if="!embed && payload" class="head">
       <div>
         <h1>{{ payload.building.name }}</h1>

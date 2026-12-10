@@ -202,7 +202,7 @@ h1 { font-size: 30px; margin-top: 4px; }
 .cover-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--v3d-muted); }
 .cover-empty span { font-size: 40px; }
 .tag, .avail { position: absolute; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px); }
-.tag { top: 10px; left: 10px; background: rgba(11, 9, 33, .75); color: var(--v3d-accent); border: 1px solid var(--v3d-border); }
+.tag { top: 10px; left: 10px; background: rgba(11, 9, 33, .75); color: #c9a8ff; border: 1px solid rgba(255,255,255,.22); }
 .avail { bottom: 10px; left: 10px; background: rgba(11, 9, 33, .8); color: #4ade80; display: inline-flex; align-items: center; gap: 6px; }
 .avail i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
 .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }

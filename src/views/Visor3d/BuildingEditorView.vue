@@ -754,7 +754,7 @@ onMounted(load)
           <div v-show="openStep === 'foto'" class="step-body">
             <div v-if="shownCover" class="cover-preview">
               <img :src="shownCover" alt="Foto del edificio" />
-              <div class="cover-actions">
+              <div class="cover-actions v3d-on-dark">
                 <label class="secondary">Cambiar<input type="file" accept="image/*" hidden @change="onCover" /></label>
                 <button type="button" class="link danger" @click="removeCover">Quitar</button>
               </div>
@@ -803,7 +803,7 @@ onMounted(load)
           </button>
           <div v-show="openStep === 'plano'" class="step-body">
             <template v-if="shownPlan">
-              <button type="button" class="plan-thumb" @click="planOpen = true">
+              <button type="button" class="plan-thumb v3d-on-dark" @click="planOpen = true">
                 <img :src="shownPlan" alt="Plano del conjunto" />
                 <span>🗺️ Abrir editor del plano · ubicar, girar y dar forma a las torres</span>
               </button>
@@ -984,7 +984,7 @@ input[type='color'] { padding: 2px; height: 34px; width: 46px; }
 .opt { font-size: 10px; color: var(--v3d-muted); font-weight: 400; }
 .plan-thumb { position: relative; padding: 0; border: 1px solid var(--v3d-border); border-radius: 12px; overflow: hidden; cursor: pointer; background: #000; }
 .plan-thumb img { width: 100%; max-height: 220px; object-fit: cover; display: block; opacity: .85; transition: opacity .2s; }
-.plan-thumb span { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(8, 7, 23,.85); color: var(--v3d-text); border: 1px solid var(--v3d-accent);
+.plan-thumb span { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(8, 7, 23,.85); color: #fff; line-height: 1.3; text-align: center; border: 1px solid var(--v3d-accent);
   border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
 .plan-thumb:hover img { opacity: 1; }
 .inline { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 12px; }

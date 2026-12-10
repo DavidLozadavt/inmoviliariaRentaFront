@@ -12,6 +12,28 @@
   --v3d-accent-soft: rgba(109, 54, 185, 0.12);
   --v3d-card: linear-gradient(135deg, #faf9f7 0%, #e9e4f3 100%);
 }
+/* Modo oscuro del sitio */
+html.dark {
+  --v3d-surface: #15143a;
+  --v3d-surface-2: #1c1a4a;
+  --v3d-border: rgba(255, 255, 255, 0.14);
+  --v3d-text: #f4f1ff;
+  --v3d-muted: #b9b4d6;
+  --v3d-accent: #a77ef0;
+  --v3d-accent-strong: #7c45d0;
+  --v3d-accent-soft: rgba(167, 126, 240, 0.18);
+  --v3d-card: linear-gradient(135deg, #1c1a4a 0%, #15143a 100%);
+}
+/* Pantallas y franjas con fondo siempre oscuro: texto claro en los dos modos */
+.v3d-on-dark {
+  --v3d-text: #f4f1ff;
+  --v3d-muted: #b9b4d6;
+  --v3d-border: rgba(255, 255, 255, 0.22);
+  --v3d-surface-2: rgba(255, 255, 255, 0.08);
+  --v3d-accent: #b48cf2;
+  --v3d-accent-soft: rgba(180, 140, 242, 0.2);
+  color: var(--v3d-text);
+}
 /* Sobre el lienzo 3D (fondo oscuro) el texto va claro */
 .stage .legend, .stage .counters, .stage .live, .stage .live-unit { color: #ece6f5; }
 .stage .legend b, .stage .counters small { color: #af8dde; }

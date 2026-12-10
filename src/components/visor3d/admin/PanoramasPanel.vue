@@ -511,7 +511,7 @@ onMounted(load)
 select { padding: 7px 9px; border: 1px solid var(--v3d-border); border-radius: 8px; background: var(--v3d-surface-2); color: var(--v3d-text); font-size: 13px; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips button { min-width: 36px; border: 1px solid var(--v3d-border); background: transparent; color: var(--v3d-text); border-radius: 7px; padding: 5px 6px; font-family: ui-monospace, monospace; font-size: 12px; cursor: pointer; }
-.chips button.on { background: var(--v3d-text); color: #0b0921; }
+.chips button.on { background: var(--v3d-text); color: var(--v3d-surface); }
 .units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .units button { position: relative; display: flex; flex-direction: column; align-items: center; border: 1px solid var(--v3d-border); background: var(--v3d-surface-2); color: var(--v3d-text); border-radius: 9px; padding: 7px 4px; cursor: pointer; font-weight: 700; }
 .units button small { font-weight: 400; font-size: 10px; color: var(--v3d-muted); }
@@ -555,7 +555,7 @@ select { padding: 7px 9px; border: 1px solid var(--v3d-border); border-radius: 8
 .thumb { position: relative; aspect-ratio: 4 / 3; background: #0b0921; border-radius: 8px; overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .proj, .start { position: absolute; top: 6px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(11, 9, 33,.85); }
-.proj { left: 6px; color: var(--v3d-accent); }
+.proj { left: 6px; color: #c9a8ff; }
 .start { right: 6px; color: #4ade80; }
 .pano-note { font-size: 11px; color: var(--v3d-muted); padding: 4px 2px; }
 .pacts { display: flex; gap: 8px; flex-wrap: wrap; }

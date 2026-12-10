@@ -41,7 +41,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); document.b
 </script>
 
 <template>
-  <div class="rb" role="dialog" aria-modal="true" :aria-label="`Armar ${group.space} en 3D`">
+  <div class="rb v3d-on-dark" role="dialog" aria-modal="true" :aria-label="`Armar ${group.space} en 3D`">
     <header>
       <div class="t">
         <strong>🧊 Armar «{{ group.space }}» en 3D</strong>
