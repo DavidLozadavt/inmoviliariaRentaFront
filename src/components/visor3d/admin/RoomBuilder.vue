@@ -7,6 +7,7 @@ import { ROOM_SURFACES, SURFACES, type SpaceGroup } from '@/utils/visor3d/spaces
 import { mediaUrl } from '@/utils/visor3d/device'
 
 const RoomScene = defineAsyncComponent(() => import('../RoomScene.vue'))
+import GuidedCamera from './GuidedCamera.vue'
 
 const props = defineProps<{ group: SpaceGroup; busy?: boolean; progress?: string }>()
 const emit = defineEmits<{
@@ -23,9 +24,24 @@ const isTouch = typeof window !== 'undefined' && matchMedia('(pointer: coarse)')
 const done = computed(() => ROOM_SURFACES.filter((s) => props.group.surfaces[s]).length)
 const details = computed(() => props.group.nodes.filter((n) => n.surface === 'detail' || (n.projection === 'flat' && !n.surface)))
 
+// Cámara guiada: arranca en la superficie elegida y sigue con las que faltan
+const guided = ref<Surface[] | null>(null)
+function openCamera() {
+  const s = selected.value
+  const missing = ROOM_SURFACES.filter((x) => x !== s && !props.group.surfaces[x])
+  guided.value = [s, ...missing]
+}
+function onGuided(s: Surface, file: File) {
+  selected.value = s
+  emit('upload', s, file)
+}
+function cameraFallback() {
+  guided.value = null
+  cameraInput.value?.click()
+}
 function pick(s: Surface) {
   selected.value = s
-  if (!props.group.surfaces[s]) (isTouch ? cameraInput.value : fileInput.value)?.click()
+  if (!props.group.surfaces[s]) isTouch ? openCamera() : fileInput.value?.click()
 }
 function onFile(ev: Event) {
   const input = ev.target as HTMLInputElement
@@ -76,10 +92,10 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); document.b
         </button>
 
         <div class="cur">
-          <label class="primary" :class="{ disabled: busy }">
-            📷 Tomar foto · {{ label(selected).short }}
-            <input ref="cameraInput" type="file" accept="image/*" capture="environment" hidden :disabled="busy" @change="onFile" />
-          </label>
+          <button type="button" class="primary" :disabled="busy" @click="openCamera">
+            📷 Cámara guiada · {{ label(selected).short }}
+          </button>
+          <input ref="cameraInput" type="file" accept="image/*" capture="environment" hidden :disabled="busy" @change="onFile" />
           <label class="secondary" :class="{ disabled: busy }">
             {{ group.surfaces[selected] ? 'Cambiar por otra foto' : 'Subir desde la galería' }}
             <input ref="fileInput" type="file" accept="image/*" hidden :disabled="busy" @change="onFile" />
@@ -95,6 +111,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); document.b
         </div>
       </aside>
     </div>
+    <GuidedCamera v-if="guided" :queue="guided" @capture="onGuided" @close="guided = null" @fallback="cameraFallback" />
   </div>
 </template>
 
@@ -124,8 +141,8 @@ aside { border-left: 1px solid var(--v3d-border); padding: 14px; display: flex; 
 .fi small { color: var(--v3d-muted); font-size: 11px; }
 .face.ok .fi small { color: #4ade80; }
 .cur { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-.primary { background: linear-gradient(135deg, var(--v3d-accent), var(--v3d-accent-strong)); color: var(--v3d-on-accent); border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; text-align: center; }
-.primary.disabled, .secondary.disabled { opacity: .6; pointer-events: none; }
+.primary { border: 0; font-size: inherit; background: linear-gradient(135deg, var(--v3d-accent), var(--v3d-accent-strong)); color: var(--v3d-on-accent); border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; text-align: center; }
+.primary:disabled, .secondary.disabled { opacity: .6; pointer-events: none; }
 .secondary { background: transparent; color: var(--v3d-text); border: 1px solid var(--v3d-border); border-radius: 10px; padding: 9px 14px; text-align: center; cursor: pointer; font-size: 13px; }
 .link { background: none; border: 0; cursor: pointer; font-size: 13px; }
 .danger { color: #f87171; }
