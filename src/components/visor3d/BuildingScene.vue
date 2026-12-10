@@ -49,11 +49,11 @@ const camPos = computed<[number, number, number]>(() => [
       :min-distance="8"
       :max-distance="dist * 3"
     />
-    <TresHemisphereLight :args="['#efe7fe', '#171547', 0.9]" />
+    <TresHemisphereLight :args="['#efe7fe', '#1c1c26', 0.9]" />
     <TresDirectionalLight :position="[dist, dist * 1.4, dist * 0.6]" :intensity="1.4" />
     <TresMesh v-if="!sitePlan" :rotation-x="-Math.PI / 2" :position="[center[0], -0.13, center[2]]">
       <TresCircleGeometry :args="[dist * 1.6, 48]" />
-      <TresMeshStandardMaterial color="#121038" :roughness="1" />
+      <TresMeshStandardMaterial color="#1a1a24" :roughness="1" />
     </TresMesh>
     <BuildingMeshes
       :layout="layout"

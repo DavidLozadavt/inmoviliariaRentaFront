@@ -121,15 +121,15 @@ function shadowTexture(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c)
 }
 
-/** Cielo: degradado de la paleta (café profundo abajo, toque morado Nexi arriba). */
+/** Cielo: degradado de la paleta (casi negro neutro con apenas morado arriba). */
 function skyTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas')
   c.width = 4; c.height = 256
   const g = c.getContext('2d')!
   const grd = g.createLinearGradient(0, 0, 0, 256)
-  grd.addColorStop(0, '#2a1d3d')
-  grd.addColorStop(0.45, '#100f32')
-  grd.addColorStop(1, '#09081a')
+  grd.addColorStop(0, '#1d1a26')
+  grd.addColorStop(0.45, '#111118')
+  grd.addColorStop(1, '#0c0c12')
   g.fillStyle = grd
   g.fillRect(0, 0, 4, 256)
   const t = new THREE.CanvasTexture(c)

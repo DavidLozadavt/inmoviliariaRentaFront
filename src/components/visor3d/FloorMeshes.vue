@@ -92,7 +92,7 @@ function build() {
   // Losa del piso
   const slab = new THREE.Mesh(
     track(new THREE.BoxGeometry(f.w + 3, 0.4, f.d + 3)),
-    track(new THREE.MeshStandardMaterial({ color: '#171547', roughness: 0.9 })),
+    track(new THREE.MeshStandardMaterial({ color: '#1c1c26', roughness: 0.9 })),
   )
   slab.position.set(f.x, -0.25, f.z)
   group.value.add(slab)
