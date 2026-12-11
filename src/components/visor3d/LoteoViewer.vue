@@ -28,6 +28,28 @@ const counters = computed(() => {
   return c
 })
 
+// Resumen y tabla bajo el 3D: lo mismo que ve el comprador en la ficha, para todos los lotes.
+const filtro = ref<'all' | 'available' | 'reserved' | 'sold'>('all')
+const resumen = computed(() => {
+  const us = props.payload.units
+  const precios = us.filter((u) => u.commercial_status === 'available' && u.price > 0).map((u) => Number(u.price))
+  const areas = us.map((u) => Number(u.area_m2) || 0)
+  return {
+    total: us.length,
+    area: areas.reduce((a, b) => a + b, 0),
+    desde: precios.length ? Math.min(...precios) : 0,
+    hasta: precios.length ? Math.max(...precios) : 0,
+    vendido: us.length ? Math.round((counters.value.sold / us.length) * 100) : 0,
+  }
+})
+const estadoDe = (u: Unit) => (u.commercial_status === 'available' || u.commercial_status === 'reserved' ? u.commercial_status : 'sold')
+const lista = computed(() =>
+  [...props.payload.units]
+    .filter((u) => filtro.value === 'all' || estadoDe(u) === filtro.value)
+    .sort((a, b) => a.unit_code.localeCompare(b.unit_code, 'es', { numeric: true })),
+)
+const m2 = (n: number) => `${Math.round(n).toLocaleString('es-CO')} m²`
+
 let renderer: THREE.WebGLRenderer | undefined
 let controls: OrbitControls | undefined
 let observer: ResizeObserver | undefined
@@ -140,6 +162,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <div class="wrap">
+  <header class="info">
+    <div>
+      <small>Proyecto de lotes</small>
+      <h2>{{ payload.building.name }}</h2>
+      <p v-if="payload.building.address || payload.building.city">📍 {{ [payload.building.address, payload.building.city].filter(Boolean).join(', ') }}</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Lotes</dt><dd>{{ resumen.total }}</dd></div>
+      <div><dt>Área total</dt><dd>{{ m2(resumen.area) }}</dd></div>
+      <div><dt>Disponibles desde</dt><dd>{{ resumen.desde ? formatCOP(resumen.desde) : '—' }}</dd></div>
+      <div><dt>Hasta</dt><dd>{{ resumen.hasta ? formatCOP(resumen.hasta) : '—' }}</dd></div>
+      <div><dt>Vendido</dt><dd>{{ resumen.vendido }} %</dd></div>
+    </dl>
+  </header>
   <div class="loteo">
     <div ref="box" class="canvas" />
     <div v-if="state !== 'ok'" class="state">{{ state === 'loading' ? 'Cargando lotes en 3D…' : 'No se pudo abrir el modelo 3D del proyecto.' }}</div>
@@ -168,9 +205,52 @@ onBeforeUnmount(() => {
       <a v-if="selected.id !== initialUnitId" class="go" :href="`/properties/${selected.id}`" :target="isPublic ? '_blank' : undefined" rel="noopener">Ver ficha del lote</a>
     </aside>
   </div>
+  <section class="tabla">
+    <header>
+      <h3>Lotes</h3>
+      <div class="filtros" role="group" aria-label="Filtrar por estado">
+        <button v-for="f in ([['all', 'Todos'], ['available', 'Disponibles'], ['reserved', 'Separados'], ['sold', 'Vendidos']] as const)" :key="f[0]" type="button" :class="{ on: filtro === f[0] }" @click="filtro = f[0]">{{ f[1] }}</button>
+      </div>
+    </header>
+    <table>
+      <thead><tr><th>Lote</th><th>Área</th><th>Precio</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr v-for="u in lista" :key="u.id" :class="{ sel: u.unit_code === selectedCode }" tabindex="0" @click="selectedCode = u.unit_code" @keydown.enter="selectedCode = u.unit_code">
+          <td><b>{{ u.unit_code }}</b></td>
+          <td>{{ u.area_m2 ? m2(Number(u.area_m2)) : '—' }}</td>
+          <td>{{ formatCOP(u.price) }}</td>
+          <td><span class="pill" :style="{ background: unitColor(u, 'commercial') }">{{ estadoDe(u) === 'sold' ? 'Vendido' : (STATUS_LABELS[u.commercial_status] ?? u.commercial_status) }}</span></td>
+        </tr>
+        <tr v-if="!lista.length"><td colspan="4" class="vacio">No hay lotes con ese estado.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  </div>
 </template>
 
 <style scoped>
+.wrap { display: grid; gap: 14px; }
+.info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: flex-end; }
+.info small { color: var(--v3d-muted); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.info h2 { margin: 2px 0; font-size: 26px; }
+.info p { margin: 0; color: var(--v3d-muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.stats div { border: 1px solid var(--v3d-border, #ddd); border-radius: 10px; padding: 8px 12px; min-width: 110px; }
+.stats dt { font-size: 11px; color: var(--v3d-muted); }
+.stats dd { margin: 2px 0 0; font-weight: 700; text-align: left; }
+.tabla header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.tabla h3 { margin: 0; }
+.filtros { display: flex; gap: 6px; }
+.filtros button { border: 1px solid var(--v3d-border, #ddd); background: none; color: inherit; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.filtros button.on { background: var(--v3d-accent, #7840c7); color: #fff; border-color: transparent; }
+.tabla { max-height: 420px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--v3d-muted); font-weight: 600; position: sticky; top: 0; background: var(--v3d-card, #fff); }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--v3d-border, #eee); }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr.sel { background: rgba(120, 64, 199, .1); }
+.pill { color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+.vacio { text-align: center; color: var(--v3d-muted); cursor: default; }
 .loteo { position: relative; height: 70vh; min-height: 420px; border-radius: 14px; overflow: hidden; background: #0c0c12; }
 .canvas { width: 100%; height: 100%; }
 .state { position: absolute; inset: 0; display: grid; place-items: center; color: var(--v3d-muted); }
